@@ -1,0 +1,32 @@
+{
+  "id": "australia",
+  "displayName": "Australia",
+  "description": "An isolated continent. Good for learning the systems.",
+  "format": "wcg-map-v2",
+  "width": 507,
+  "height": 420,
+  "bbox": {
+    "minLon": 112.338953,
+    "maxLon": 154.569469,
+    "minLat": -44.634597,
+    "maxLat": -9.668186
+  },
+  "projection": "equirectangular",
+  "totalTileCount": 212940,
+  "landTileCount": 100309,
+  "terrainCounts": {
+    "plains": 67207,
+    "highland": 24075,
+    "mountain": 9027
+  },
+  "mip": {
+    "scale": 4,
+    "width": 127,
+    "height": 105
+  },
+  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector",
+  "countryNames": [
+    "Australia"
+  ],
+  "generatedAt": "2026-09-09T20:55:14.741Z"
+}
