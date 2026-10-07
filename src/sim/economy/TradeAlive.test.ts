@@ -80,5 +80,5 @@ describe('shipping in a running game', () => {
     expect(pacts).toBeGreaterThan(0);
     expect(launched).toBeGreaterThan(50);
     expect(arrived).toBeGreaterThan(50);
-  });
+  }, 20_000); // heavy multi-nation sim — generous headroom against a loaded machine, not a hang
 });

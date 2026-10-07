@@ -75,6 +75,13 @@ const MAP_SPECS: MapSpec[] = [
 
 const BBOX_PADDING_DEGREES = 1;
 
+/** The manifest speaks in plain terrain names, not `Terrain`'s numeric encoding. */
+function terrainName(terrain: number): 'plains' | 'highland' | 'mountain' {
+  if (terrain === Terrain.Mountain) return 'mountain';
+  if (terrain === Terrain.Highland) return 'highland';
+  return 'plains';
+}
+
 function computeBBox(multiPolygons: MultiPolygonCoords[]): GeoBBox {
   let minLon = Infinity;
   let maxLon = -Infinity;
@@ -155,7 +162,7 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
   const height = Math.round((bbox.maxLat - bbox.minLat) * spec.pixelsPerDegree);
 
   const landMask = rasterizeMultiPolygons(visiblePolygons, { width, height, bbox });
-  const terrain = generateTerrain(landMask, width, height, { seed: spec.seed });
+  const terrain = generateTerrain(landMask, width, height, { seed: spec.seed, bbox });
 
   const counts = { plains: 0, highland: 0, mountain: 0 };
   let landTileCount = 0;
@@ -170,7 +177,7 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
   const { mip, mipWidth, mipHeight } = buildMip(terrain, width, height, MIP_SCALE);
 
   const countyGrid = spec.tilesPerCounty
-    ? generateCounties(terrain, width, height, { targetTilesPerCounty: spec.tilesPerCounty, seed: spec.seed })
+    ? generateCounties(terrain, width, height, { targetTilesPerCounty: spec.tilesPerCounty, seed: spec.seed, bbox })
     : undefined;
 
   const outDir = path.resolve(process.cwd(), 'public/maps', spec.id);
@@ -212,8 +219,18 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
           tileCount: county.tileCount,
           neighbours: county.neighbours,
           coastal: county.coastal,
+          seaLinks: county.seaLinks,
+          terrain: terrainName(county.terrain),
+          resource: county.resource,
         }))
       : undefined,
+    seaCrossings: countyGrid?.crossings.map((crossing) => ({
+      a: crossing.a,
+      b: crossing.b,
+      fromTile: crossing.fromTile,
+      toTile: crossing.toTile,
+    })),
+    mountainPasses: countyGrid?.mountainPasses.map((pass) => ({ a: pass.a, b: pass.b })),
     generatedAt: new Date().toISOString(),
   };
   writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
@@ -223,7 +240,8 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
     const median = sizes[Math.floor(sizes.length / 2)];
     console.log(
       `${' '.repeat(11)}${countyGrid.counties.length} counties, ` +
-        `${sizes[0]}-${sizes[sizes.length - 1]} tiles (median ${median})`,
+        `${sizes[0]}-${sizes[sizes.length - 1]} tiles (median ${median}), ` +
+        `${countyGrid.crossings.length} sea crossings, ${countyGrid.mountainPasses.length} mountain passes`,
     );
   }
 

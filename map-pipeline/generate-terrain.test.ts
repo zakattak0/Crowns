@@ -81,4 +81,51 @@ describe('generateTerrain', () => {
 
     expect(coastSum / coastCount).toBeLessThan(interiorSum / interiorCount);
   });
+
+  it('makes a real mountain range mountainous when a bbox places it on the map', () => {
+    // A bbox chosen so the blob's centre tile (30, 30) sits exactly on the
+    // Alps' real coordinates (lon 9.5, lat 46.3) — see MOUNTAIN_RANGES.
+    const bbox = { minLon: -0.5, maxLon: 19.5, minLat: 36.3, maxLat: 56.3 };
+    const mask = blobMask(size);
+
+    const nearAlpsRate = averageOver(mask, size, bbox, 30, 30, 4);
+    const farFromAnyRangeRate = averageOver(mask, size, bbox, 10, 50, 4);
+
+    expect(nearAlpsRate).toBeGreaterThan(farFromAnyRangeRate);
+    expect(nearAlpsRate).toBeGreaterThan(0.5);
+  });
+
+  it('does not bias anything when no bbox is given, same as before this feature existed', () => {
+    const mask = blobMask(size);
+    const withoutBias = generateTerrain(mask, size, size, { seed: 42 });
+    const explicitlyNoBias = generateTerrain(mask, size, size, { seed: 42, bbox: undefined });
+    expect(Array.from(withoutBias)).toEqual(Array.from(explicitlyNoBias));
+  });
 });
+
+/** Fraction of tiles within `radius` of (cx, cy) that come out Mountain, averaged over a few seeds. */
+function averageOver(
+  mask: Uint8Array,
+  size: number,
+  bbox: { minLon: number; maxLon: number; minLat: number; maxLat: number },
+  cx: number,
+  cy: number,
+  radius: number,
+): number {
+  const seeds = [1, 2, 3, 4, 5];
+  let mountain = 0;
+  let total = 0;
+  for (const seed of seeds) {
+    const terrain = generateTerrain(mask, size, size, { seed, bbox });
+    for (let y = cy - radius; y <= cy + radius; y++) {
+      for (let x = cx - radius; x <= cx + radius; x++) {
+        if (x < 0 || y < 0 || x >= size || y >= size) continue;
+        const value = terrain[y * size + x];
+        if (!isLand(value)) continue;
+        total++;
+        if (value === Terrain.Mountain) mountain++;
+      }
+    }
+  }
+  return total > 0 ? mountain / total : 0;
+}

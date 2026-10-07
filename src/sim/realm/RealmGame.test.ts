@@ -30,8 +30,9 @@ describe('a full game on the real map', () => {
     const settled = [...sim.state.counties.values()].filter((c) => c.settlement).length;
     const castles = [...sim.state.counties.values()].filter((c) => c.castle?.garrison).length;
     console.log(
-      `wars=${wars} battles=${battles} conquests=${conquests} settled=${settled} castles=${castles}\n` +
-        `  ${held.map((k) => `${k.name}:${k.countyCount}c ${Math.round(k.gold)}g`).join('  ')}`,
+      `wars=${wars} battles=${battles} conquests=${conquests} settled=${settled} castles=${castles} ` +
+        `wonders=${sim.state.monumentsBuilt.size}\n` +
+        `  ${held.map((k) => `${k.name}:${k.countyCount}c ${Math.round(k.gold)}g era=${k.era} wonders=[${[...k.builtMonuments].join(',')}]`).join('\n  ')}`,
     );
 
     // The AI crowns run the whole world on their own.
@@ -41,5 +42,13 @@ describe('a full game on the real map', () => {
     expect(wars).toBeGreaterThan(0);
     expect(battles).toBeGreaterThan(0);
     expect(castles).toBeGreaterThan(0);
-  });
+
+    // The tech race actually runs on its own too — some crown has moved past
+    // Ancient, and at least one has something researched.
+    expect(held.some((k) => k.era !== 'ancient')).toBe(true);
+    expect(held.some((k) => k.researchedTechs.size > 0)).toBe(true);
+
+    // And a crown with the treasury to spare races for a wonder.
+    expect(sim.state.monumentsBuilt.size).toBeGreaterThan(0);
+  }, 20_000); // a 9000-tick, 6-kingdom game is real work — generous headroom against a loaded machine, not a hang
 });

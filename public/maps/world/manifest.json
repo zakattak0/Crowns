@@ -15,9 +15,9 @@
   "totalTileCount": 1035180,
   "landTileCount": 313251,
   "terrainCounts": {
-    "plains": 209878,
+    "plains": 209879,
     "highland": 75180,
-    "mountain": 28193
+    "mountain": 28192
   },
   "mip": {
     "scale": 4,
@@ -203,5 +203,5 @@
     "Zimbabwe",
     "eSwatini"
   ],
-  "generatedAt": "2026-09-09T20:55:14.336Z"
+  "generatedAt": "2026-10-01T00:04:55.910Z"
 }

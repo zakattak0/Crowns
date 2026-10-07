@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CountyMap, type CountyInfo } from './CountyMap';
-import { SettlementTier, TIERS, UNCLAIMED, villageFoundCost } from './Realm';
+import { SettlementTier, TIERS, UNCLAIMED } from './Realm';
 import { MARCH_TICKS } from './Armies';
 import { musterTicks } from './Musters';
 import { MIN_LEVY, RealmSimulation } from './RealmSimulation';
@@ -40,7 +40,9 @@ function twoKingdoms(count = 5) {
 function muster(sim: RealmSimulation, playerId: number, countyId: number, men: number): string | undefined {
   const refusal = sim.raiseArmy(playerId, countyId, men);
   if (refusal) return refusal;
-  run(sim, musterTicks(men) + 2);
+  // Production rate 1 is a Village's — the slowest a settlement musters at —
+  // so this always waits long enough even for a Town or a City.
+  run(sim, musterTicks(men, 1) + 2);
   return undefined;
 }
 
@@ -249,12 +251,11 @@ describe('hosts combining and dividing', () => {
     return sim;
   }
 
-  it('combines two of a crown\'s hosts when one marches in on the other', () => {
+  it('combines two hosts the moment one marches onto the other, when they\'re made of the same unit type', () => {
     const sim = twoHosts();
-    muster(sim, 1, 0, 150);
+    muster(sim, 1, 0, 150); // plain Infantry, like every muster without a composition
     const resident = sim.armies.of(1)[0];
 
-    // A second host raised elsewhere, marched onto the first.
     sim.state.setOwner(2, 1);
     muster(sim, 1, 2, 120);
     const marcher = sim.armies.of(1).find((a) => a.id !== resident.id)!;
@@ -263,9 +264,54 @@ describe('hosts combining and dividing', () => {
     sim.moveArmy(1, marcher.id, 0);
     run(sim, MARCH_TICKS * 2 + 4);
 
+    // One Infantry host, not two sitting on top of each other — there was
+    // never a reason to track them apart once they shared a county.
     const remaining = sim.armies.of(1);
     expect(remaining).toHaveLength(1);
+    expect(remaining[0].countyId).toBe(0);
     expect(remaining[0].men).toBeCloseTo(total, 3);
+  });
+
+  it('keeps two of a crown\'s hosts distinct when they\'re different unit types, well under the stacking cap', () => {
+    const sim = twoHosts();
+    const resident = sim.armies.raise(1, 0, 150); // Infantry
+    const marcher = sim.armies.raise(1, 2, 120, { cavalry: 120 });
+    sim.state.setOwner(2, 1);
+    const total = resident.men + marcher.men;
+
+    sim.moveArmy(1, marcher.id, 0);
+    run(sim, MARCH_TICKS * 2 + 4);
+
+    // Different makeups are two markers worth keeping distinct, not
+    // something to fold together just because they share a county.
+    const remaining = sim.armies.of(1);
+    expect(remaining).toHaveLength(2);
+    expect(remaining.every((a) => a.countyId === 0)).toBe(true);
+    expect(remaining.reduce((sum, a) => sum + a.men, 0)).toBeCloseTo(total, 3);
+  });
+
+  it('folds the smallest hosts together once a crown has more than the stacking limit standing in one place', () => {
+    const sim = twoHosts();
+    // Three hosts, right at the cap — distinct unit types, so same-type
+    // merging doesn't collapse them before the cap is even in play.
+    sim.armies.raise(1, 0, 100, { cavalry: 100 });
+    sim.armies.raise(1, 0, 110, { archers: 110 });
+    sim.armies.raise(1, 0, 120);
+    expect(sim.armies.of(1)).toHaveLength(3);
+    const totalBefore = sim.armies.of(1).reduce((sum, a) => sum + a.men, 0);
+
+    // A fourth host, marched in from elsewhere, tips it over the limit.
+    sim.state.setOwner(2, 1);
+    const incoming = sim.armies.raise(1, 2, 90, { siege: 90 });
+    const incomingMen = incoming.men;
+    sim.moveArmy(1, incoming.id, 0); // two legs: county 2 to 1 to 0, slowed by the Siege Engines in it
+    run(sim, Math.round(MARCH_TICKS * 1.8) * 2 + 4);
+
+    // Still no more than three markers, and not a single man was lost —
+    // folding two hosts together is bookkeeping, not a battle.
+    const remaining = sim.armies.of(1);
+    expect(remaining.length).toBeLessThanOrEqual(3);
+    expect(remaining.reduce((sum, a) => sum + a.men, 0)).toBeCloseTo(totalBefore + incomingMen, 1);
   });
 
   it('leaves a host alone when another only passes through on its way elsewhere', () => {
@@ -404,7 +450,7 @@ describe('war', () => {
     const second = sim.armies.of(2)[0];
     sim.moveArmy(1, first.id, 1);
     sim.moveArmy(2, second.id, 1);
-    run(sim, 60);
+    run(sim, MARCH_TICKS + 1);
     expect(sim.armies.get(first.id)!.countyId).toBe(1);
     expect(sim.armies.get(second.id)!.countyId).toBe(1);
 
@@ -413,6 +459,164 @@ describe('war', () => {
 
     expect(updates.some((u) => u.type === 'battle-fought')).toBe(true);
     expect(sim.armies.all().reduce((sum, a) => sum + a.men, 0)).toBeLessThan(before);
+  });
+
+  it('reports what each side brought, so the map can draw the balance', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    // Comfortably under what either kingdom's lands can furnish, so the
+    // difference asked for is the difference that actually shows up — a
+    // request big enough to be clamped to the same ceiling on both sides
+    // would make them equal regardless of what was asked.
+    muster(sim, 1, 0, 100);
+    muster(sim, 2, 2, 50);
+    const first = sim.armies.of(1)[0];
+    const second = sim.armies.of(2)[0];
+    sim.moveArmy(1, first.id, 1);
+    sim.moveArmy(2, second.id, 1);
+    run(sim, MARCH_TICKS + 1);
+
+    const battle = run(sim, 1).find((u) => u.type === 'battle-fought')!;
+    expect(battle).toBeDefined();
+
+    // Strengths are the men each side brought, not what it lost — the overlay
+    // draws a balance from them, and a bar fed casualties would show the
+    // fight backwards.
+    expect(battle.attackerStrength).toBeGreaterThan(0);
+    expect(battle.defenderStrength).toBeGreaterThan(0);
+    expect(battle.attackerLosses).toBeLessThan(battle.attackerStrength);
+    expect(battle.defenderLosses).toBeLessThan(battle.defenderStrength);
+
+    // The side that mustered more is reported as the larger of the two.
+    const menOf = new Map([
+      [battle.attacker, battle.attackerStrength],
+      [battle.defender, battle.defenderStrength],
+    ]);
+    expect(menOf.get(1)!).toBeGreaterThan(menOf.get(2)!);
+  });
+
+  it('strikes a wiped-out host off the map instead of leaving a ghost behind', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    muster(sim, 1, 0, 600);
+    muster(sim, 2, 2, 40);
+    const big = sim.armies.of(1)[0];
+    const doomed = sim.armies.of(2)[0];
+    sim.moveArmy(1, big.id, 1);
+    sim.moveArmy(2, doomed.id, 1);
+
+    // March in, meet, and fight it out.
+    const updates = run(sim, MARCH_TICKS + 60);
+
+    expect(sim.armies.get(doomed.id)).toBeUndefined();
+    // And the map was told, so no marker is left standing with nobody in it.
+    expect(updates.some((u) => u.type === 'army-disbanded' && u.armyId === doomed.id)).toBe(true);
+  });
+
+  it('never reports an army with no men left in it', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    muster(sim, 1, 0, 600);
+    muster(sim, 2, 2, 40);
+    sim.moveArmy(1, sim.armies.of(1)[0].id, 1);
+    sim.moveArmy(2, sim.armies.of(2)[0].id, 1);
+
+    const updates = run(sim, 500);
+    const ghosts = updates.filter((u) => u.type === 'army-moved' && u.men <= 0.5);
+    expect(ghosts).toEqual([]);
+  });
+
+  it('reports the whole side, not one host, so hosts joining raise the number', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    muster(sim, 1, 0, 600);
+    const ours = sim.armies.of(1)[0];
+    sim.moveArmy(1, ours.id, 1);
+    run(sim, 60);
+
+    // Two separate hosts of ours stand in the disputed county.
+    expect(sim.splitArmy(1, ours.id, Math.floor(ours.men / 3))).toBeUndefined();
+    expect(sim.armies.of(1).filter((a) => a.countyId === 1)).toHaveLength(2);
+
+    muster(sim, 2, 2, 150);
+    sim.moveArmy(2, sim.armies.of(2)[0].id, 1);
+    run(sim, MARCH_TICKS + 1);
+
+    // What the battle reports for our side is the sum of both hosts, so a
+    // host marching in makes the number go up rather than replacing it.
+    const ourTotal = sim.armies.strengthIn(1, 1);
+    const theirTotal = sim.armies.strengthIn(1, 2);
+    const battle = run(sim, 1).find((u) => u.type === 'battle-fought')!;
+    expect(battle).toBeDefined();
+
+    const reported = new Map([
+      [battle.attacker, battle.attackerStrength],
+      [battle.defender, battle.defenderStrength],
+    ]);
+    expect(reported.get(1)!).toBeCloseTo(ourTotal, 3);
+    expect(reported.get(2)!).toBeCloseTo(theirTotal, 3);
+    // And it really is a sum: neither of our hosts alone accounts for it.
+    for (const host of sim.armies.of(1).filter((a) => a.countyId === 1)) {
+      expect(host.men).toBeLessThan(reported.get(1)!);
+    }
+  });
+
+  it('makes an evenly matched battle ruinous for the winner too', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    // Two hosts of nearly equal size, placed directly so nothing else
+    // influences the outcome.
+    const ours = sim.armies.raise(1, 1, 500);
+    const theirs = sim.armies.raise(2, 1, 480);
+
+    run(sim, 400);
+
+    const survivor = sim.armies.get(ours.id) ?? sim.armies.get(theirs.id);
+    expect(survivor).toBeDefined();
+    // Winning a near-even fight must cost most of your army. A victor that
+    // walks away with the bulk of its men makes numbers meaningless and every
+    // close battle a formality.
+    const started = survivor!.ownerId === 1 ? 500 : 480;
+    expect(survivor!.men).toBeLessThan(started * 0.6);
+  });
+
+  it('still wins a clearly one-sided fight without being mauled', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    const ours = sim.armies.raise(1, 1, 400);
+    sim.armies.raise(2, 1, 100);
+
+    run(sim, 400);
+
+    const survivor = sim.armies.get(ours.id);
+    expect(survivor).toBeDefined();
+    // Four to one should still be decisive and comparatively cheap.
+    expect(survivor!.men).toBeGreaterThan(400 * 0.75);
+  });
+
+  it('sweeps a remnant aside at once, and barely feels it', () => {
+    const sim = readyForWar();
+    sim.declareWar(1, 2);
+    muster(sim, 1, 0, 600);
+    muster(sim, 2, 2, 100);
+    const host = sim.armies.of(1)[0];
+    const remnant = sim.armies.of(2)[0];
+    sim.moveArmy(1, host.id, 1);
+    sim.moveArmy(2, remnant.id, 1);
+    run(sim, MARCH_TICKS + 1);
+
+    // A couple of men left standing against a whole host. Composition is set
+    // alongside `men` — it, not the head count, is what a battle now weighs.
+    remnant.men = 2;
+    remnant.composition = { infantry: 2, cavalry: 0, archers: 0, siege: 0 };
+    const hostBefore = host.men;
+    run(sim, 12);
+
+    // They are gone almost immediately...
+    expect(sim.armies.get(remnant.id)).toBeUndefined();
+    // ...and cost the host next to nothing: a handful of men cannot kill
+    // dozens just by refusing to die.
+    expect(hostBefore - sim.armies.get(host.id)!.men).toBeLessThan(2);
   });
 
   it('declares a winner once one kingdom is wiped out', () => {
@@ -488,38 +692,20 @@ describe('founding villages', () => {
     return sim;
   }
 
-  it('charges more for each new village than the last', () => {
+  it('costs no gold at all, on owned land already held or on conquered ground alike', () => {
     const sim = rich();
-    const paid: number[] = [];
 
     for (let county = 1; county <= 4; county++) {
+      sim.settlers.raise(1, county, 'settler');
       const before = sim.state.kingdoms.get(1)!.gold;
       expect(sim.foundVillage(1, county)).toBeUndefined();
-      paid.push(before - sim.state.kingdoms.get(1)!.gold);
+      expect(sim.state.kingdoms.get(1)!.gold).toBe(before);
     }
-
-    for (let i = 1; i < paid.length; i++) expect(paid[i]).toBeGreaterThan(paid[i - 1]);
-    // And steeply enough to be felt, not just noticed.
-    expect(paid[paid.length - 1]).toBeGreaterThan(paid[0] * 2);
   });
 
-  it('counts conquered settlements too, so a sprawling realm pays sprawling prices', () => {
+  it('refuses a village on owned land with no settler standing there, however rich the crown is', () => {
     const sim = rich();
-    const alone = villageFoundCost(sim.state.settlementCount(1));
-
-    // Two of Baronia's settled counties change hands.
-    for (const county of [4, 5]) {
-      sim.state.county(county)!.settlement = { tier: SettlementTier.Village, population: 200 };
-      sim.state.setOwner(county, 1);
-    }
-
-    expect(villageFoundCost(sim.state.settlementCount(1))).toBeGreaterThan(alone);
-  });
-
-  it('refuses a village the crown cannot pay for', () => {
-    const sim = rich();
-    sim.state.kingdoms.get(1)!.gold = 10;
-    expect(sim.foundVillage(1, 1)).toContain('Not enough gold');
+    expect(sim.foundVillage(1, 1)).toContain('settler');
   });
 });
 
@@ -539,13 +725,17 @@ describe('mustering a levy', () => {
     expect(sim.armies.of(1)).toHaveLength(0);
     expect(sim.musteringMen(1)).toBeGreaterThan(0);
 
-    run(sim, musterTicks(200) + 2);
+    run(sim, musterTicks(200, 1) + 2);
     expect(sim.armies.of(1)).toHaveLength(1);
     expect(sim.musteringMen(1)).toBe(0);
   });
 
-  it('takes longer to gather a great host than a warband', () => {
-    expect(musterTicks(600)).toBeGreaterThan(musterTicks(60));
+  it('takes longer to gather a great host than a warband, at the same Production rate', () => {
+    expect(musterTicks(600, 1)).toBeGreaterThan(musterTicks(60, 1));
+  });
+
+  it('gathers faster in a more productive settlement, all else equal', () => {
+    expect(musterTicks(200, 2)).toBeLessThan(musterTicks(200, 1));
   });
 
   it('reports the muster while it gathers, so the crown can see it coming', () => {
@@ -588,7 +778,7 @@ describe('where levies come from', () => {
     expect(populationBefore - populationAfter).toBeCloseTo(menCalled, 3);
 
     // ...and exactly those men are the ones who show up.
-    run(sim, musterTicks(120) + 2);
+    run(sim, musterTicks(120, 1) + 2);
     expect(sim.armies.of(1)[0].men).toBeCloseTo(menCalled, 3);
   });
 

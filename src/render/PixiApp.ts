@@ -9,12 +9,11 @@ export interface PixiAppHandle {
   manifest: MapManifest;
 }
 
-const MINIMAP_TARGET_WIDTH = 170;
-
 /**
  * Bootstraps the Pixi renderer for an already-loaded compiled map and wires
- * up the camera (pan/zoom/drag, clamped to the map bounds) plus a minimap
- * built from the map's downsampled mip level.
+ * up the camera (pan/zoom/drag, clamped to the map bounds). The minimap
+ * lives outside this — see `MinimapLayer`, which needs territory and fog
+ * data this module has no access to.
  */
 export async function createPixiApp(container: HTMLElement, map: CompiledMap): Promise<PixiAppHandle> {
   const app = new Application();
@@ -61,10 +60,6 @@ export async function createPixiApp(container: HTMLElement, map: CompiledMap): P
   viewport.setZoom(fitScale, true);
   viewport.moveCenter(worldWidth / 2, worldHeight / 2);
 
-  const minimap = buildMinimap(map);
-  minimap.position.set(14, container.clientHeight - minimap.height - 14);
-  app.stage.addChild(minimap);
-
   return { app, viewport, manifest: map.manifest };
 }
 
@@ -76,13 +71,4 @@ function computeFitScale(container: HTMLElement, worldWidth: number, worldHeight
   const scaleX = container.clientWidth / worldWidth;
   const scaleY = container.clientHeight / worldHeight;
   return Math.min(scaleX, scaleY) * 0.95;
-}
-
-function buildMinimap({ mip, manifest }: CompiledMap): Sprite {
-  const { width, height } = manifest.mip;
-  const sprite = new Sprite(buildTerrainTexture(mip, width, height));
-  sprite.scale.set(MINIMAP_TARGET_WIDTH / width);
-  sprite.alpha = 0.92;
-  sprite.eventMode = 'none';
-  return sprite;
 }

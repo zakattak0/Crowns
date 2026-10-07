@@ -17,11 +17,16 @@ export function RealmCanvas({ setup }: { setup: RealmSetup }) {
     let handle: RealmSessionHandle | undefined;
 
     startRealmSession(container, setup).then((created) => {
+      // The effect may already have been torn down while this was loading —
+      // React runs effects twice in development, and changing map or
+      // restarting replaces a session mid-load. Only the survivor takes the
+      // controls.
       if (cancelled) {
         created.destroy();
         return;
       }
       handle = created;
+      created.activate();
     });
 
     return () => {

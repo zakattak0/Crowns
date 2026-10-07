@@ -29,7 +29,7 @@ export function findCountyPath(
 
   for (let head = 0; head < queue.length; head++) {
     const current = queue[head];
-    for (const neighbour of map.info(current)?.neighbours ?? []) {
+    for (const neighbour of map.connections(current)) {
       if (cameFrom.has(neighbour)) continue;
       // The destination is checked above, so it is always allowed to be the
       // final step even if the search would otherwise skip it.
@@ -70,7 +70,7 @@ export function countyDistances(map: CountyMap, from: number, passable?: Passabl
   for (let head = 0; head < queue.length; head++) {
     const current = queue[head];
     const next = distances.get(current)! + 1;
-    for (const neighbour of map.info(current)?.neighbours ?? []) {
+    for (const neighbour of map.connections(current)) {
       if (distances.has(neighbour)) continue;
       if (passable && !passable(neighbour)) continue;
       distances.set(neighbour, next);

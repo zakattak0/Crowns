@@ -21,7 +21,12 @@ export interface MapManifest {
     tileCount: number;
     neighbours: number[];
     coastal: boolean;
+    seaLinks?: number[];
   }>;
+  /** Narrow straits an army can cross, with the shores at either end. */
+  seaCrossings?: Array<{ a: number; b: number; fromTile: number; toTile: number }>;
+  /** Direct links around a Mountain county, so a range never walls off a region entirely. */
+  mountainPasses?: Array<{ a: number; b: number }>;
   generatedAt: string;
 }
 

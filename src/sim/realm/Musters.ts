@@ -1,18 +1,39 @@
 import type { PlayerId } from '../Game';
-
-/** Ticks to call up a levy at all, before its size is counted. */
-export const MUSTER_BASE_TICKS = 26;
+import { normalizeComposition, totalOf, type Composition } from './UnitTypes';
 
 /**
- * Ticks per man on top of that. Word has to reach the villages and the men
+ * Work to call up a levy at all, before its size is counted. Turned into
+ * ticks by dividing by the settlement's Production rate, so it is always
+ * visible gathering for a while before it exists — a rival army that appears
+ * between one glance and the next looks conjured, however honestly its men
+ * were paid for.
+ */
+export const MUSTER_BASE_WORK = 40;
+
+/**
+ * Work per man on top of that. Word has to reach the villages and the men
  * have to walk in, so a great host takes noticeably longer to gather than a
  * warband — which is what makes calling one up a decision made in advance
  * rather than the instant an enemy appears.
  */
-export const MUSTER_TICKS_PER_MAN = 0.11;
+export const MUSTER_WORK_PER_MAN = 0.11;
 
-export function musterTicks(men: number): number {
-  return Math.round(MUSTER_BASE_TICKS + men * MUSTER_TICKS_PER_MAN);
+/** However productive the settlement, a muster is never announced and ready in the same breath. */
+export const MIN_MUSTER_TICKS = 8;
+
+/** Work required to raise a levy of this size — what a settlement's Production has to work through. */
+export function musterWork(men: number): number {
+  return MUSTER_BASE_WORK + men * MUSTER_WORK_PER_MAN;
+}
+
+/**
+ * Ticks a muster of this size actually takes, given the settlement's current
+ * Production rate. A village musters at the same pace the game always had;
+ * a city, or a county a Worker has improved, calls up the same host faster —
+ * training time is no longer a plain function of the levy's size alone.
+ */
+export function musterTicks(men: number, productionPerTick: number): number {
+  return Math.max(MIN_MUSTER_TICKS, Math.round(musterWork(men) / Math.max(0.01, productionPerTick)));
 }
 
 /** Men on their way to the muster field, not yet an army. */
@@ -21,6 +42,8 @@ export interface Muster {
   ownerId: PlayerId;
   countyId: number;
   men: number;
+  /** What it will be once it arrives — Infantry unless raised otherwise. */
+  composition: Composition;
   ticksRemaining: number;
   totalTicks: number;
 }
@@ -35,9 +58,24 @@ export class Musters {
   private readonly musters = new Map<number, Muster>();
   private nextId = 1;
 
-  begin(ownerId: PlayerId, countyId: number, men: number): Muster {
-    const totalTicks = musterTicks(men);
-    const muster: Muster = { id: this.nextId++, ownerId, countyId, men, ticksRemaining: totalTicks, totalTicks };
+  begin(
+    ownerId: PlayerId,
+    countyId: number,
+    men: number,
+    productionPerTick: number,
+    composition?: Partial<Composition>,
+  ): Muster {
+    const totalTicks = musterTicks(men, productionPerTick);
+    const filled = normalizeComposition(composition ?? {}, men);
+    const muster: Muster = {
+      id: this.nextId++,
+      ownerId,
+      countyId,
+      men: totalOf(filled),
+      composition: filled,
+      ticksRemaining: totalTicks,
+      totalTicks,
+    };
     this.musters.set(muster.id, muster);
     return muster;
   }

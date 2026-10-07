@@ -11,6 +11,8 @@ export class RealmState {
   readonly map: CountyMap;
   readonly kingdoms = new Map<PlayerId, Kingdom>();
   readonly counties = new Map<number, CountyState>();
+  /** Which crown finished each wonder first — see `Monuments.ts`. At most one claimant, ever, per wonder. */
+  readonly monumentsBuilt = new Map<string, PlayerId>();
   private readonly held = new Map<PlayerId, Set<number>>();
 
   constructor(map: CountyMap) {
@@ -63,7 +65,7 @@ export class RealmState {
   bordersOf(playerId: PlayerId): number[] {
     const result = new Set<number>();
     for (const countyId of this.countiesOf(playerId)) {
-      for (const neighbour of this.map.info(countyId)?.neighbours ?? []) {
+      for (const neighbour of this.map.connections(countyId)) {
         if (this.ownerOf(neighbour) !== playerId) result.add(neighbour);
       }
     }

@@ -1,7 +1,11 @@
+import { useEffect } from 'react';
 import { RealmCanvas } from './render/RealmCanvas';
 import { CountyPanel } from './ui/realm/CountyPanel';
-import { RealmFeed, RealmHud, RealmNotice, RealmSpeed } from './ui/realm/RealmHud';
+import { HoverInfo } from './ui/realm/HoverInfo';
+import { PeaceOffers, RealmFeed, RealmHud, RealmNotice, TurnControls, UnitOrdersWarning } from './ui/realm/RealmHud';
 import { RealmMenu } from './ui/realm/RealmMenu';
+import { ResearchWarning, TechPanel } from './ui/realm/TechPanel';
+import { UnitPanel } from './ui/realm/UnitPanel';
 import { useRealmStore } from './ui/state/realmStore';
 import './App.css';
 
@@ -11,6 +15,8 @@ function PauseMenu() {
   const restart = useRealmStore((s) => s.restart);
   const returnToMenu = useRealmStore((s) => s.returnToMenu);
   const gameOver = useRealmStore((s) => s.gameOver);
+  const debugMode = useRealmStore((s) => s.debugMode);
+  const setDebugMode = useRealmStore((s) => s.setDebugMode);
 
   if (!open || gameOver) return null;
   return (
@@ -21,6 +27,10 @@ function PauseMenu() {
           <button type="button" className="primary-button" onClick={() => setMenuOpen(false)}>
             Resume
           </button>
+          <label className="debug-toggle">
+            <input type="checkbox" checked={debugMode} onChange={(event) => setDebugMode(event.target.checked)} />
+            Debug mode — see the whole map, fog off (also: ` key)
+          </label>
           <button type="button" className="secondary-button" onClick={restart}>
             Begin a new reign
           </button>
@@ -61,6 +71,23 @@ function App() {
   const setup = useRealmStore((s) => s.setup);
   const restartCount = useRealmStore((s) => s.restartCount);
   const setMenuOpen = useRealmStore((s) => s.setMenuOpen);
+  const debugMode = useRealmStore((s) => s.debugMode);
+  const hasUnitSelected = useRealmStore((s) => s.selectedArmy !== null || s.selectedSettler !== null);
+
+  // A quick toggle for testing, so debug mode doesn't require digging into
+  // the pause menu every time: the backtick key, same corner of the keyboard
+  // most dev-console shortcuts live in.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '`' || event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return;
+      const store = useRealmStore.getState();
+      store.setDebugMode(!store.debugMode);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   if (phase === 'menu') return <RealmMenu />;
 
@@ -70,6 +97,8 @@ function App() {
     <div className="app-shell">
       <RealmCanvas key={`${setup.mapId}-${setup.rivalCount}-${restartCount}`} setup={setup} />
 
+      {debugMode ? <div className="debug-banner">Debug mode — fog off</div> : null}
+
       {choosing ? (
         <div className="spawn-prompt">
           <h2>Choose your seat</h2>
@@ -77,24 +106,27 @@ function App() {
         </div>
       ) : (
         <>
-          <div className="hud-top-left">
-            <RealmHud />
-          </div>
-          <div className="hud-bottom-left">
-            <CountyPanel />
-          </div>
-          <div className="hud-bottom-right">
+          <div className="hud-bottom-left">{hasUnitSelected ? <UnitPanel /> : <CountyPanel />}</div>
+          <div className="hud-bottom-center">
             <RealmFeed />
           </div>
+          <div className="hud-bottom-right">
+            <ResearchWarning />
+            <UnitOrdersWarning />
+            <TurnControls />
+          </div>
+          <PeaceOffers />
+          <HoverInfo />
         </>
       )}
 
-      <div className="hud-top-right">
-        <div className="hud-row">
+      <div className="hud-top-banner">
+        {choosing ? <span className="hud-top-banner__spacer" /> : <RealmHud />}
+        <div className="hud-top-banner__right">
+          {choosing ? null : <TechPanel />}
           <button type="button" className="panel-toggle" onClick={() => setMenuOpen(true)}>
             ☰ Menu
           </button>
-          {choosing ? null : <RealmSpeed />}
         </div>
       </div>
 

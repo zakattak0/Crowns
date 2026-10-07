@@ -1,8 +1,28 @@
 import type { PlayerId } from '../Game';
-import type { CountyMap } from './CountyMap';
+import { CountyTerrain, type CountyMap } from './CountyMap';
+import { UNIT_TYPES, marchMultiplier, normalizeComposition, scaleComposition, totalOf, type Composition } from './UnitTypes';
 
-/** Ticks an army takes to march from one county to the next. */
+/**
+ * How much longer a leg takes ending in Highland — rough but passable
+ * ground. Mountain is a step further: not slow, but a wall. `CountyMap`
+ * drops every link touching a Mountain county from the graph entirely, so a
+ * march into one is never offered as a route to begin with — see its
+ * mountain-pass handling for how the map stays connected around them.
+ */
+export const HIGHLAND_MARCH_MULTIPLIER = 1.5;
+
+/** Ticks an army takes to march from one county to the next, for a plain infantry host. */
 const MARCH_TICKS = 34;
+
+/** Hosts of one owner allowed to stand together in a county before they're folded down. */
+export const MAX_STACK = 3;
+
+/**
+ * A sea crossing takes longer than the same distance overland: boats have to
+ * be found, the host ferried over in loads, and landed on the far shore. It
+ * is what stops a strait being simply another road.
+ */
+export const SEA_CROSSING_TICKS = Math.round(MARCH_TICKS * 1.8);
 
 /** Smallest force worth keeping as its own host, so a split can't leave a rump of nobody. */
 export const MIN_HOST = 10;
@@ -12,7 +32,10 @@ export interface Army {
   ownerId: PlayerId;
   /** County the army stands in. */
   countyId: number;
+  /** Always exactly the sum of `composition` — kept in step on every mutation. */
   men: number;
+  /** What the host is made of. An army raised without saying otherwise is all Infantry. */
+  composition: Composition;
   /** Where it is marching, if anywhere. Always equal to `route[0]` while on the road. */
   marchingTo?: number;
   marchProgress: number;
@@ -21,6 +44,25 @@ export interface Army {
    * a county that doesn't border you is just a route with several legs.
    */
   route: number[];
+  /** Ticks this leg takes — longer when the host is crossing water, and shaped by what it's made of. */
+  legTicks: number;
+}
+
+/**
+ * How much longer marching into a county's own terrain takes, on top of
+ * everything else. Mountain never reaches this — nothing can path there —
+ * but the check stays harmless rather than assuming it can't happen.
+ */
+export function terrainMarchMultiplier(map: CountyMap, countyId: number): number {
+  const terrain = map.terrainOf(countyId);
+  if (terrain === CountyTerrain.Highland) return HIGHLAND_MARCH_MULTIPLIER;
+  return 1;
+}
+
+/** How long the next leg takes, given the water it may cross, the ground it ends on, and what the host is made of. */
+function legTicksFor(map: CountyMap, army: Army, next: number): number {
+  const base = map.isSeaCrossing(army.countyId, next) ? SEA_CROSSING_TICKS : MARCH_TICKS;
+  return Math.round(base * marchMultiplier(army.composition) * terrainMarchMultiplier(map, next));
 }
 
 export interface ArmyArrival {
@@ -35,16 +77,34 @@ export interface ArmyArrival {
  * they occupy a county, they take time to march, and they can only be in one
  * place — so a war is fought by choosing where your men actually are.
  *
- * Hosts of the same crown that end up in the same county combine, so a
- * campaign doesn't slowly silt up into a dozen overlapping markers. Splitting
- * one is the deliberate way back out of that.
+ * Up to `MAX_STACK` of a crown's hosts may stand together in one county at
+ * once — enough to keep a garrison and a field army distinct — beyond that
+ * they fold together, so a campaign never silts up into an unbounded pile of
+ * overlapping markers. Splitting one apart is the deliberate way to get more
+ * than one host standing somewhere in the first place.
  */
 export class Armies {
   private readonly armies = new Map<number, Army>();
   private nextId = 1;
 
-  raise(ownerId: PlayerId, countyId: number, men: number): Army {
-    const army: Army = { id: this.nextId++, ownerId, countyId, men, marchProgress: 0, route: [] };
+  /**
+   * Raises a new host. `composition` may be partial — anything unspecified is
+   * assumed to be Infantry — or omitted entirely, which is every existing
+   * caller: a plain `men` number still raises a plain Infantry host, exactly
+   * as it always has.
+   */
+  raise(ownerId: PlayerId, countyId: number, men: number, composition?: Partial<Composition>): Army {
+    const filled = normalizeComposition(composition ?? {}, men);
+    const army: Army = {
+      id: this.nextId++,
+      ownerId,
+      countyId,
+      men: totalOf(filled),
+      composition: filled,
+      marchProgress: 0,
+      route: [],
+      legTicks: MARCH_TICKS,
+    };
     this.armies.set(army.id, army);
     return army;
   }
@@ -91,6 +151,7 @@ export class Armies {
     army.route = [...route];
     army.marchingTo = route[0];
     army.marchProgress = 0;
+    army.legTicks = legTicksFor(map, army, route[0]);
     return true;
   }
 
@@ -122,52 +183,99 @@ export class Armies {
 
     army.marchingTo = army.route[0];
     army.marchProgress = 0;
+    army.legTicks = legTicksFor(map, army, army.route[0]);
     return true;
   }
 
   /**
-   * Combines every host a crown has standing in one county into a single
-   * army, and reports the ones that were absorbed so they can be struck off
-   * the map. The largest host swallows the rest, so the marker the player has
-   * been watching is the one that survives.
+   * Keeps a crown's hosts standing in one county tidy, and reports every one
+   * folded away so it can be struck off the map. Two rules, in order:
+   *
+   * First, hosts made of exactly the same unit type always combine on
+   * sight — there is never a reason to track two identical Infantry stacks
+   * (or two identical Cavalry ones) separately, the moment one arrives
+   * where the other already stands.
+   *
+   * Second, whatever's left is capped at `MAX_STACK` distinct armies — a
+   * garrison and a field army of genuinely different makeups are two
+   * markers worth keeping apart, not clutter to tidy away the instant
+   * anything else happens in that county, but a county doesn't silt up
+   * into an unbounded pile of overlapping markers either. Only once a new
+   * arrival would make a fourth does anything beyond rule one actually
+   * combine, smallest hosts first, so the ones a player is most likely
+   * tracking (the largest) survive as themselves.
    */
   mergeIn(countyId: number, ownerId: PlayerId): number[] {
     const present = this.in(countyId).filter((army) => army.ownerId === ownerId);
-    if (present.length < 2) return [];
+    const removed: number[] = [];
 
-    present.sort((a, b) => b.men - a.men || a.id - b.id);
-    const [host, ...absorbed] = present;
-
-    for (const army of absorbed) {
-      host.men += army.men;
+    const bySignature = new Map<string, Army>();
+    for (const army of present) {
+      const signature = UNIT_TYPES.filter((type) => army.composition[type] > 0).join(',');
+      const sink = bySignature.get(signature);
+      if (!sink) {
+        bySignature.set(signature, army);
+        continue;
+      }
+      sink.men += army.men;
+      for (const type of UNIT_TYPES) sink.composition[type] += army.composition[type];
       this.armies.delete(army.id);
+      removed.push(army.id);
     }
-    return absorbed.map((army) => army.id);
+
+    const remaining = [...bySignature.values()];
+    if (remaining.length > MAX_STACK) {
+      remaining.sort((a, b) => b.men - a.men || a.id - b.id);
+      const sink = remaining[MAX_STACK - 1];
+      const overflow = remaining.slice(MAX_STACK);
+      for (const army of overflow) {
+        sink.men += army.men;
+        for (const type of UNIT_TYPES) sink.composition[type] += army.composition[type];
+        this.armies.delete(army.id);
+        removed.push(army.id);
+      }
+    }
+    return removed;
   }
 
   /**
    * Peels men off a standing army into a host of their own, so a player can
    * garrison one county and press on with the rest. Returns undefined when
-   * either side of the split would be too small to be an army at all.
+   * either side of the split would be too small to be an army at all. The
+   * composition is split in the same proportion as the host it came from —
+   * you cannot conjure a detachment of pure cavalry out of a mixed army by
+   * splitting it.
    */
   split(armyId: number, men: number): Army | undefined {
     const army = this.armies.get(armyId);
     if (!army || army.marchingTo !== undefined) return undefined;
     if (men < MIN_HOST || army.men - men < MIN_HOST) return undefined;
 
-    army.men -= men;
-    return this.raise(army.ownerId, army.countyId, men);
+    const moved = scaleComposition(army.composition, army.men > 0 ? men / army.men : 0);
+    const movedMen = totalOf(moved);
+    for (const type of UNIT_TYPES) army.composition[type] -= moved[type];
+    army.men = totalOf(army.composition);
+    return this.raise(army.ownerId, army.countyId, movedMen, moved);
   }
 
   disband(armyId: number): void {
     this.armies.delete(armyId);
   }
 
-  /** Removes an army that has been wiped out, returning true if it was. */
-  private cull(army: Army): boolean {
-    if (army.men > 0.5) return false;
-    this.armies.delete(army.id);
-    return true;
+  /**
+   * Strikes off every host that has been wiped out, returning their ids so
+   * they can be struck off the map too. An army whose last man has fallen has
+   * to be *announced* gone, not merely deleted — a marker nobody was told
+   * about becomes a ghost standing on the field with no men in it.
+   */
+  cullEmpty(): number[] {
+    const destroyed: number[] = [];
+    for (const army of this.all()) {
+      if (army.men > 0.5) continue;
+      this.armies.delete(army.id);
+      destroyed.push(army.id);
+    }
+    return destroyed;
   }
 
   /** Advances every march; returns the armies that finished a leg this tick. */
@@ -175,16 +283,16 @@ export class Armies {
     const arrivals: ArmyArrival[] = [];
 
     for (const army of this.all()) {
-      if (this.cull(army)) continue;
       if (army.marchingTo === undefined) continue;
 
       army.marchProgress += 1;
-      if (army.marchProgress < MARCH_TICKS) continue;
+      if (army.marchProgress < army.legTicks) continue;
 
       const from = army.countyId;
       army.countyId = army.marchingTo;
       army.marchingTo = undefined;
       army.marchProgress = 0;
+      army.legTicks = MARCH_TICKS;
       army.route.shift();
       arrivals.push({ army, from, journeyComplete: army.route.length === 0 });
     }
@@ -194,13 +302,18 @@ export class Armies {
 
   /** How far along its march an army is, 0..1, for drawing it between counties. */
   marchFraction(army: Army): number {
-    return army.marchingTo === undefined ? 0 : Math.min(1, army.marchProgress / MARCH_TICKS);
+    return army.marchingTo === undefined ? 0 : Math.min(1, army.marchProgress / Math.max(1, army.legTicks));
   }
 
-  removeAllOf(ownerId: PlayerId): void {
+  /** Removes a fallen crown's hosts, returning their ids so the map can clear them. */
+  removeAllOf(ownerId: PlayerId): number[] {
+    const removed: number[] = [];
     for (const army of this.all()) {
-      if (army.ownerId === ownerId) this.armies.delete(army.id);
+      if (army.ownerId !== ownerId) continue;
+      this.armies.delete(army.id);
+      removed.push(army.id);
     }
+    return removed;
   }
 }
 

@@ -15,8 +15,8 @@
   "totalTileCount": 934990,
   "landTileCount": 455044,
   "terrainCounts": {
-    "plains": 304880,
-    "highland": 109210,
+    "plains": 304879,
+    "highland": 109211,
     "mountain": 40954
   },
   "mip": {
@@ -80,5 +80,5 @@
     "Ukraine",
     "United Kingdom"
   ],
-  "generatedAt": "2026-09-09T20:55:14.499Z"
+  "generatedAt": "2026-10-01T00:04:56.071Z"
 }

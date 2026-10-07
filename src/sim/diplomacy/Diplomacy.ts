@@ -26,9 +26,11 @@ export interface Standing {
   relation: Relation;
   /** Tick the current agreement lapses; ignored for neutral and war. */
   expiresAtTick: number;
+  /** Tick this standing began, so a war's age can be asked about. */
+  sinceTick: number;
 }
 
-const NEUTRAL_STANDING: Standing = { relation: Relation.Neutral, expiresAtTick: 0 };
+const NEUTRAL_STANDING: Standing = { relation: Relation.Neutral, expiresAtTick: 0, sinceTick: 0 };
 
 /** Unordered pair key, so a relation is symmetric by construction. */
 function pairKey(a: PlayerId, b: PlayerId): string {
@@ -93,6 +95,16 @@ export class Diplomacy {
     return this.relation(a, b) === Relation.War;
   }
 
+  /**
+   * How long two nations have been fighting. A war that can be called off the
+   * moment it is declared is not a war, so callers use this to refuse a peace
+   * nobody has yet bled for.
+   */
+  warAge(a: PlayerId, b: PlayerId, tick: number): number {
+    const standing = this.standing(a, b);
+    return standing.relation === Relation.War ? tick - standing.sinceTick : 0;
+  }
+
   allied(a: PlayerId, b: PlayerId): boolean {
     return this.relation(a, b) === Relation.Alliance;
   }
@@ -115,10 +127,10 @@ export class Diplomacy {
     return undefined;
   }
 
-  declareWar(a: PlayerId, b: PlayerId): boolean {
+  declareWar(a: PlayerId, b: PlayerId, tick = 0): boolean {
     if (a === b || !this.canAttack(a, b)) return false;
     if (this.relation(a, b) === Relation.War) return false;
-    this.standings.set(pairKey(a, b), { relation: Relation.War, expiresAtTick: 0 });
+    this.standings.set(pairKey(a, b), { relation: Relation.War, expiresAtTick: 0, sinceTick: tick });
     // You don't keep trading with someone you've just invaded.
     this.tradePacts.delete(pairKey(a, b));
     return true;
@@ -130,6 +142,7 @@ export class Diplomacy {
     this.standings.set(pairKey(a, b), {
       relation: Relation.Truce,
       expiresAtTick: tick + TRUCE_DURATION_TICKS,
+      sinceTick: tick,
     });
     return true;
   }
@@ -140,6 +153,7 @@ export class Diplomacy {
     this.standings.set(pairKey(a, b), {
       relation: Relation.Alliance,
       expiresAtTick: tick + ALLIANCE_DURATION_TICKS,
+      sinceTick: tick,
     });
     return true;
   }
