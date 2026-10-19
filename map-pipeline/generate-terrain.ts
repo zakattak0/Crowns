@@ -18,17 +18,62 @@ interface MountainRange {
 }
 
 const MOUNTAIN_RANGES: MountainRange[] = [
-  { name: 'Alps', lon: 9.5, lat: 46.3, radius: 3.4, strength: 1.1 },
+  // The Alps proper, as a barrier between Italy and the rest of the
+  // continent — split into a western (French/Swiss) and eastern
+  // (Austrian/Slovenian) bump rather than one circle, since a single
+  // Gaussian can't really cover the real range's long curved arc. Keep
+  // `{ lon: 9.5, lat: 46.3 }` exactly as it is — generate-terrain.test.ts
+  // pins a test to those coordinates.
+  { name: 'Alps (west)', lon: 9.5, lat: 46.3, radius: 3.4, strength: 1.1 },
+  { name: 'Alps (east)', lon: 13.8, lat: 47.2, radius: 2.1, strength: 0.9 },
   { name: 'Pyrenees', lon: 0.5, lat: 42.7, radius: 1.9, strength: 1.0 },
   { name: 'Carpathians', lon: 24, lat: 47.3, radius: 3.8, strength: 0.85 },
-  { name: 'Apennines', lon: 13, lat: 42.8, radius: 2.6, strength: 0.75 },
-  { name: 'Dinaric Alps', lon: 17.5, lat: 44, radius: 2.8, strength: 0.8 },
+  // The Apennines run the length of Italy, but as a narrow spine, not a
+  // blob the width of the whole peninsula — three smaller bumps down the
+  // centre line leave the Po Valley, and the coastal lowlands on both
+  // sides the whole way down, properly habitable.
+  { name: 'Apennines (north)', lon: 11, lat: 44.3, radius: 0.95, strength: 0.65 },
+  { name: 'Apennines (central)', lon: 13.3, lat: 42.2, radius: 0.95, strength: 0.65 },
+  { name: 'Apennines (south)', lon: 16, lat: 39.6, radius: 0.95, strength: 0.6 },
+  // Hugs the eastern Adriatic coast — kept narrow so it doesn't reach
+  // across the sea onto Italy's own coastline opposite it.
+  { name: 'Dinaric Alps', lon: 17.3, lat: 43.8, radius: 1.4, strength: 0.6 },
   { name: 'Scottish Highlands', lon: -4.5, lat: 57, radius: 2.1, strength: 0.85 },
   { name: 'Massif Central', lon: 3, lat: 45, radius: 2, strength: 0.55 },
   { name: 'Scandinavian Mountains', lon: 8, lat: 62, radius: 4, strength: 0.9 },
   { name: 'Caucasus', lon: 44, lat: 42.5, radius: 3, strength: 1.0 },
   { name: 'Ural Mountains', lon: 59, lat: 60, radius: 3.5, strength: 0.7 },
   { name: 'Atlas Mountains', lon: -5, lat: 32, radius: 3, strength: 0.7 },
+
+  // The rest of the world — only the `world` map's bbox is wide enough to
+  // reach most of these, but they're harmless everywhere else (the cutoff
+  // at `radius * 2` means a range nowhere near a given map's bbox costs
+  // nothing to compute and biases nothing). Long ranges get several
+  // smaller bumps down their spine rather than one big circle, the same
+  // fix the Apennines needed — a single Gaussian wide enough to cover the
+  // whole length of the Andes or the Rockies would swallow every lowland
+  // next to them too.
+  { name: 'Rocky Mountains (north)', lon: -116, lat: 51, radius: 2.6, strength: 0.85 },
+  { name: 'Rocky Mountains (central)', lon: -108.5, lat: 40, radius: 2.4, strength: 0.85 },
+  { name: 'Rocky Mountains (south)', lon: -106, lat: 35.5, radius: 1.8, strength: 0.7 },
+  { name: 'Sierra Nevada / Cascades', lon: -120.5, lat: 42, radius: 2.2, strength: 0.75 },
+  { name: 'Andes (north)', lon: -76, lat: 2, radius: 2, strength: 0.9 },
+  { name: 'Andes (central)', lon: -69.5, lat: -18, radius: 2.4, strength: 1.0 },
+  { name: 'Andes (south)', lon: -71, lat: -40, radius: 2.2, strength: 0.85 },
+  // One radius-4 circle here used to reach all the way down into the
+  // Indo-Gangetic plain and make Delhi mountainous — split along the real
+  // arc instead, the same fix the Apennines needed.
+  { name: 'Himalayas (west)', lon: 77, lat: 33, radius: 1.7, strength: 1.0 },
+  { name: 'Himalayas (central)', lon: 84, lat: 28.5, radius: 1.9, strength: 1.1 },
+  { name: 'Himalayas (east)', lon: 92, lat: 27.5, radius: 1.7, strength: 0.95 },
+  { name: 'Karakoram / Hindu Kush', lon: 72, lat: 36, radius: 2, strength: 0.9 },
+  { name: 'Zagros Mountains', lon: 47.5, lat: 33, radius: 2.4, strength: 0.7 },
+  { name: 'Japanese Alps', lon: 137.8, lat: 36.2, radius: 1.3, strength: 0.8 },
+  { name: 'Great Dividing Range (north)', lon: 145.5, lat: -17, radius: 2, strength: 0.6 },
+  { name: 'Great Dividing Range (south)', lon: 148.5, lat: -36, radius: 2.2, strength: 0.65 },
+  { name: 'Southern Alps (NZ)', lon: 170.5, lat: -43.5, radius: 1.6, strength: 0.9 },
+  { name: 'Ethiopian Highlands', lon: 39, lat: 9, radius: 2.4, strength: 0.6 },
+  { name: 'Drakensberg', lon: 29, lat: -29, radius: 1.8, strength: 0.6 },
 ];
 
 /**

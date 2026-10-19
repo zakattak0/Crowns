@@ -463,77 +463,79 @@ export function CountyPanel() {
             </button>
           ) : null}
 
-          <div className="muster">
-            <label className="muster__row">
-              <span>Levy</span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={levyShare}
-                disabled={levyCeiling < MIN_LEVY}
-                onChange={(event) => setLevyShare(Number(event.target.value))}
-              />
-              <output>{levyCeiling >= MIN_LEVY ? `${levyMen} men` : '—'}</output>
-            </label>
+          {view.tier ? (
+            <div className="muster">
+              <label className="muster__row">
+                <span>Levy</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={levyShare}
+                  disabled={levyCeiling < MIN_LEVY}
+                  onChange={(event) => setLevyShare(Number(event.target.value))}
+                />
+                <output>{levyCeiling >= MIN_LEVY ? `${levyMen} men` : '—'}</output>
+              </label>
 
-            {levyCeiling >= MIN_LEVY ? (
-              <div className="muster__composition">
-                {unlockedIronTypes.map((type) => (
-                  <label key={type} className="muster__row muster__row--type">
-                    <span>{IRON_TYPE_LABEL[type]}</span>
-                    <input
-                      type="range"
-                      min={0}
-                      max={levyMen}
-                      step={1}
-                      value={ironAlloc[type]}
-                      onChange={(event) =>
-                        setIronAlloc((prev) => ({ ...prev, [type]: Number(event.target.value) }))
-                      }
-                    />
-                    <output>{type === 'cavalry' ? composition.cavalry : composition.siege} men</output>
-                  </label>
-                ))}
-                {lockedIronTypes.map((type) => (
-                  <p key={type} className="county-panel__note county-panel__note--quiet">
-                    {IRON_TYPE_LABEL[type]} needs {unlockRequirement(type)?.name ?? 'a technology'} researched first.
+              {levyCeiling >= MIN_LEVY ? (
+                <div className="muster__composition">
+                  {unlockedIronTypes.map((type) => (
+                    <label key={type} className="muster__row muster__row--type">
+                      <span>{IRON_TYPE_LABEL[type]}</span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={levyMen}
+                        step={1}
+                        value={ironAlloc[type]}
+                        onChange={(event) =>
+                          setIronAlloc((prev) => ({ ...prev, [type]: Number(event.target.value) }))
+                        }
+                      />
+                      <output>{type === 'cavalry' ? composition.cavalry : composition.siege} men</output>
+                    </label>
+                  ))}
+                  {lockedIronTypes.map((type) => (
+                    <p key={type} className="county-panel__note county-panel__note--quiet">
+                      {IRON_TYPE_LABEL[type]} needs {unlockRequirement(type)?.name ?? 'a technology'} researched first.
+                    </p>
+                  ))}
+                  <p className="county-panel__note county-panel__note--quiet">
+                    {composition.infantry} infantry
+                    {ironCost > 0 ? ` · needs ${ironCost} iron (you have ${Math.floor(stats.iron)})` : ''}
                   </p>
-                ))}
-                <p className="county-panel__note county-panel__note--quiet">
-                  {composition.infantry} infantry
-                  {ironCost > 0 ? ` · needs ${ironCost} iron (you have ${Math.floor(stats.iron)})` : ''}
-                </p>
-              </div>
-            ) : null}
+                </div>
+              ) : null}
 
-            <button
-              type="button"
-              className="order-button"
-              disabled={!canMuster}
-              onClick={() =>
-                order({
-                  order: 'raise-army',
-                  playerId: PLAYER_ID,
-                  countyId: selected,
-                  men: levyMen,
-                  composition,
-                })
-              }
-            >
-              Summon the levy <span>{levyCost}g · {turnsLabel(musterTicks(levyMen, productionPerTick))}</span>
-            </button>
-            {!canMuster ? (
-              <p className="county-panel__note">
-                {stats.levyAvailable < MIN_LEVY
-                  ? 'Your lands cannot spare the men yet — settlements need people first.'
-                  : levyCeiling < MIN_LEVY
-                    ? `Not enough gold to pay a levy — you need ${Math.ceil(MIN_LEVY * LEVY_GOLD_PER_MAN)}g.`
-                    : 'Not enough iron for that many Cavalry or Siege Engines.'}
-              </p>
-            ) : null}
-          </div>
+              <button
+                type="button"
+                className="order-button"
+                disabled={!canMuster}
+                onClick={() =>
+                  order({
+                    order: 'raise-army',
+                    playerId: PLAYER_ID,
+                    countyId: selected,
+                    men: levyMen,
+                    composition,
+                  })
+                }
+              >
+                Summon the levy <span>{levyCost}g · {turnsLabel(musterTicks(levyMen, productionPerTick))}</span>
+              </button>
+              {!canMuster ? (
+                <p className="county-panel__note">
+                  {stats.levyAvailable < MIN_LEVY
+                    ? 'Your lands cannot spare the men yet — settlements need people first.'
+                    : levyCeiling < MIN_LEVY
+                      ? `Not enough gold to pay a levy — you need ${Math.ceil(MIN_LEVY * LEVY_GOLD_PER_MAN)}g.`
+                      : 'Not enough iron for that many Cavalry or Siege Engines.'}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : holder ? (
         <div className="county-panel__orders">

@@ -1,5 +1,6 @@
 import type { PlayerId } from '../Game';
 import { CountyTerrain, type CountyMap } from './CountyMap';
+import { TICKS_PER_TURN } from './Turns';
 import { UNIT_TYPES, marchMultiplier, normalizeComposition, scaleComposition, totalOf, type Composition } from './UnitTypes';
 
 /**
@@ -11,8 +12,12 @@ import { UNIT_TYPES, marchMultiplier, normalizeComposition, scaleComposition, to
  */
 export const HIGHLAND_MARCH_MULTIPLIER = 1.5;
 
-/** Ticks an army takes to march from one county to the next, for a plain infantry host. */
-const MARCH_TICKS = 34;
+/**
+ * Ticks a plain infantry host takes to march into a neighbouring plains
+ * county — exactly one turn, so "one county per turn" is the literal rule
+ * rather than an approximation that drifts a few ticks every leg.
+ */
+const MARCH_TICKS = TICKS_PER_TURN;
 
 /** Hosts of one owner allowed to stand together in a county before they're folded down. */
 export const MAX_STACK = 3;
@@ -20,9 +25,16 @@ export const MAX_STACK = 3;
 /**
  * A sea crossing takes longer than the same distance overland: boats have to
  * be found, the host ferried over in loads, and landed on the far shore. It
- * is what stops a strait being simply another road.
+ * is what stops a strait being simply another road. Exactly two turns.
  */
-export const SEA_CROSSING_TICKS = Math.round(MARCH_TICKS * 1.8);
+export const SEA_CROSSING_TICKS = MARCH_TICKS * 2;
+
+/**
+ * A mountain pass is a road over the range, not round it — slow going, the
+ * same as climbing into highland. Doesn't stack with the destination's own
+ * terrain: a pass that comes down into highland is still just 1.5×.
+ */
+export const MOUNTAIN_PASS_MARCH_MULTIPLIER = HIGHLAND_MARCH_MULTIPLIER;
 
 /** Smallest force worth keeping as its own host, so a split can't leave a rump of nobody. */
 export const MIN_HOST = 10;
@@ -59,10 +71,25 @@ export function terrainMarchMultiplier(map: CountyMap, countyId: number): number
   return 1;
 }
 
-/** How long the next leg takes, given the water it may cross, the ground it ends on, and what the host is made of. */
+/**
+ * How long one leg of a march takes, from one county into a neighbouring
+ * one: the water it may cross, the ground it ends on, and how fast the
+ * marcher is (`speed` — 1 for infantry and colonists, below 1 faster,
+ * above 1 slower). The one place a leg's length is decided, shared by
+ * armies, settlers, pathfinding and the route preview, so they can never
+ * disagree about how long a march takes.
+ */
+export function legTicks(map: CountyMap, from: number, to: number, speed = 1): number {
+  const base = map.isSeaCrossing(from, to) ? SEA_CROSSING_TICKS : MARCH_TICKS;
+  const ground = Math.max(
+    terrainMarchMultiplier(map, to),
+    map.isMountainPass(from, to) ? MOUNTAIN_PASS_MARCH_MULTIPLIER : 1,
+  );
+  return Math.round(base * speed * ground);
+}
+
 function legTicksFor(map: CountyMap, army: Army, next: number): number {
-  const base = map.isSeaCrossing(army.countyId, next) ? SEA_CROSSING_TICKS : MARCH_TICKS;
-  return Math.round(base * marchMultiplier(army.composition) * terrainMarchMultiplier(map, next));
+  return legTicks(map, army.countyId, next, marchMultiplier(army.composition));
 }
 
 export interface ArmyArrival {
@@ -166,6 +193,21 @@ export class Armies {
 
     army.route = [army.marchingTo, ...onwards];
     return true;
+  }
+
+  /**
+   * Ends a march on the spot: the army stands in `countyId` — the county it
+   * was leaving or the one it was heading into — with its route cleared.
+   * Used when two hosts meet on a road (see `interceptOpposingMarches`).
+   */
+  stopAt(armyId: number, countyId: number): void {
+    const army = this.armies.get(armyId);
+    if (!army) return;
+    army.countyId = countyId;
+    army.marchingTo = undefined;
+    army.marchProgress = 0;
+    army.legTicks = MARCH_TICKS;
+    army.route = [];
   }
 
   /** Abandons the rest of a route, stopping the army once its current leg ends. */

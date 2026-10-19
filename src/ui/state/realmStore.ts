@@ -287,6 +287,9 @@ export interface RealmStore {
   /** Set by the session — advances the simulation by one turn's worth of ticks. */
   endTurn: () => void;
   bindEndTurn: (fn: () => void) => void;
+  /** Set by the session — glides the camera to a county's seat, for the unit tray to jump to a pick. */
+  panToCounty: (countyId: number) => void;
+  bindPanToCounty: (fn: (countyId: number) => void) => void;
   beginReign: (kingdoms: KingdomView[], homeCounty: number) => void;
 }
 
@@ -495,6 +498,8 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
   bindOrders: (send) => set({ order: send }),
   endTurn: () => {},
   bindEndTurn: (fn) => set({ endTurn: fn }),
+  panToCounty: () => {},
+  bindPanToCounty: (fn) => set({ panToCounty: fn }),
   beginReign: (kingdoms, homeCounty) =>
     set({
       phase: 'reigning',

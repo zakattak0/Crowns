@@ -65,7 +65,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     displayName: 'Cavalry',
     strength: 1.3,
     siegeBonus: 0.3,
-    pureMarchMultiplier: 0.6,
+    pureMarchMultiplier: 0.5,
     costPerMan: { iron: IRON_PER_MAN_CAVALRY },
   },
   archers: {
@@ -79,7 +79,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     displayName: 'Siege Engines',
     strength: 0.4,
     siegeBonus: 3.5,
-    pureMarchMultiplier: 1.8,
+    pureMarchMultiplier: 2,
     costPerMan: { iron: IRON_PER_MAN_SIEGE },
   },
 };

@@ -54,6 +54,13 @@ const OrderSchema = z.discriminatedUnion('order', [
   z.object({ order: z.literal('build-improvement'), playerId: z.number(), settlerId: z.number(), countyId: z.number() }),
   z.object({ order: z.literal('build-building'), playerId: z.number(), countyId: z.number(), buildingId: z.string() }),
   z.object({ order: z.literal('rename-settlement'), playerId: z.number(), countyId: z.number(), name: z.string() }),
+  z.object({
+    order: z.literal('debug-grant'),
+    playerId: z.number(),
+    gold: z.number().positive().optional(),
+    research: z.number().positive().optional(),
+    iron: z.number().positive().optional(),
+  }),
   z.object({ order: z.literal('build-monument'), playerId: z.number(), countyId: z.number(), monumentId: z.string() }),
   z.object({ order: z.literal('select-research'), playerId: z.number(), techId: z.string() }),
   z.object({ order: z.literal('declare-war'), playerId: z.number(), targetId: z.number() }),

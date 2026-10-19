@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "build-maps": "tsx map-pipeline/compile-map.ts"
+    "build-maps": "tsx map-pipeline/compile-map.ts",
+    "balance-probe": "tsx src/dev/balance-probe.ts"
   },
   "dependencies": {
     "pixi-viewport": "^6.0.3",

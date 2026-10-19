@@ -5,13 +5,13 @@ import { UNIT_STATS, UnitType } from '../../sim/realm/UnitTypes';
 import { useRealmStore } from '../state/realmStore';
 
 /**
- * Everything you can do with one unit you've picked up — a different panel
- * from the county's own, because "what should this host do" and "what
- * should this place do" are different questions, and conflating them into
- * one panel meant a selected army's own orders only showed up buried inside
- * whatever county it happened to be standing in. Shown in place of the
- * county panel for as long as a unit is selected; picking the county itself
- * (or clicking empty water) hands the bottom-left panel back.
+ * What to actually do with one selected unit — Wait, Disband, a split for an
+ * army, a march already under way. Sits right below the county panel rather
+ * than replacing it: the county it's standing in (found a village here,
+ * raise a building, muster a levy) is still worth seeing and using at the
+ * same time a unit happens to be selected there, so this only ever carries
+ * what the county panel doesn't already say — never a second copy of a
+ * settlement's own facts.
  */
 export function UnitPanel() {
   const selectedArmy = useRealmStore((s) => s.selectedArmy);
@@ -57,32 +57,23 @@ export function UnitPanel() {
     return (
       <div className="unit-panel">
         <header className="unit-panel__header">
-          <h2>{men.toLocaleString()} men</h2>
+          <h3>
+            {men.toLocaleString()} men{breakdown ? ` · ${breakdown}` : ''}
+          </h3>
           <button type="button" className="unit-panel__close" onClick={() => selectArmy(null)}>
             ✕
           </button>
         </header>
-        <p className="unit-panel__subtitle">
-          {own ? 'Your host' : (kingdoms[army.ownerId]?.name ?? 'A rival host')}
-          {breakdown ? ` · ${breakdown}` : ' · Infantry'}
+        <p className="unit-panel__status">
+          {!own
+            ? (kingdoms[army.ownerId]?.name ?? 'A rival host')
+            : marching
+              ? `Marching to ${countyName(army.route[army.route.length - 1])}`
+              : `Standing in ${countyName(army.countyId)} — right-click a county to march`}
         </p>
-        <dl className="county-facts">
-          <div>
-            <dt>Standing in</dt>
-            <dd>{countyName(army.countyId)}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{marching ? `Marching to ${countyName(army.route[army.route.length - 1])}` : 'Standing by'}</dd>
-          </div>
-        </dl>
 
         {own ? (
           <div className="unit-panel__orders">
-            {!marching ? (
-              <p className="county-panel__note">Right-click a county on the map to march there.</p>
-            ) : null}
-
             {divisible ? (
               <label className="army-orders__split">
                 <input
@@ -149,35 +140,23 @@ export function UnitPanel() {
     return (
       <div className="unit-panel">
         <header className="unit-panel__header">
-          <h2>{label}</h2>
+          <h3>{label}</h3>
           <button type="button" className="unit-panel__close" onClick={() => selectSettler(null)}>
             ✕
           </button>
         </header>
-        <p className="unit-panel__subtitle">{own ? 'Yours' : (kingdoms[settler.ownerId]?.name ?? 'A rival crown')}</p>
-        <dl className="county-facts">
-          <div>
-            <dt>Standing in</dt>
-            <dd>{countyName(settler.countyId)}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>
-              {marching
-                ? `Walking to ${countyName(settler.route[settler.route.length - 1])}`
-                : busy
-                  ? 'Improving the land here'
-                  : 'Standing by'}
-            </dd>
-          </div>
-        </dl>
+        <p className="unit-panel__status">
+          {!own
+            ? (kingdoms[settler.ownerId]?.name ?? 'A rival crown')
+            : marching
+              ? `Walking to ${countyName(settler.route[settler.route.length - 1])}`
+              : busy
+                ? `Improving ${countyName(settler.countyId)}`
+                : `Standing in ${countyName(settler.countyId)} — right-click a county to send it`}
+        </p>
 
         {own ? (
           <div className="unit-panel__orders">
-            {!marching && !busy ? (
-              <p className="county-panel__note">Right-click a county on the map to send it there.</p>
-            ) : null}
-
             {marching ? (
               <button
                 type="button"

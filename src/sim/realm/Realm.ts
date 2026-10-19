@@ -102,6 +102,12 @@ export const SETTLEMENT_NAME_MAX_LENGTH = 24;
 export interface Castle {
   /** Men holding the walls. A siege grinds this down. */
   garrison: number;
+  /**
+   * The garrison the castle was built with — what it recovers back toward,
+   * a share every turn, once a siege is lifted. Absent on a slighted castle
+   * (one taken by storm), which has no garrison left to rebuild.
+   */
+  fullGarrison?: number;
   /** Gold per tick to keep the garrison fed and the walls sound. */
   upkeep: number;
 }
@@ -110,6 +116,9 @@ export interface Castle {
 export const CASTLE_BUILD_COST = 260;
 export const CASTLE_GARRISON = 220;
 export const CASTLE_UPKEEP_PER_TICK = 0.12;
+
+/** Share of a castle's full garrison it recovers at the end of each turn with no enemy at the walls — full again in four turns. */
+export const CASTLE_RECOVERY_PER_TURN = 0.25;
 
 /** What it costs a settlement to send out a band of colonists. */
 export const SETTLER_GOLD_COST = 120;

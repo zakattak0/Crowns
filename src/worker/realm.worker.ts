@@ -109,6 +109,9 @@ function applyOrder(sim: RealmSimulation, order: import('./RealmProtocol').Realm
       return sim.buildBuilding(order.playerId, order.countyId, order.buildingId);
     case 'rename-settlement':
       return sim.renameSettlement(order.playerId, order.countyId, order.name);
+    case 'debug-grant':
+      sim.debugGrant(order.playerId, { gold: order.gold, research: order.research, iron: order.iron });
+      return undefined;
     case 'build-monument':
       return sim.buildMonument(order.playerId, order.countyId, order.monumentId);
     case 'select-research':

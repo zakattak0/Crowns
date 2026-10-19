@@ -29,6 +29,54 @@ const SHORE: Rgb = [112, 141, 92];
 const RELIEF_STRENGTH = 13;
 
 /**
+ * A deterministic per-tile hash in [0, 1) — the same cheap trick used to
+ * seed the terrain generator's own noise, just inlined here so the texture
+ * builder doesn't need its own RNG. Called a great many times (once or
+ * twice per land tile, over maps with hundreds of thousands of them), so
+ * it stays pure integer math rather than anything that allocates.
+ */
+function hash01(x: number, y: number, salt: number): number {
+  let h = salt + x * 374761393 + y * 668265263;
+  h = (h ^ (h >> 13)) * 1274126177;
+  return ((h ^ (h >> 16)) >>> 0) / 4294967296;
+}
+
+/**
+ * Fine grain plus sparse flecks, so a field of Plains doesn't read as one
+ * flat green rectangle at any zoom level a player actually plays at — grass
+ * texture and the occasional darker clump standing in for a tree line or a
+ * hedgerow, rock speckle for Highland and Mountain, all without a single
+ * new art asset. Every number here is a small, deliberately subtle offset:
+ * the terrain's own base colour and the relief shading still carry the
+ * read, this just keeps it from looking like flat-filled vector art.
+ */
+function textureOffset(type: number, x: number, y: number): Rgb {
+  const grain = (hash01(x, y, 1) - 0.5) * 2 * GRAIN_STRENGTH[type];
+  const fleckChance = FLECK_CHANCE[type];
+  const fleck = fleckChance > 0 && hash01(x, y, 97) < fleckChance ? FLECK_STRENGTH[type] : 0;
+  return [grain + fleck, grain + fleck, grain + fleck];
+}
+
+const GRAIN_STRENGTH: Record<number, number> = {
+  [Terrain.Plains]: 6,
+  [Terrain.Highland]: 7,
+  [Terrain.Mountain]: 9,
+};
+
+/** How often a tile gets a darker (tree-line / scree) fleck on top of its grain. */
+const FLECK_CHANCE: Record<number, number> = {
+  [Terrain.Plains]: 0.12,
+  [Terrain.Highland]: 0.09,
+  [Terrain.Mountain]: 0.16,
+};
+
+const FLECK_STRENGTH: Record<number, number> = {
+  [Terrain.Plains]: -16,
+  [Terrain.Highland]: -14,
+  [Terrain.Mountain]: 20,
+};
+
+/**
  * Converts a terrain typed-array grid into an RGBA pixel buffer and uploads
  * it as a single GPU texture -- the perf-critical path for rendering a large
  * per-pixel grid without one sprite per tile.
@@ -55,6 +103,15 @@ export function buildTerrainTexture(terrain: Uint8Array, width: number, height: 
       r += lift;
       g += lift;
       b += lift;
+
+      if (type === Terrain.Plains || type === Terrain.Highland || type === Terrain.Mountain) {
+        const x = i % width;
+        const y = (i - x) / width;
+        const [tr, tg, tb] = textureOffset(type, x, y);
+        r += tr;
+        g += tg;
+        b += tb;
+      }
     }
 
     const o = i * 4;

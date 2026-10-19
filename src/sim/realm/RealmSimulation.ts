@@ -9,6 +9,7 @@ import { CountyResource, type CountyMap } from './CountyMap';
 import {
   CASTLE_GARRISON,
   CASTLE_BUILD_COST,
+  CASTLE_RECOVERY_PER_TURN,
   CASTLE_UPKEEP_PER_TICK,
   createKingdom,
   nextTier,
@@ -48,6 +49,7 @@ import {
   unitUnlocked,
   unlockRequirement,
 } from './Technology';
+import { TICKS_PER_TURN } from './Turns';
 import { extraResourceCost, normalizeComposition, scaleComposition, totalOf, type Composition } from './UnitTypes';
 import { resolveWarfare } from './Warfare';
 
@@ -151,6 +153,8 @@ export class RealmSimulation {
   private readonly buildingsInProgress = new Map<number, BuildingWork>();
   private tick = 0;
   private gameOverAnnounced = false;
+  /** Whether the rulers have made their decisions for turn one yet — see `thinkAll`. */
+  private openingDecided = false;
 
   constructor(map: CountyMap, seed = 1337) {
     this.state = new RealmState(map);
@@ -183,6 +187,9 @@ export class RealmSimulation {
    * being broken rather than simply not yet advanced.
    */
   announceInitialState(): RealmUpdate[] {
+    // The rulers make their opening decisions now, before the player can
+    // give any orders of their own — the same as every later turn.
+    if (!this.openingDecided) this.thinkAll();
     const updates = this.flushPending();
     for (const kingdom of this.state.kingdoms.values()) {
       updates.push({
@@ -569,7 +576,7 @@ export class RealmSimulation {
       return undefined;
     }
 
-    const route = findCountyPath(this.state.map, origin, target, (id) => this.canEnter(playerId, id));
+    const route = this.routeFor(playerId, origin, target);
     if (!route) return 'No road leads there — the way is barred.';
 
     if (settler.marchingTo !== undefined) {
@@ -619,6 +626,24 @@ export class RealmSimulation {
     return undefined;
   }
 
+  /**
+   * Hands a kingdom resources out of nowhere — a developer's cheat, not
+   * something any real order can do. Only ever reachable through the pause
+   * menu's own debug section, gated the same way fog-off is.
+   */
+  debugGrant(playerId: PlayerId, amounts: { gold?: number; research?: number; iron?: number }): void {
+    const kingdom = this.state.kingdoms.get(playerId);
+    if (!kingdom) return;
+    // Every real order is already trusted at the playerId it names, same as
+    // this one — but unlike a real order, nothing here is paid for or
+    // otherwise bounded, so a negative amount has to be refused explicitly
+    // rather than relying on some other check to catch it incidentally.
+    if (amounts.gold !== undefined && amounts.gold > 0) kingdom.gold += amounts.gold;
+    if (amounts.research !== undefined && amounts.research > 0) kingdom.resources.research += amounts.research;
+    if (amounts.iron !== undefined && amounts.iron > 0) kingdom.resources.iron += amounts.iron;
+    this.announceTreasury(playerId);
+  }
+
   buildCastle(playerId: PlayerId, countyId: number): string | undefined {
     const county = this.state.county(countyId);
     const kingdom = this.state.kingdoms.get(playerId);
@@ -634,7 +659,7 @@ export class RealmSimulation {
     // after it was built.
     const garrisonMultiplier = castleGarrisonMultiplier(kingdom.researchedTechs) + monumentCastleGarrisonBonus(kingdom.builtMonuments);
     const garrison = Math.round(CASTLE_GARRISON * garrisonMultiplier);
-    county.castle = { garrison, upkeep: CASTLE_UPKEEP_PER_TICK };
+    county.castle = { garrison, fullGarrison: garrison, upkeep: CASTLE_UPKEEP_PER_TICK };
     this.announceCounty(countyId);
     this.announceTreasury(playerId);
     return undefined;
@@ -674,6 +699,7 @@ export class RealmSimulation {
     const kingdom = this.state.kingdoms.get(playerId);
     if (!county || !kingdom) return 'No such county.';
     if (county.owner !== playerId) return 'You can only raise men in your own lands.';
+    if (!county.settlement) return 'A levy needs a settlement to muster in — raw land has no one to organize it.';
 
     const wantedTypes =
       typeof requested === 'number' ? [] : (Object.keys(requested) as (keyof Composition)[]).filter((type) => (requested[type] ?? 0) > 0);
@@ -785,11 +811,116 @@ export class RealmSimulation {
     return undefined;
   }
 
+  /**
+   * At the end of every turn, a county with no hostile army left standing in
+   * it — the besieger marched off, or a relief army beat it — recovers:
+   *
+   *  - its capture progress resets to zero, so a besieger coming back turns
+   *    later starts over rather than picking up where it left off;
+   *  - a castle still standing there regains a share of the garrison it was
+   *    built with (`CASTLE_RECOVERY_PER_TURN`), rather than staying worn
+   *    down forever by a siege nobody finished.
+   */
+  private recoverAtTurnEnd(): void {
+    for (const county of this.state.counties.values()) {
+      const castle = county.castle;
+      const castleWorn = castle !== undefined && castle.garrison > 0 && castle.fullGarrison !== undefined && castle.garrison < castle.fullGarrison;
+      if (county.siegeProgress === 0 && !castleWorn) continue;
+
+      const hostilePresent = this.armies
+        .in(county.id)
+        .some(
+          (army) =>
+            army.ownerId !== county.owner &&
+            (county.owner === UNCLAIMED || this.diplomacy.atWar(army.ownerId, county.owner)),
+        );
+      if (hostilePresent) continue;
+
+      county.siegeProgress = 0;
+      if (castleWorn) {
+        castle.garrison = Math.min(castle.fullGarrison!, castle.garrison + castle.fullGarrison! * CASTLE_RECOVERY_PER_TURN);
+        this.pending.push({ type: 'castle-changed', countyId: county.id, garrison: castle.garrison, standing: true });
+      }
+    }
+  }
+
   /** Merges a crown's hosts standing in one county, announcing the ones absorbed. */
   private absorb(countyId: number, ownerId: PlayerId): void {
     for (const armyId of this.armies.mergeIn(countyId, ownerId)) {
       this.pending.push({ type: 'army-disbanded', armyId });
     }
+  }
+
+  /**
+   * Hostile hosts marching opposite ways down the same road meet on it,
+   * instead of passing through each other unseen. They meet once their
+   * combined progress along the road reaches its whole length — which,
+   * since each covers its share of the road, is exactly the moment they
+   * would pass. Both stop in the county the one further along was heading
+   * into (on a dead heat, the destination of the older host), and fight
+   * there. Hosts of kingdoms at peace, or marching the same way, pass
+   * freely. Returns the hosts stopped, so they can join any friendly host
+   * already standing where they stopped.
+   */
+  private interceptOpposingMarches(): Army[] {
+    const stopped: Army[] = [];
+    const marching = this.armies
+      .all()
+      .filter((army) => army.marchingTo !== undefined)
+      .sort((a, b) => a.id - b.id);
+
+    for (let i = 0; i < marching.length; i++) {
+      const a = marching[i];
+      if (a.marchingTo === undefined) continue;
+      for (let j = i + 1; j < marching.length; j++) {
+        const b = marching[j];
+        if (b.marchingTo === undefined) continue;
+        if (a.countyId !== b.marchingTo || a.marchingTo !== b.countyId) continue;
+        if (!this.diplomacy.atWar(a.ownerId, b.ownerId)) continue;
+
+        // Where each will be once this tick's step is taken.
+        const aAlong = (a.marchProgress + 1) / Math.max(1, a.legTicks);
+        const bAlong = (b.marchProgress + 1) / Math.max(1, b.legTicks);
+        if (aAlong + bAlong < 1) continue;
+
+        const meeting = bAlong > aAlong ? b.marchingTo : a.marchingTo;
+        this.armies.stopAt(a.id, meeting);
+        this.armies.stopAt(b.id, meeting);
+        stopped.push(a, b);
+        for (const army of [a, b]) {
+          this.pending.push({
+            type: 'notice',
+            playerId: army.ownerId,
+            message: `Your army met an enemy host on the road and halted at ${this.countyName(meeting)}.`,
+          });
+        }
+        break;
+      }
+    }
+    return stopped;
+  }
+
+  private countyName(countyId: number): string {
+    return this.state.map.info(countyId)?.name ?? 'the field';
+  }
+
+  /**
+   * The road a march order from `origin` to `target` would take for this
+   * crown — exactly what `moveArmy` and `moveSettler` would use. Public so a
+   * ruler can check a road before committing to it, the same road the player's
+   * own order would take; undefined when there's no way there at all.
+   */
+  routeFor(playerId: PlayerId, origin: number, target: number): number[] | undefined {
+    return findCountyPath(this.state.map, origin, target, (id) => this.canEnter(playerId, id));
+  }
+
+  /**
+   * Whether a host of a crown at war with `playerId` is standing in a county
+   * (not merely passing through it) — the condition the zone of control
+   * turns on. Kingdoms at peace never block each other.
+   */
+  hostileArmyIn(countyId: number, playerId: PlayerId): boolean {
+    return this.armies.in(countyId).some((army) => army.ownerId !== playerId && this.diplomacy.atWar(army.ownerId, playerId));
   }
 
   /** Whether an army of this crown may set foot in a county at all. */
@@ -822,7 +953,7 @@ export class RealmSimulation {
       return undefined;
     }
 
-    const route = findCountyPath(this.state.map, origin, target, (id) => this.canEnter(playerId, id));
+    const route = this.routeFor(playerId, origin, target);
     if (!route) return 'No road leads there — the way is barred.';
 
     if (army.marchingTo !== undefined) {
@@ -970,10 +1101,12 @@ export class RealmSimulation {
   // --- Tick --------------------------------------------------------------
 
   step(): RealmUpdate[] {
+    // A simulation driven without announceInitialState (tests, mostly)
+    // still has its rulers make their opening decisions before turn one runs.
+    if (!this.openingDecided) this.thinkAll();
+
     this.tick++;
     const updates: RealmUpdate[] = [];
-
-    for (const ruler of this.rulers) ruler.think(this, this.tick);
 
     updates.push(...this.pending);
     this.pending = [];
@@ -997,7 +1130,23 @@ export class RealmSimulation {
       updates.push({ type: 'muster-changed', ...musterFields(muster) });
     }
 
+    // Interception: hostile hosts marching opposite ways down the same road
+    // meet on it rather than slipping past each other. Checked before
+    // anyone advances, so a pair that would cross this tick is caught first.
+    const intercepted = this.interceptOpposingMarches();
+
     const arrivals = this.armies.step();
+
+    // Zone of control: a host arriving in a county where an enemy host is
+    // standing stops there, whatever its orders said beyond it. Decided for
+    // every arrival before anyone sets off again, so two enemy hosts passing
+    // through the same county on the same tick both count as standing there
+    // and both stop.
+    const halted = new Set<number>();
+    for (const arrival of arrivals) {
+      if (arrival.journeyComplete) continue;
+      if (this.hostileArmyIn(arrival.army.countyId, arrival.army.ownerId)) halted.add(arrival.army.id);
+    }
 
     // Everything still travelling goes back on the road first. Two hosts can
     // finish a leg in the same county on the same tick, and a host merely
@@ -1006,6 +1155,16 @@ export class RealmSimulation {
     for (const arrival of arrivals) {
       if (arrival.journeyComplete) continue;
       const { army } = arrival;
+
+      if (halted.has(army.id)) {
+        this.armies.halt(army.id);
+        this.pending.push({
+          type: 'notice',
+          playerId: army.ownerId,
+          message: `Your army ran into an enemy host at ${this.countyName(army.countyId)} and halted.`,
+        });
+        continue;
+      }
 
       // The next leg is checked afresh: a road that was open when the order
       // was given may since have closed behind a peace or a conquest.
@@ -1024,6 +1183,9 @@ export class RealmSimulation {
     for (const arrival of arrivals) {
       if (arrival.army.marchingTo !== undefined) continue;
       this.absorb(arrival.army.countyId, arrival.army.ownerId);
+    }
+    for (const army of intercepted) {
+      if (this.armies.get(army.id)) this.absorb(army.countyId, army.ownerId);
     }
     updates.push(...this.pending);
     this.pending = [];
@@ -1060,6 +1222,8 @@ export class RealmSimulation {
     for (const armyId of this.armies.cullEmpty()) {
       updates.push({ type: 'army-disbanded', armyId });
     }
+
+    if (this.tick % TICKS_PER_TURN === 0) this.recoverAtTurnEnd();
 
     for (const army of this.armies.all()) updates.push(this.armyMovedUpdate(army));
 
@@ -1185,6 +1349,17 @@ export class RealmSimulation {
     for (const arrival of settlerArrivals) {
       if (arrival.journeyComplete) continue;
       const { settler } = arrival;
+      // Colonists can't fight their way past a host, but they aren't cut
+      // down either — they just stop where the enemy is standing.
+      if (this.hostileArmyIn(settler.countyId, settler.ownerId)) {
+        this.settlers.halt(settler.id);
+        this.pending.push({
+          type: 'notice',
+          playerId: settler.ownerId,
+          message: `Your ${settler.role === ColonistRole.Worker ? 'worker was' : 'settlers were'} stopped by an enemy host at ${this.countyName(settler.countyId)}.`,
+        });
+        continue;
+      }
       const next = settler.route[0];
       if (this.canEnter(settler.ownerId, next) && this.settlers.continueRoute(this.state.map, settler.id)) continue;
       this.settlers.halt(settler.id);
@@ -1304,8 +1479,23 @@ export class RealmSimulation {
       }
     }
 
+    // A turn just ended: the rulers decide what to do next from exactly the
+    // end-of-turn world the player is about to see, before the player has
+    // given any orders of their own — so neither side's orders for the
+    // coming turn are known to the other when it commits to its own.
+    if (this.tick % TICKS_PER_TURN === 0) {
+      this.thinkAll();
+      updates.push(...this.pending);
+      this.pending = [];
+    }
+
     updates.push({ type: 'tick', tick: this.tick });
     return updates;
+  }
+
+  private thinkAll(): void {
+    this.openingDecided = true;
+    for (const ruler of this.rulers) ruler.think(this);
   }
 
   private checkVictory(): { winnerId: PlayerId; reason: 'domination' | 'elimination' } | undefined {

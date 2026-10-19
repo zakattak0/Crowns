@@ -3,7 +3,7 @@ import type { PlayerId } from '../Game';
 import { PseudoRandom } from '../PseudoRandom';
 import type { Army } from './Armies';
 import { buildingsAvailableIn } from './Buildings';
-import { countyDistances } from './CountyPath';
+import { countyTravelTicks } from './CountyPath';
 import { MONUMENTS } from './Monuments';
 import {
   CASTLE_BUILD_COST,
@@ -19,10 +19,8 @@ import { levyAvailable } from './RealmEconomy';
 import type { RealmSimulation } from './RealmSimulation';
 import { ColonistRole } from './Settlers';
 import { ERA_ORDER, techsOf, unitUnlocked } from './Technology';
-import { UnitType, type Composition } from './UnitTypes';
-
-/** Ticks between decisions. Rulers deliberate; they don't twitch. */
-const THINK_INTERVAL = 30;
+import { TICKS_PER_TURN } from './Turns';
+import { marchMultiplier, UnitType, type Composition } from './UnitTypes';
 
 /** Men a kingdom wants standing before it starts a war of its own. */
 const WAR_READY_MEN = 260;
@@ -43,8 +41,26 @@ const ATTACK_MARGIN = 1.25;
 /** How much of the threat a defence tries to bring, so relief actually relieves. */
 const RELIEF_MARGIN = 1.15;
 
-/** A county this many marches away is not this army's problem. */
-const REACH = 7;
+/** A county more than this many turns' march away, at the host's own pace, is not this army's problem. */
+const REACH_TURNS = 7;
+
+/** How often rulers used to decide, in ticks — kept only to state `warChancePerTurn` against the rate it was balanced at. */
+const LEGACY_DECISION_TICKS = 30;
+
+/**
+ * The chance, each turn, that a ruler ready for war and with a weak enough
+ * neighbour actually starts one. Stated per turn rather than per decision so
+ * war frequency doesn't depend on how often a ruler happens to decide —
+ * `think` runs exactly once a turn, so this is applied once a turn.
+ *
+ * Calibrated to the rate the game was balanced at, when rulers decided every
+ * 30 ticks with a flat 0.6 × aggression roll each time: over one 36-tick
+ * turn that compounds to 1 − (1 − 0.6 × aggression)^(36 / 30).
+ */
+function warChancePerTurn(aggression: number): number {
+  const perOldDecision = aggression * 0.6;
+  return 1 - (1 - perOldDecision) ** (TICKS_PER_TURN / LEGACY_DECISION_TICKS);
+}
 
 interface Threat {
   countyId: number;
@@ -70,18 +86,21 @@ export class RealmAI {
   readonly playerId: PlayerId;
   private readonly personality: Personality;
   private readonly rng: PseudoRandom;
-  private readonly offset: number;
 
   constructor(playerId: PlayerId, personality: Personality, seed: number) {
     this.playerId = playerId;
     this.personality = personality;
     this.rng = new PseudoRandom(seed);
-    this.offset = seed % THINK_INTERVAL;
   }
 
-  think(sim: RealmSimulation, tick: number): void {
-    if (tick % THINK_INTERVAL !== this.offset) return;
-
+  /**
+   * One turn's worth of decisions. Called by the simulation once per turn,
+   * at the turn boundary — the same moment, and the same end-of-turn view of
+   * the world, the player gives orders from. Never mid-turn: a ruler that
+   * could redirect a relief column halfway through a turn would be playing
+   * a faster game than the player can.
+   */
+  think(sim: RealmSimulation): void {
     const kingdom = sim.state.kingdoms.get(this.playerId);
     if (!kingdom || kingdom.countyCount === 0) return;
 
@@ -193,7 +212,11 @@ export class RealmAI {
 
     const idle = settlers.find((s) => s.marchingTo === undefined);
     if (idle) {
-      sim.moveSettler(this.playerId, idle.id, empty[this.rng.nextInt(0, empty.length)]);
+      // An enemy host anywhere on the road stops colonists where it stands,
+      // so only send them where the way is clear.
+      const reachable = empty.filter((id) => this.roadIsClear(sim, idle.countyId, id));
+      if (reachable.length === 0) return false;
+      sim.moveSettler(this.playerId, idle.id, reachable[this.rng.nextInt(0, reachable.length)]);
       return true;
     }
 
@@ -253,7 +276,9 @@ export class RealmAI {
 
     const idle = workers.find((w) => w.marchingTo === undefined && !sim.isWorkerBusy(w.id));
     if (idle) {
-      sim.moveSettler(this.playerId, idle.id, unimproved[this.rng.nextInt(0, unimproved.length)]);
+      const reachable = unimproved.filter((id) => this.roadIsClear(sim, idle.countyId, id));
+      if (reachable.length === 0) return false;
+      sim.moveSettler(this.playerId, idle.id, reachable[this.rng.nextInt(0, reachable.length)]);
       return true;
     }
 
@@ -332,7 +357,7 @@ export class RealmAI {
     }
 
     if (mine < WAR_READY_MEN) return;
-    if (this.rng.next() > this.personality.aggression * 0.6) return;
+    if (this.rng.next() > warChancePerTurn(this.personality.aggression)) return;
 
     const target = this.weakestNeighbour(sim);
     if (target === undefined) return;
@@ -437,24 +462,28 @@ export class RealmAI {
     sim.raiseArmy(this.playerId, where, men);
   }
 
-  /** A held county near the action with no enemy standing in it. */
+  /** A settled county near the action with no enemy standing in it — a muster needs a settlement to form up in. */
   private musterCounty(sim: RealmSimulation, focus: number | undefined): number | undefined {
-    const held = [...sim.state.countiesOf(this.playerId)];
-    if (held.length === 0) return undefined;
+    const settled = [...sim.state.countiesOf(this.playerId)].filter((id) => sim.state.county(id)?.settlement);
+    if (settled.length === 0) return undefined;
 
-    const safe = held.filter((id) => !this.hostileStrengthIn(sim, id));
-    const pool = safe.length > 0 ? safe : held;
+    const safe = settled.filter((id) => !this.hostileStrengthIn(sim, id));
+    const pool = safe.length > 0 ? safe : settled;
     if (focus === undefined) return pool[0];
 
-    const distances = countyDistances(sim.state.map, focus);
+    // Travel time from each candidate to the focus, the way the levy would
+    // actually march it — not a count of counties.
+    const distances = countyTravelTicks(sim.state.map, focus, {
+      direction: 'to',
+      passable: (id) => this.canEnter(sim, id),
+      halts: (id) => this.hostileStrengthIn(sim, id) > 0,
+    });
     let best = pool[0];
     let bestDistance = Infinity;
     for (const id of pool) {
       const distance = distances.get(id) ?? Infinity;
-      // A settled county is a better staging post than empty ground.
-      const settled = sim.state.county(id)?.settlement ? 0 : 0.5;
-      if (distance + settled < bestDistance) {
-        bestDistance = distance + settled;
+      if (distance < bestDistance) {
+        bestDistance = distance;
         best = id;
       }
     }
@@ -486,10 +515,7 @@ export class RealmAI {
       if (army.men < WARBAND && this.rally(sim, army)) continue;
 
       const target = this.objectiveFor(sim, army);
-      if (target !== undefined) {
-        sim.moveArmy(this.playerId, army.id, target);
-        continue;
-      }
+      if (target !== undefined && this.march(sim, army, target)) continue;
 
       // Nothing it can take alone — go and make a bigger host of it.
       this.rally(sim, army);
@@ -522,16 +548,22 @@ export class RealmAI {
       }
       if (relief >= threat.strength * RELIEF_MARGIN) continue;
 
-      const distances = countyDistances(sim.state.map, threat.countyId, (id) => this.canEnter(sim, id));
+      // How long each host would take to get there, at its own pace — with
+      // any county holding an enemy host counted as the end of the road.
+      const travel = countyTravelTicks(sim.state.map, threat.countyId, {
+        direction: 'to',
+        passable: (id) => this.canEnter(sim, id),
+        halts: (id) => this.hostileStrengthIn(sim, id) > 0,
+      });
       const available = armies
         .filter((army) => !committed.has(army.id) && army.countyId !== threat.countyId)
-        .map((army) => ({ army, hops: distances.get(army.marchingTo ?? army.countyId) ?? Infinity }))
-        .filter((entry) => entry.hops <= REACH)
-        .sort((a, b) => a.hops - b.hops || b.army.men - a.army.men);
+        .map((army) => ({ army, turns: this.turnsFor(army, travel.get(army.marchingTo ?? army.countyId)) }))
+        .filter((entry) => entry.turns <= REACH_TURNS)
+        .sort((a, b) => a.turns - b.turns || b.army.men - a.army.men);
 
       for (const { army } of available) {
         if (relief >= threat.strength * RELIEF_MARGIN) break;
-        if (sim.moveArmy(this.playerId, army.id, threat.countyId) !== undefined) continue;
+        if (!this.march(sim, army, threat.countyId)) continue;
         committed.add(army.id);
         relief += army.men;
       }
@@ -564,7 +596,13 @@ export class RealmAI {
    * marching on when the host can plainly win there.
    */
   private objectiveFor(sim: RealmSimulation, army: Army): number | undefined {
-    const distances = countyDistances(sim.state.map, army.countyId, (id) => this.canEnter(sim, id));
+    // Real travel time, at this host's own pace. A county holding an enemy
+    // host can be the target itself, but nothing beyond it is reachable
+    // through it — whoever walks in stops there.
+    const travel = countyTravelTicks(sim.state.map, army.countyId, {
+      passable: (id) => this.canEnter(sim, id),
+      halts: (id) => this.hostileStrengthIn(sim, id) > 0,
+    });
 
     let best: number | undefined;
     let bestScore = -Infinity;
@@ -573,8 +611,8 @@ export class RealmAI {
       const owner = sim.state.ownerOf(countyId);
       if (owner !== UNCLAIMED && !sim.diplomacy.atWar(this.playerId, owner)) continue;
 
-      const hops = distances.get(countyId);
-      if (hops === undefined || hops > REACH) continue;
+      const turns = this.turnsFor(army, travel.get(countyId));
+      if (turns > REACH_TURNS) continue;
 
       const defence = this.defenceOf(sim, countyId);
       if (defence > 0 && army.men < defence * ATTACK_MARGIN) continue;
@@ -582,7 +620,7 @@ export class RealmAI {
       // Near beats far, empty beats defended, and a walled county is a job
       // for a host with men to spare.
       let score = owner === UNCLAIMED ? 10 : 7;
-      score -= hops * 1.6;
+      score -= turns * 1.6;
       score -= defence / 150;
 
       if (score > bestScore) {
@@ -608,7 +646,40 @@ export class RealmAI {
     if (!rallyPoint) return false;
 
     const destination = rallyPoint.marchingTo ?? rallyPoint.countyId;
+    return this.march(sim, army, destination);
+  }
+
+  /**
+   * Orders a march down the same road the player's own order would take —
+   * but never blindly into an enemy host standing on the way. That host
+   * stops whoever walks in (the zone of control), so it's the real end of
+   * the march: go and fight it on purpose if this host can win there, and
+   * otherwise don't go at all, rather than sending men down a road they'll
+   * only be stopped on.
+   */
+  private march(sim: RealmSimulation, army: Army, target: number): boolean {
+    const route = sim.routeFor(this.playerId, army.marchingTo ?? army.countyId, target);
+    if (!route || route.length === 0) return false;
+
+    let destination = target;
+    const blockedAt = route.findIndex((id, i) => i < route.length - 1 && this.hostileStrengthIn(sim, id) > 0);
+    if (blockedAt >= 0) {
+      destination = route[blockedAt];
+      if (army.men < this.defenceOf(sim, destination) * ATTACK_MARGIN) return false;
+    }
     return sim.moveArmy(this.playerId, army.id, destination) === undefined;
+  }
+
+  /** Whether a colonist could walk from one county to another without an enemy host anywhere on the road stopping it. */
+  private roadIsClear(sim: RealmSimulation, from: number, to: number): boolean {
+    const route = sim.routeFor(this.playerId, from, to);
+    return route !== undefined && route.every((id) => this.hostileStrengthIn(sim, id) === 0);
+  }
+
+  /** Turns a host would take to cover `ticks` of standard marching, at its own pace — Infinity when it can't get there at all. */
+  private turnsFor(army: Army, ticks: number | undefined): number {
+    if (ticks === undefined) return Infinity;
+    return (ticks * marchMultiplier(army.composition)) / TICKS_PER_TURN;
   }
 
   // --- Reading the board ------------------------------------------------

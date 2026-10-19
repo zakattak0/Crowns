@@ -1,9 +1,14 @@
 import type { PlayerId } from '../Game';
 import type { CountyMap } from './CountyMap';
-import { terrainMarchMultiplier } from './Armies';
+import { legTicks, MARCH_TICKS } from './Armies';
 
-/** Ticks a settler or a worker takes to walk from one county to the next — the same pace as a marching army. */
-const SETTLER_MARCH_TICKS = 34;
+/**
+ * Ticks a settler or a worker takes to walk into a neighbouring plains
+ * county — the same pace as a plain infantry host. Every actual leg goes
+ * through `legTicks`, the same as an army's, so straits and highland slow a
+ * colonist down exactly as much as they slow a host.
+ */
+const SETTLER_MARCH_TICKS = MARCH_TICKS;
 
 /** The two kinds of colonist: one spent founding a village, one that stays in the field improving land. */
 export const ColonistRole = { Settler: 'settler', Worker: 'worker' } as const;
@@ -77,7 +82,7 @@ export class Settlers {
     settler.route = [...route];
     settler.marchingTo = route[0];
     settler.marchProgress = 0;
-    settler.legTicks = Math.round(SETTLER_MARCH_TICKS * terrainMarchMultiplier(map, route[0]));
+    settler.legTicks = legTicks(map, settler.countyId, route[0]);
     return true;
   }
 
@@ -101,7 +106,7 @@ export class Settlers {
 
     settler.marchingTo = settler.route[0];
     settler.marchProgress = 0;
-    settler.legTicks = Math.round(SETTLER_MARCH_TICKS * terrainMarchMultiplier(map, settler.route[0]));
+    settler.legTicks = legTicks(map, settler.countyId, settler.route[0]);
     return true;
   }
 

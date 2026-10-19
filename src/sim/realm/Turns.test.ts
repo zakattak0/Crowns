@@ -1,18 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { MARCH_TICKS, SEA_CROSSING_TICKS } from './Armies';
+import { marchMultiplier } from './UnitTypes';
 import { MIN_WAR_TICKS, PEACE_OFFER_TICKS } from './RealmSimulation';
 import { TICKS_PER_TURN } from './Turns';
 
 describe('a turn, once play is turn-based', () => {
-  it('is long enough that a march leg finishes in about one turn', () => {
-    expect(MARCH_TICKS / TICKS_PER_TURN).toBeGreaterThan(0.75);
-    expect(MARCH_TICKS / TICKS_PER_TURN).toBeLessThan(1.5);
+  it('marches an infantry host into a plains county in exactly one turn', () => {
+    expect(MARCH_TICKS).toBe(TICKS_PER_TURN);
   });
 
-  it('still takes more than one turn to ferry a host across a strait', () => {
-    // A sea crossing should read as a real event on the turn clock, not
-    // something that finishes in the same turn a march would.
-    expect(Math.ceil(SEA_CROSSING_TICKS / TICKS_PER_TURN)).toBeGreaterThan(Math.ceil(MARCH_TICKS / TICKS_PER_TURN));
+  it('marches cavalry in half a turn and a siege train in two', () => {
+    const cavalry = marchMultiplier({ infantry: 0, cavalry: 100, archers: 0, siege: 0 });
+    const siege = marchMultiplier({ infantry: 0, cavalry: 0, archers: 0, siege: 100 });
+    expect((MARCH_TICKS * cavalry) / TICKS_PER_TURN).toBe(0.5);
+    expect((MARCH_TICKS * siege) / TICKS_PER_TURN).toBe(2);
+  });
+
+  it('takes exactly two turns to ferry a host across a strait', () => {
+    expect(SEA_CROSSING_TICKS).toBe(2 * TICKS_PER_TURN);
   });
 
   it('gives every cooldown a sensible number of turns, not zero and not hundreds', () => {

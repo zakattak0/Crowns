@@ -45,6 +45,10 @@ export interface MountainPass {
   b: number;
 }
 
+function passKey(a: number, b: number): string {
+  return a < b ? `${a}-${b}` : `${b}-${a}`;
+}
+
 /**
  * The political geography of a map: which county each tile belongs to, and
  * how the counties join up. Territory is owned by the county, never by the
@@ -60,6 +64,8 @@ export class CountyMap {
   private readonly byId = new Map<number, CountyInfo>();
   /** Every county a county can reach, by road or by sea. */
   private readonly links = new Map<number, number[]>();
+  /** Mountain passes, keyed either way round — see `passKey`. */
+  private readonly passes = new Set<string>();
 
   constructor(
     width: number,
@@ -92,7 +98,13 @@ export class CountyMap {
     for (const pass of mountainPasses) {
       this.links.get(pass.a)?.push(pass.b);
       this.links.get(pass.b)?.push(pass.a);
+      this.passes.add(passKey(pass.a, pass.b));
     }
+  }
+
+  /** Whether getting from one to the other means crossing a mountain pass. */
+  isMountainPass(a: number, b: number): boolean {
+    return this.passes.has(passKey(a, b));
   }
 
   countyAt(tile: number): number {

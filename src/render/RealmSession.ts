@@ -15,6 +15,7 @@ import { Relation } from '../sim/diplomacy/Diplomacy';
 import { CountyLayer } from './layers/CountyLayer';
 import { FogLayer } from './layers/FogLayer';
 import { MinimapLayer } from './layers/MinimapLayer';
+import { OceanSparkleLayer } from './layers/OceanSparkleLayer';
 import { MarchPathLayer, type MarchRoute } from './layers/MarchPathLayer';
 import { RealmMarkerLayer } from './layers/RealmMarkerLayer';
 import { ResourceLayer } from './layers/ResourceLayer';
@@ -24,6 +25,8 @@ import { createPixiApp, destroyPixiApp } from './PixiApp';
 
 export const PLAYER_ID = 1;
 const PLAYER_COLOR = 0xf2c14e;
+/** A hovered-but-not-yet-ordered road — deliberately a cool colour nowhere near any crown's own banner, so it never reads as a real march already under way. */
+const PREVIEW_COLOR = 0x7fd4ff;
 
 /** How often a battle throws up its casualty numbers, in ticks. */
 const CASUALTY_EVERY_TICKS = 6;
@@ -75,6 +78,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     compiled.manifest.seaCrossings ?? [],
     compiled.manifest.mountainPasses ?? [],
   );
+
+  // Just above the base terrain bitmap, so the open sea catches a little light.
+  const oceanSparkles = new OceanSparkleLayer(compiled.terrain, countyMap.width);
+  pixi.viewport.addChild(oceanSparkles.container);
 
   const countyLayer = new CountyLayer(countyMap.width, countyMap.height, compiled.countyIds);
   pixi.viewport.addChild(countyLayer.sprite);
@@ -141,6 +148,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   pixi.app.ticker.add((ticker) => markers.update(pixi.viewport.scale.x, ticker.deltaMS));
   pixi.app.ticker.add((ticker) => countyLayer.render(ticker.deltaMS));
   pixi.app.ticker.add((ticker) => resources.update(ticker.deltaMS));
+  pixi.app.ticker.add((ticker) => oceanSparkles.update(ticker.deltaMS));
 
   const seatOf = (countyId: number) => {
     const seat = countyMap.info(countyId)?.seatTile ?? 0;
@@ -162,6 +170,14 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           const involvesPlayer = update.owner === PLAYER_ID || previousOwner === PLAYER_ID;
           s.setCountyOwner(update.countyId, update.owner);
           countyLayer.setOwner(update.countyId, update.owner, colors.get(update.owner) ?? 0xffffff, involvesPlayer);
+          // A county that has just changed hands isn't being taken any more.
+          // Its last report this batch said 100%, and if the capture landed
+          // on a turn's final tick nothing later in the batch would say
+          // otherwise — so the bar would sit at "100%" all through the next
+          // round of orders. Any new siege later in the batch re-adds it.
+          besieged.delete(update.countyId);
+          markers.clearSiege(update.countyId);
+          s.setSiege(update.countyId, undefined);
           break;
         }
         case 'settlement-changed': {
@@ -170,10 +186,19 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           const owner = s.countyState[update.countyId]?.owner;
           const displayName = update.name ?? countyMap.info(update.countyId)?.name ?? '';
           markers.setSettlement(update.countyId, x, y, update.tier, displayName, eraOf(owner));
+          // A village founded over a Worker's old Farm or Mine takes the
+          // seat over outright — nothing left here for that glyph to mark.
+          resources.clearImprovement(update.countyId);
           break;
         }
         case 'rural-changed': {
           s.setRural(update.countyId, update.improved, update.kind);
+          if (update.improved && update.kind) {
+            const { x, y } = seatOf(update.countyId);
+            resources.setImprovement(update.countyId, x, y, update.kind);
+          } else {
+            resources.clearImprovement(update.countyId);
+          }
           break;
         }
         case 'castle-changed': {
@@ -523,29 +548,35 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       }
     }
 
+    // A batch carries a 'tick' update only when it came from an End Turn
+    // (advance), never from an order's own immediate feedback — so this is
+    // exactly the signal that the turn just resolved.
+    const ranTicks = updates.some((update) => update.type === 'tick');
+
     // A siege or a battle that stopped simply stops being reported, so
-    // anything the simulation didn't mention this batch is over.
-    for (const countyId of markers.siegedCounties()) {
-      if (besieged.has(countyId)) continue;
-      markers.clearSiege(countyId);
-      store().setSiege(countyId, undefined);
+    // anything a *resolved turn* didn't mention is over. Only a batch that
+    // actually ran ticks can say that: an order's feedback batch never
+    // carries siege or battle reports at all, and treating its silence as
+    // "over" wiped every bar on the map the moment a player gave an order.
+    if (ranTicks) {
+      for (const countyId of markers.siegedCounties()) {
+        if (besieged.has(countyId)) continue;
+        markers.clearSiege(countyId);
+        store().setSiege(countyId, undefined);
+      }
+      for (const countyId of markers.battlingCounties()) {
+        if (fighting.has(countyId)) continue;
+        markers.clearBattle(countyId);
+        store().setBattle(countyId, undefined);
+      }
     }
     besieged.clear();
-
-    for (const countyId of markers.battlingCounties()) {
-      if (fighting.has(countyId)) continue;
-      markers.clearBattle(countyId);
-      store().setBattle(countyId, undefined);
-    }
     fighting.clear();
 
     drawRoutes();
     refreshFog();
 
-    // A batch carries a 'tick' update only when it came from an End Turn
-    // (advance), never from an order's refusal notice — so this is exactly
-    // the signal that the turn just resolved and input should open back up.
-    if (updates.some((update) => update.type === 'tick')) store().setResolving(false);
+    if (ranTicks) store().setResolving(false);
   });
 
   const armyPositions = new Map<number, { x: number; y: number }>();
@@ -620,21 +651,27 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     return visible;
   }
 
-  /** Every county's current owner, read straight from the store — what the minimap paints itself with. */
-  function ownersMap(): Map<number, number> {
-    const owners = new Map<number, number>();
-    for (const [idText, view] of Object.entries(store().countyState)) owners.set(Number(idText), view.owner);
-    return owners;
-  }
+  // Every county ever brought into view, and whoever `countyState` said held
+  // it the *last* time it actually was — not read live. This is what lets
+  // the fog and the minimap show "what you remember" for ground you've
+  // explored but don't currently have eyes on, rather than either the live
+  // truth (which you have no way of actually knowing) or nothing at all.
+  const everSeenCounties = new Set<number>();
+  const rememberedOwners = new Map<number, number>();
 
   function refreshFog(): void {
     // Debug mode already lifted the fog and showed every label outright —
     // see the debug-mode watcher below. Nothing here to recompute.
     if (store().debugMode) return;
     const visible = visibleCounties();
-    fog.setVisible(visible);
+    const countyState = store().countyState;
+    for (const id of visible) {
+      everSeenCounties.add(id);
+      rememberedOwners.set(id, countyState[id]?.owner ?? UNCLAIMED);
+    }
+    fog.update(visible, everSeenCounties, rememberedOwners, colors);
     markers.setLabelVisibility(visible);
-    minimap.render(ownersMap(), colors, visible);
+    minimap.render(rememberedOwners, colors, visible, everSeenCounties);
   }
 
   /**
@@ -665,7 +702,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       {
         from: positions.get(mover.id) ?? seatOf(mover.countyId),
         hops: (route ?? [countyId]).map(seatOf),
-        color: PLAYER_COLOR,
+        // Never the crown's own colour here — this road hasn't been
+        // ordered yet, and using the same colour as an actual march (drawn
+        // by `drawRoutes`) would make the two impossible to tell apart.
+        color: PREVIEW_COLOR,
         emphasis: true,
       },
       reachable && route !== undefined,
@@ -681,6 +721,12 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     if (!started || store().resolving || store().gameOver) return;
     store().setResolving(true);
     client.advance(TICKS_PER_TURN);
+  }
+
+  /** Glides the camera to a county's seat — what the unit tray uses to jump to a pick. */
+  function panToCounty(countyId: number): void {
+    const seat = seatOf(countyId);
+    pixi.viewport.animate({ position: seat, time: 350 });
   }
 
   function drawOutline(graphic: Graphics, countyId: number | undefined, color: number, width: number): void {
@@ -924,25 +970,46 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     markers.selectSettler(state.selectedSettler);
   });
 
-  // Debug mode lifts the fog outright, for testing — flip it and the whole
-  // map, labels included, is visible again without needing to march
-  // anything anywhere.
+  /** Every county's *current* owner, read straight from the store — debug mode's own view, never the remembered one. */
+  function liveOwnersMap(): Map<number, number> {
+    const owners = new Map<number, number>();
+    for (const [idText, view] of Object.entries(store().countyState)) owners.set(Number(idText), view.owner);
+    return owners;
+  }
+
+  /**
+   * Debug mode on: show everything, live, fog or no fog. Debug mode off:
+   * hand back to `refreshFog()` rather than hand-rolling the same repaint
+   * here — `fog`'s own `visible`/`everSeen`/`owners` fields were frozen
+   * the moment debug mode was switched on (`refreshFog` bails out early
+   * while it's active, so nothing updates them), so re-enabling the fog
+   * without going through `refreshFog` first would repaint it from
+   * whatever was true *before* debug mode started, not from the game as
+   * it actually stands now.
+   */
+  function syncDebugMode(enabled: boolean): void {
+    fog.setEnabled(!enabled);
+    if (enabled) {
+      markers.setLabelVisibility(null);
+      minimap.render(liveOwnersMap(), colors, null, null);
+    } else {
+      refreshFog();
+    }
+  }
+
   let debugMode = store().debugMode;
-  fog.setEnabled(!debugMode);
-  markers.setLabelVisibility(debugMode ? null : visibleCounties());
-  minimap.render(ownersMap(), colors, debugMode ? null : visibleCounties());
+  syncDebugMode(debugMode);
   const debugWatch = useRealmStore.subscribe((state) => {
-    fog.setEnabled(!state.debugMode);
     if (state.debugMode === debugMode) return;
     debugMode = state.debugMode;
-    markers.setLabelVisibility(debugMode ? null : visibleCounties());
-    minimap.render(ownersMap(), colors, debugMode ? null : visibleCounties());
+    syncDebugMode(debugMode);
   });
 
   return {
     activate() {
       store().bindOrders(sendOrder);
       store().bindEndTurn(endTurn);
+      store().bindPanToCounty(panToCounty);
     },
     destroy() {
       pixi.app.canvas.removeEventListener('pointerdown', onDown);
@@ -958,6 +1025,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       // Never leave the panels pointed at a worker that no longer exists.
       if (useRealmStore.getState().order === sendOrder) useRealmStore.getState().bindOrders(() => {});
       if (useRealmStore.getState().endTurn === endTurn) useRealmStore.getState().bindEndTurn(() => {});
+      if (useRealmStore.getState().panToCounty === panToCounty) useRealmStore.getState().bindPanToCounty(() => {});
     },
   };
 }

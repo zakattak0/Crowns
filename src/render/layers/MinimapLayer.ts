@@ -9,7 +9,10 @@ const MINIMAP_HEIGHT = 160;
 const OCEAN = [8, 13, 23] as const;
 const UNCLAIMED_LAND = [46, 52, 42] as const;
 
-/** How much a fogged tile is dimmed on the minimap — never fully black, so the shape of the land still reads. */
+/** Never explored at all — flat near-black, darker than any remembered tile can end up after dimming. */
+const UNSEEN = [9, 10, 14] as const;
+
+/** How much a remembered-but-not-currently-visible tile is dimmed — never fully black, so the shape of the land still reads. */
 const FOG_DIM = 0.38;
 
 /**
@@ -40,13 +43,23 @@ export class MinimapLayer {
   }
 
   /**
-   * Repaints the whole thing. `owners` and `colors` are read fresh each
-   * call rather than tracked incrementally — this runs once per batch of
-   * updates at most, never once per tick, so there's no real cost to just
-   * resampling the map outright. `visible` of `null` means debug mode: show
+   * Repaints the whole thing. `owners` is the *remembered* political map —
+   * whoever held a county the last time it was actually in `visible`, not a
+   * live reading — the same contract `FogLayer.update` uses, and for the
+   * same reason: a rival's gains and losses out of sight are not something
+   * the player is owed. A county never in `everSeen` shows flat black, no
+   * matter who actually holds it; one that's been seen before but isn't
+   * visible right now shows a dimmed version of whoever held it last —
+   * black → grey → full colour, the same gradient `FogLayer` paints on the
+   * real map. `visible`/`everSeen` of `null` means debug mode: show
    * everything at full brightness, fog or no fog.
    */
-  render(owners: ReadonlyMap<number, number>, colors: ReadonlyMap<number, number>, visible: ReadonlySet<number> | null): void {
+  render(
+    owners: ReadonlyMap<number, number>,
+    colors: ReadonlyMap<number, number>,
+    visible: ReadonlySet<number> | null,
+    everSeen: ReadonlySet<number> | null,
+  ): void {
     const { width: mapWidth, height: mapHeight, ids } = this.map;
     const data = this.image.data;
 
@@ -61,6 +74,21 @@ export class MinimapLayer {
           data[pixel] = OCEAN[0];
           data[pixel + 1] = OCEAN[1];
           data[pixel + 2] = OCEAN[2];
+          data[pixel + 3] = 255;
+          continue;
+        }
+
+        const known = everSeen === null || everSeen.has(countyId);
+        if (!known) {
+          // Never explored — flat black, same as the real map's own fog.
+          // Deliberately *not* run through the dim multiplier below: that
+          // only ever darkens a colour, and a bright kingdom's colour
+          // dimmed by FOG_DIM can still come out lighter than this, which
+          // would invert the black → grey → full-colour gradient the fog
+          // is supposed to read as.
+          data[pixel] = UNSEEN[0];
+          data[pixel + 1] = UNSEEN[1];
+          data[pixel + 2] = UNSEEN[2];
           data[pixel + 3] = 255;
           continue;
         }

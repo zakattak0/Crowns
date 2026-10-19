@@ -167,4 +167,17 @@ describe('crossing a strait', () => {
     run(sim, SEA_CROSSING_TICKS - MARCH_TICKS + 2);
     expect(sim.armies.get(army.id)!.countyId).toBe(2);
   });
+
+  it('slows a settler on the water leg exactly as much as an army', () => {
+    const sim = new RealmSimulation(strait(), 42);
+    sim.foundKingdom({ id: 1, name: 'Westerly', color: 1, homeCounty: 1 });
+    const settler = sim.settlers.raise(1, 1, 'settler');
+    expect(sim.moveSettler(1, settler.id, 2)).toBeUndefined();
+
+    run(sim, MARCH_TICKS + 1);
+    expect(sim.settlers.get(settler.id)!.countyId).toBe(1);
+
+    run(sim, SEA_CROSSING_TICKS - MARCH_TICKS + 2);
+    expect(sim.settlers.get(settler.id)!.countyId).toBe(2);
+  });
 });

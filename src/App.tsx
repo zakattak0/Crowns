@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { RealmCanvas } from './render/RealmCanvas';
+import { PLAYER_ID } from './render/RealmSession';
 import { CountyPanel } from './ui/realm/CountyPanel';
 import { HoverInfo } from './ui/realm/HoverInfo';
 import { PeaceOffers, RealmFeed, RealmHud, RealmNotice, TurnControls, UnitOrdersWarning } from './ui/realm/RealmHud';
 import { RealmMenu } from './ui/realm/RealmMenu';
 import { ResearchWarning, TechPanel } from './ui/realm/TechPanel';
 import { UnitPanel } from './ui/realm/UnitPanel';
+import { UnitTray } from './ui/realm/UnitTray';
 import { useRealmStore } from './ui/state/realmStore';
 import './App.css';
 
@@ -17,8 +19,13 @@ function PauseMenu() {
   const gameOver = useRealmStore((s) => s.gameOver);
   const debugMode = useRealmStore((s) => s.debugMode);
   const setDebugMode = useRealmStore((s) => s.setDebugMode);
+  const order = useRealmStore((s) => s.order);
 
   if (!open || gameOver) return null;
+
+  const grant = (amounts: { gold?: number; research?: number; iron?: number }) =>
+    order({ order: 'debug-grant', playerId: PLAYER_ID, ...amounts });
+
   return (
     <div className="modal-backdrop">
       <div className="modal modal--compact">
@@ -31,6 +38,22 @@ function PauseMenu() {
             <input type="checkbox" checked={debugMode} onChange={(event) => setDebugMode(event.target.checked)} />
             Debug mode — see the whole map, fog off (also: ` key)
           </label>
+          {debugMode ? (
+            <div className="debug-grants">
+              <span className="debug-grants__label">Grant resources — click as many times as you like</span>
+              <div className="debug-grants__row">
+                <button type="button" className="secondary-button" onClick={() => grant({ gold: 10_000 })}>
+                  🪙 +10,000 Gold
+                </button>
+                <button type="button" className="secondary-button" onClick={() => grant({ research: 1_000 })}>
+                  📜 +1,000 Research
+                </button>
+                <button type="button" className="secondary-button" onClick={() => grant({ iron: 500 })}>
+                  ⛏️ +500 Iron
+                </button>
+              </div>
+            </div>
+          ) : null}
           <button type="button" className="secondary-button" onClick={restart}>
             Begin a new reign
           </button>
@@ -106,8 +129,12 @@ function App() {
         </div>
       ) : (
         <>
-          <div className="hud-bottom-left">{hasUnitSelected ? <UnitPanel /> : <CountyPanel />}</div>
+          <div className="hud-bottom-left">
+            <CountyPanel />
+            {hasUnitSelected ? <UnitPanel /> : null}
+          </div>
           <div className="hud-bottom-center">
+            <UnitTray />
             <RealmFeed />
           </div>
           <div className="hud-bottom-right">

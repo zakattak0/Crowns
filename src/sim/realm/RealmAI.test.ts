@@ -297,3 +297,39 @@ describe('a rival crown with scattered hosts', () => {
     expect(band.route[band.route.length - 1]).toBe(main.marchingTo ?? main.countyId);
   });
 });
+
+describe('a rival crown on a road an enemy host is standing on', () => {
+  /** Where every one of a crown's hosts is bound — its last stop, or where it stands. */
+  const destinations = (sim: RealmSimulation, playerId: number) =>
+    sim.armies.of(playerId).map((army) => army.route[army.route.length - 1] ?? army.countyId);
+
+  it('does not send a host down a road a stronger enemy host blocks', () => {
+    const sim = board();
+    sim.declareWar(1, 2);
+    host(sim, 2, 6, 600);
+    // A host the rival cannot hope to beat, on open ground squarely across
+    // the only road west — and beyond it, a small raid on Baronia's own
+    // county 4 that it would otherwise ride out to meet.
+    sim.state.setOwner(5, -1);
+    host(sim, 1, 5, 5000);
+    host(sim, 1, 4, 100);
+
+    run(sim, 36 * 3);
+
+    // Anything of Baronia's bound for the raid would only be stopped at the
+    // blocker on the way. Nothing goes west of its own seat.
+    for (const destination of destinations(sim, 2)) expect(destination).toBe(6);
+  });
+
+  it('still marches on a blocking host it can beat', () => {
+    const sim = board();
+    sim.declareWar(1, 2);
+    host(sim, 2, 5, 2000);
+    host(sim, 1, 2, 150);
+
+    run(sim, 36 * 8);
+
+    // It takes the open county between them first, then goes for the host: the blocker is gone.
+    expect(sim.armies.of(1).filter((army) => army.countyId === 2)).toEqual([]);
+  });
+});

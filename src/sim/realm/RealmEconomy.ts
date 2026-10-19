@@ -123,11 +123,11 @@ export function levyAvailable(state: RealmState, playerId: PlayerId): number {
  * accumulated in a stockpile that could run dry.
  */
 export function productionRate(county: CountyState): number {
-  // An unsettled county still has hands to organize a muster with, at the
-  // baseline (Village) rate — the levy's men come from across the kingdom's
-  // settlements regardless of which county the host actually forms up in.
-  // A Workshop is the only thing that raises Production, and only a
-  // settlement can raise one.
+  // A muster needs a settlement to form up in (see `raiseArmy`), but a
+  // Worker's Farm or Mine is raised on open land with nobody living there at
+  // all — this is what paces that instead, at the same baseline (Village)
+  // rate a muster would use. A Workshop is the only thing that raises
+  // Production, and only a settlement can raise one.
   const base = county.settlement ? TIERS[county.settlement.tier].productionPerCounty : TIERS.village.productionPerCounty;
   return base * (1 + productionBonusFrom(county.buildings));
 }

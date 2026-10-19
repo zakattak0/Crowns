@@ -95,3 +95,30 @@ describe('terrain slows a march down', () => {
     expect(sim.armies.get(army.id)!.countyId).toBe(1);
   });
 });
+
+describe('a mountain pass', () => {
+  /** 0 (plains) - [mountain 1] - 2 (plains), with a pass straight from 0 to 2 over the range. */
+  function passMap(): CountyMap {
+    const counties: CountyInfo[] = [
+      { id: 0, name: 'Westvale', seatTile: 0, tileCount: 100, neighbours: [1], coastal: false, terrain: CountyTerrain.Plains },
+      { id: 1, name: 'Peaks', seatTile: 10, tileCount: 100, neighbours: [0, 2], coastal: false, terrain: CountyTerrain.Mountain },
+      { id: 2, name: 'Eastvale', seatTile: 20, tileCount: 100, neighbours: [1], coastal: false, terrain: CountyTerrain.Plains },
+    ];
+    const ids = new Uint16Array(30);
+    for (let i = 0; i < ids.length; i++) ids[i] = Math.floor(i / 10);
+    return new CountyMap(30, 1, ids, counties, [], [{ a: 0, b: 2 }]);
+  }
+
+  it('is as slow to cross as climbing into highland, even down onto plains', () => {
+    const sim = new RealmSimulation(passMap(), 1);
+    sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
+    const army = sim.armies.raise(1, 0, 100);
+    expect(sim.moveArmy(1, army.id, 2)).toBeUndefined();
+
+    const passTicks = Math.round(MARCH_TICKS * HIGHLAND_MARCH_MULTIPLIER);
+    run(sim, passTicks - 1);
+    expect(sim.armies.get(army.id)!.countyId).toBe(0);
+    run(sim, 1);
+    expect(sim.armies.get(army.id)!.countyId).toBe(2);
+  });
+});

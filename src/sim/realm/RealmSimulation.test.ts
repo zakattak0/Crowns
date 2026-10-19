@@ -6,6 +6,7 @@ import { musterTicks } from './Musters';
 import { MIN_LEVY, RealmSimulation } from './RealmSimulation';
 import { levyAvailable } from './RealmEconomy';
 import { OCCUPATION_TICKS, SIEGE_TICKS } from './Warfare';
+import { TICKS_PER_TURN } from './Turns';
 
 /**
  * A chain of counties in a row: 0-1-2-3-4. Adjacency is obvious, so tests can
@@ -257,6 +258,7 @@ describe('hosts combining and dividing', () => {
     const resident = sim.armies.of(1)[0];
 
     sim.state.setOwner(2, 1);
+    sim.state.county(2)!.settlement = { tier: SettlementTier.Village, population: 900 }; // a muster needs one to form up in
     muster(sim, 1, 2, 120);
     const marcher = sim.armies.of(1).find((a) => a.id !== resident.id)!;
     const total = resident.men + marcher.men;
@@ -305,7 +307,7 @@ describe('hosts combining and dividing', () => {
     const incoming = sim.armies.raise(1, 2, 90, { siege: 90 });
     const incomingMen = incoming.men;
     sim.moveArmy(1, incoming.id, 0); // two legs: county 2 to 1 to 0, slowed by the Siege Engines in it
-    run(sim, Math.round(MARCH_TICKS * 1.8) * 2 + 4);
+    run(sim, MARCH_TICKS * 2 * 2 + 4);
 
     // Still no more than three markers, and not a single man was lost —
     // folding two hosts together is bookkeeping, not a battle.
@@ -318,6 +320,7 @@ describe('hosts combining and dividing', () => {
     const sim = twoHosts();
     sim.state.setOwner(1, 1);
     sim.state.setOwner(2, 1);
+    sim.state.county(1)!.settlement = { tier: SettlementTier.Village, population: 900 }; // a muster needs one to form up in
     muster(sim, 1, 1, 150); // stands in the middle of the road
     const standing = sim.armies.of(1)[0];
     const standingMen = standing.men;
@@ -782,13 +785,25 @@ describe('where levies come from', () => {
     expect(sim.armies.of(1)[0].men).toBeCloseTo(menCalled, 3);
   });
 
+  it('refuses to muster on owned land with no settlement, improved or not', () => {
+    const sim = twoKingdoms();
+    run(sim, 2000);
+    sim.state.kingdoms.get(1)!.gold = 9000;
+    sim.state.setOwner(1, 1); // owned, but nothing built there
+    sim.state.county(1)!.improved = true; // a Worker's Farm or Mine — still no one to organize a muster
+
+    expect(sim.raiseArmy(1, 1, 50)).toContain('settlement');
+  });
+
   it('a kingdom with no settlements can raise nobody', () => {
     const sim = twoKingdoms();
     run(sim, 2000);
     sim.state.kingdoms.get(1)!.gold = 9000;
     delete sim.state.county(0)!.settlement;
 
-    expect(sim.raiseArmy(1, 0, 200)).toContain('Not enough men');
+    // Refused outright, before the levy's own size is even in question — a
+    // muster needs a settlement to form up in, and this kingdom hasn't got one.
+    expect(sim.raiseArmy(1, 0, 200)).toContain('settlement');
   });
 
   it('bigger settlements furnish bigger levies', () => {
@@ -800,5 +815,87 @@ describe('where levies come from', () => {
     sim.upgradeSettlement(1, 0);
     run(sim, 3000); // the town fills out
     expect(levyAvailable(sim.state, 1)).toBeGreaterThan(asVillage);
+  });
+});
+
+describe('debug grants', () => {
+  it('adds whatever resources are asked for, to that crown alone', () => {
+    const sim = twoKingdoms();
+    const mine = sim.state.kingdoms.get(1)!;
+    const rival = sim.state.kingdoms.get(2)!;
+    const goldBefore = mine.gold;
+    const rivalGoldBefore = rival.gold;
+
+    sim.debugGrant(1, { gold: 10_000, research: 500, iron: 50 });
+
+    expect(mine.gold).toBeCloseTo(goldBefore + 10_000, 3);
+    expect(mine.resources.research).toBeCloseTo(500, 3);
+    expect(mine.resources.iron).toBeCloseTo(50, 3);
+    // Nothing granted to one crown ever reaches another.
+    expect(rival.gold).toBe(rivalGoldBefore);
+  });
+
+  it('never lets a grant drive a stockpile down — only up', () => {
+    const sim = twoKingdoms();
+    const kingdom = sim.state.kingdoms.get(1)!;
+    const goldBefore = kingdom.gold;
+
+    sim.debugGrant(1, { gold: -5000, research: -1, iron: 0 });
+
+    expect(kingdom.gold).toBe(goldBefore);
+    expect(kingdom.resources.research).toBe(0);
+    expect(kingdom.resources.iron).toBe(0);
+  });
+});
+
+describe('capture progress when the besieger leaves', () => {
+  function stepTo(sim: RealmSimulation, tick: number) {
+    while (sim.currentTick < tick) sim.step();
+  }
+
+  it('resets to zero at the end of a turn with no hostile army left standing there', () => {
+    const sim = twoKingdoms();
+    const army = sim.armies.raise(1, 1, 100); // standing in unclaimed county 1
+    stepTo(sim, 20);
+    expect(sim.state.county(1)!.siegeProgress).toBeGreaterThan(0);
+
+    sim.moveArmy(1, army.id, 0); // marches off mid-turn
+    stepTo(sim, TICKS_PER_TURN);
+    expect(sim.state.county(1)!.siegeProgress).toBe(0);
+  });
+
+  it('keeps building across a turn boundary while the besieger stays', () => {
+    const sim = twoKingdoms();
+    sim.armies.raise(1, 1, 100);
+    stepTo(sim, TICKS_PER_TURN + 4);
+    expect(sim.state.county(1)!.siegeProgress).toBe(TICKS_PER_TURN + 4);
+  });
+});
+
+describe('a castle after its siege is lifted', () => {
+  function castled() {
+    const sim = twoKingdoms();
+    sim.state.kingdoms.get(1)!.gold = 5000;
+    expect(sim.buildCastle(1, 0)).toBeUndefined();
+    const castle = sim.state.county(0)!.castle!;
+    const full = castle.fullGarrison!;
+    castle.garrison = full * 0.2; // worn down by a siege that's since been abandoned
+    return { sim, castle, full };
+  }
+
+  it('regains a quarter of its full garrison each turn with no enemy at the walls, until full', () => {
+    const { sim, castle, full } = castled();
+    while (sim.currentTick < TICKS_PER_TURN) sim.step();
+    expect(castle.garrison).toBeCloseTo(full * 0.45, 3);
+    while (sim.currentTick < TICKS_PER_TURN * 5) sim.step();
+    expect(castle.garrison).toBeCloseTo(full, 3);
+  });
+
+  it('does not recover while an enemy still stands outside', () => {
+    const { sim, castle, full } = castled();
+    sim.declareWar(2, 1);
+    sim.armies.raise(2, 0, 5); // too few to make the siege move fast, but a siege all the same
+    while (sim.currentTick < TICKS_PER_TURN) sim.step();
+    expect(castle.garrison).toBeLessThanOrEqual(full * 0.2);
   });
 });
