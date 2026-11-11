@@ -74,6 +74,14 @@ interface Options {
   relaxations?: number;
   /** Geographic bounds, in lon/lat — needed to place resources by real geography; terrain majority works without it. */
   bbox?: GeoBBox;
+  /**
+   * Per-tile 1 where counties may be carved, 0 where they may not. Land
+   * outside it stays land — drawn as such, and a wall to sea crossings —
+   * but belongs to no county, so nobody can ever enter, settle or own it:
+   * the neighbouring countries around a one-nation map. Omit to make all
+   * land playable.
+   */
+  playable?: Uint8Array;
 }
 
 /**
@@ -91,11 +99,12 @@ export function generateCounties(
   terrain: Uint8Array,
   width: number,
   height: number,
-  { targetTilesPerCounty, seed, relaxations = 6, bbox }: Options,
+  { targetTilesPerCounty, seed, relaxations = 6, bbox, playable }: Options,
 ): CountyGrid {
+  const claimable = (tile: number) => isLand(terrain[tile]) && (!playable || playable[tile] === 1);
   const landTiles: number[] = [];
   for (let i = 0; i < terrain.length; i++) {
-    if (isLand(terrain[i])) landTiles.push(i);
+    if (claimable(i)) landTiles.push(i);
   }
 
   const countyCount = Math.max(1, Math.round(landTiles.length / targetTilesPerCounty));
@@ -103,7 +112,7 @@ export function generateCounties(
   let ids: Uint16Array<ArrayBuffer> = new Uint16Array(terrain.length).fill(NO_COUNTY);
 
   for (let pass = 0; pass <= relaxations; pass++) {
-    ids = growRegions(terrain, width, height, seeds);
+    ids = growRegions(claimable, terrain.length, width, height, seeds);
     if (pass === relaxations) break;
     seeds = recentreSeeds(ids, landTiles, seeds.length, width, terrain);
   }
@@ -244,15 +253,16 @@ function pickSeeds(landTiles: number[], count: number, seed: number, width: numb
   return chosen;
 }
 
-/** Multi-source BFS over land, so every county comes out connected. */
+/** Multi-source BFS over claimable land, so every county comes out connected. */
 function growRegions(
-  terrain: Uint8Array,
+  claimable: (tile: number) => boolean,
+  tileCount: number,
   width: number,
   height: number,
   seeds: number[],
 ): Uint16Array<ArrayBuffer> {
-  const ids = new Uint16Array(terrain.length).fill(NO_COUNTY);
-  const queue = new Int32Array(terrain.length);
+  const ids = new Uint16Array(tileCount).fill(NO_COUNTY);
+  const queue = new Int32Array(tileCount);
   let head = 0;
   let tail = 0;
 
@@ -274,7 +284,7 @@ function growRegions(
 
     function claim(neighbour: number) {
       if (ids[neighbour] !== NO_COUNTY) return;
-      if (!isLand(terrain[neighbour])) return;
+      if (!claimable(neighbour)) return;
       ids[neighbour] = id;
       queue[tail++] = neighbour;
     }
@@ -361,6 +371,12 @@ const WHEAT_REGIONS: WheatRegion[] = [
   { name: 'Pannonian Basin', lon: 19.5, lat: 47, radius: 2.6 },
   { name: 'Andalusia', lon: -5, lat: 37.6, radius: 2 },
   { name: 'Pontic Steppe', lon: 26, lat: 49.5, radius: 3 },
+  { name: 'Corn Belt', lon: -91, lat: 41.5, radius: 3 },
+  { name: 'Kansas wheat', lon: -98.5, lat: 38.3, radius: 2.4 },
+  { name: 'Red River Valley', lon: -97, lat: 47.2, radius: 1.4 },
+  { name: 'Central Valley', lon: -120.6, lat: 37.3, radius: 1.3 },
+  { name: 'Mississippi Delta', lon: -90.8, lat: 33.4, radius: 1.4 },
+  { name: 'Palouse', lon: -117.4, lat: 46.9, radius: 0.9 },
 ];
 
 function wheatRegionAt(lon: number, lat: number): boolean {
@@ -436,9 +452,16 @@ function describeCounties(
     // Mountain and Highland are rarer than Plains by design, so a county
     // only needs a real presence of either — not an outright majority — to
     // read as mountainous or hilly rather than "mostly plains with some
-    // mountain tiles in it".
+    // mountain tiles in it". But a county is where its seat stands: one whose
+    // seat lies out on an open plain, with mountains taking up less than half
+    // of it, is foothill country (Highland — settleable, slow going), not an
+    // impassable range. That's what keeps the Po Valley's counties open even
+    // where one reaches up into the Alps behind it, while a county seated up
+    // in the hills stays the range it is.
+    const mountainShare = mountainCount[id] / totals[id];
+    const seatOnPlain = terrain[seatTile] === Terrain.Plains;
     const terrainKind: County['terrain'] =
-      mountainCount[id] / totals[id] >= 0.35
+      mountainShare >= 0.5 || (mountainShare >= 0.35 && !seatOnPlain)
         ? Terrain.Mountain
         : (mountainCount[id] + highlandCount[id]) / totals[id] >= 0.45
           ? Terrain.Highland

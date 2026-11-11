@@ -13,7 +13,7 @@ const MAP_OPTIONS: MapOption[] = [
   { id: 'world', name: 'World', blurb: 'The whole globe. Long, sprawling campaigns.', icon: '🌍' },
   { id: 'europe', name: 'Europe', blurb: 'Dense borders, tight chokepoints, fast wars.', icon: '🏰' },
   {
-    id: 'europe-small',
+    id: 'europe-m',
     name: 'Europe (Small)',
     blurb: 'The crowded heart of Europe. Short games, nowhere to hide.',
     icon: '🏛️',

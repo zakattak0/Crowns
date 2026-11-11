@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { BuildingId } from './Buildings';
+import { SettlementTier } from './Realm';
 import {
   extraResourceCost,
   fieldStrength,
+  levyGoldCost,
   marchMultiplier,
   normalizeComposition,
   scaleComposition,
   totalOf,
+  unitAvailableAt,
+  UnitType,
 } from './UnitTypes';
 
 describe('normalizeComposition', () => {
@@ -66,7 +71,7 @@ describe('marchMultiplier', () => {
     expect(mixed).toBe(1);
   });
 
-  it('is slower than normal once a siege engine tags along', () => {
+  it('is slower than normal once a catapult tags along', () => {
     const withSiege = marchMultiplier({ infantry: 100, cavalry: 0, archers: 0, siege: 1 });
     expect(withSiege).toBeGreaterThan(1);
   });
@@ -77,7 +82,7 @@ describe('extraResourceCost', () => {
     expect(extraResourceCost({ infantry: 500, cavalry: 0, archers: 0, siege: 0 })).toEqual({});
   });
 
-  it('charges iron for cavalry and siege engines, the only two that need it', () => {
+  it('charges iron for cavalry and catapults, the only two that need it', () => {
     const cost = extraResourceCost({ infantry: 0, cavalry: 10, archers: 0, siege: 10 });
     expect(cost.iron).toBeGreaterThan(0);
     expect(Object.keys(cost)).toEqual(['iron']);
@@ -85,5 +90,27 @@ describe('extraResourceCost', () => {
 
   it('costs nothing extra for archers either', () => {
     expect(extraResourceCost({ infantry: 0, cavalry: 0, archers: 200, siege: 0 })).toEqual({});
+  });
+});
+
+describe('where the strong types can be mustered', () => {
+  it('raises Infantry and Archers in any settlement, Cavalry from a Town up, Catapults in a City or a Town with a Workshop', () => {
+    for (const type of [UnitType.Infantry, UnitType.Archers]) {
+      expect(unitAvailableAt(type, SettlementTier.Village)).toBe(true);
+      expect(unitAvailableAt(type, undefined)).toBe(false);
+    }
+    expect(unitAvailableAt(UnitType.Cavalry, SettlementTier.Village)).toBe(false);
+    expect(unitAvailableAt(UnitType.Cavalry, SettlementTier.Town)).toBe(true);
+    expect(unitAvailableAt(UnitType.Siege, SettlementTier.Town)).toBe(false);
+    expect(unitAvailableAt(UnitType.Siege, SettlementTier.Town, new Set([BuildingId.Workshop]))).toBe(true);
+    expect(unitAvailableAt(UnitType.Siege, SettlementTier.Village, new Set([BuildingId.Workshop]))).toBe(false);
+    expect(unitAvailableAt(UnitType.Siege, SettlementTier.City)).toBe(true);
+  });
+
+  it('charges far more gold for the strong types than for plain foot', () => {
+    const plain = levyGoldCost({ infantry: 100, cavalry: 0, archers: 0, siege: 0 });
+    expect(levyGoldCost({ infantry: 0, cavalry: 0, archers: 100, siege: 0 })).toBe(plain);
+    expect(levyGoldCost({ infantry: 0, cavalry: 100, archers: 0, siege: 0 })).toBeGreaterThan(3 * plain);
+    expect(levyGoldCost({ infantry: 0, cavalry: 0, archers: 0, siege: 100 })).toBeGreaterThan(levyGoldCost({ infantry: 0, cavalry: 100, archers: 0, siege: 0 }));
   });
 });

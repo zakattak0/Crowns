@@ -1,29 +1,61 @@
 import type { Diplomacy } from '../diplomacy/Diplomacy';
 import type { PlayerId } from '../Game';
 import type { PseudoRandom } from '../PseudoRandom';
-import type { Armies } from './Armies';
+import type { Armies, Army } from './Armies';
 import { siegeDefenseBonusFrom } from './Buildings';
-import { UNCLAIMED } from './Realm';
+import { UNCLAIMED, type CountyState, type SettlementTier } from './Realm';
 import type { RealmState } from './RealmState';
 import { monumentFieldStrengthBonus } from './Monuments';
-import { techAdjustedFieldStrength } from './Technology';
 import { TICKS_PER_TURN } from './Turns';
-import { emptyComposition, scaleComposition, siegeStrength, totalOf, type Composition } from './UnitTypes';
+import { emptyComposition, fieldStrength, scaleComposition, siegeStrength, totalOf, type Composition } from './UnitTypes';
 
 /** A fallback for a side with no kingdom on record — never actually mutated. */
-const EMPTY_TECHS: ReadonlySet<string> = new Set();
 const EMPTY_MONUMENTS: ReadonlySet<string> = new Set();
 
 /**
- * Ticks an unwalled county must be held before it changes hands — exactly two
- * turns, not "a bit over one." Sitting on it for one whole turn should read
- * as *halfway there*, and the county should fall right on a turn boundary
- * rather than partway through whichever turn happens to cross 40 ticks.
+ * Ticks an unwalled county must be held before it changes hands. Open
+ * country falls in a month; a settlement takes longer to bring to heel,
+ * and the bigger it is the longer — its people have to be subdued, not just
+ * its fields ridden over.
  */
-export const OCCUPATION_TICKS = 2 * TICKS_PER_TURN;
+export const OCCUPATION_TICKS = TICKS_PER_TURN;
+const SETTLEMENT_OCCUPATION_TICKS: Record<SettlementTier, number> = {
+  village: 2 * TICKS_PER_TURN,
+  town: 3 * TICKS_PER_TURN,
+  city: 4 * TICKS_PER_TURN,
+};
+
+/**
+ * Unclaimed country is claimed in a month — one march across it — and a
+ * host merely passing through claims it on the way (see
+ * `RealmSimulation.claimInPassing`). A rival's open country, by contrast,
+ * has to be stood in for its month.
+ */
+export const CLAIM_TICKS = TICKS_PER_TURN;
+
+/** How long a county without standing walls has to be held before it falls. */
+export function occupationTicks(county: CountyState): number {
+  if (county.settlement) return SETTLEMENT_OCCUPATION_TICKS[county.settlement.tier];
+  return county.owner === UNCLAIMED ? CLAIM_TICKS : OCCUPATION_TICKS;
+}
 
 /** Ticks of siege needed to break a castle, before garrison strength is counted. */
-export const SIEGE_TICKS = 150;
+export const SIEGE_TICKS = 3 * TICKS_PER_TURN;
+
+/** The most of the siege clock Catapults can cut… */
+export const CATAPULT_CLOCK_CUT = 0.5;
+/** …reached with one Catapult crew (one man) for every this many men in the garrison. */
+export const DEFENDERS_PER_CATAPULT = 1;
+
+/**
+ * How long the walls hold against this many Catapults, before the garrison
+ * is counted: the full `SIEGE_TICKS` against none, down to half of it once
+ * there's a crew for every `DEFENDERS_PER_CATAPULT` defenders.
+ */
+export function siegeClockTicks(catapults: number, garrison: number): number {
+  const share = garrison > 0 ? Math.min(1, (catapults * DEFENDERS_PER_CATAPULT) / garrison) : 1;
+  return Math.round(SIEGE_TICKS * (1 - CATAPULT_CLOCK_CUT * share));
+}
 
 /**
  * Men killed per enemy soldier per tick. Casualties come from what the other
@@ -43,10 +75,27 @@ const KILL_RATE_WINNING = 0.035;
  */
 const KILL_RATE_LOSING = 0.027;
 
+/**
+ * Frontage: how much of a host can actually fight, given what it faces —
+ * never less than a minimum front, and at most half again the enemy's own
+ * strength. Outnumbering still wins, by bringing fresh men to bear as others
+ * fall, but with diminishing returns: a 3:1 host kills no faster than a
+ * 1.5:1 one, and pays more for its victory than it used to. Narrow highland
+ * valleys squeeze the front further — hills favour the smaller army.
+ */
+export const FRONTAGE_MIN = 300;
+export const FRONTAGE_OVERMATCH = 2;
+export const FRONTAGE_HIGHLAND_FACTOR = 0.8;
+
+export function frontage(enemyStrength: number, terrain?: string): number {
+  const front = Math.max(FRONTAGE_MIN, enemyStrength * FRONTAGE_OVERMATCH);
+  return terrain === 'highland' ? front * FRONTAGE_HIGHLAND_FACTOR : front;
+}
+
 /** Garrison lost per tick under siege, scaled by how badly it is outnumbered. */
 const SIEGE_ATTRITION = 0.9;
 
-/** Ceiling on how much Siege Engines can multiply that attrition — even a dedicated siege train can't drop a castle instantly. */
+/** Ceiling on how much Catapults can multiply that attrition — even a dedicated siege train can't drop a castle instantly. */
 const SIEGE_PRESSURE_CAP = 4;
 
 /**
@@ -56,6 +105,12 @@ const SIEGE_PRESSURE_CAP = 4;
  * out rather than rolling on forever.
  */
 const OCCUPATION_CASUALTY_RATE = 0.09;
+/**
+ * Claiming empty land costs far less — there's nobody to put down, only
+ * stragglers and sickness on the road — or a host that claims each county it
+ * walks across would bleed out before it got anywhere.
+ */
+export const CLAIM_CASUALTY_RATE = 0.02;
 /** Storming walls is bloodier than walking into an open county. */
 const STORM_CASUALTY_RATE = 0.22;
 
@@ -90,6 +145,8 @@ export interface SiegeReport {
   kind: 'siege' | 'occupation';
   /** Ticks left before the county falls, at the current rate. */
   ticksRemaining: number;
+  /** The whole job's length in ticks — what's been spent, plus what's left. */
+  totalTicks: number;
 }
 
 export interface WarfareResult {
@@ -169,24 +226,31 @@ export function resolveWarfare(
     // --- Siege: a castle has to fall before the county does.
     if (county.castle && county.castle.garrison > 0) {
       county.siegeProgress += 1;
-      // A bigger besieging force starves the walls out faster — and Siege
-      // Engines count for far more here than the men hauling them ever would.
+      const clock = siegeClockTicks(compositions.get(occupier)?.siege ?? 0, county.castle.garrison);
+      // Catapults shorten the clock itself (see `siegeClockTicks`); a bigger
+      // besieging force also wears the garrison down faster — and Catapults
+      // count for far more there than the men hauling them ever would.
       const occupierSiegeStrength = siegeStrength(compositions.get(occupier) ?? emptyComposition());
       const pressure = Math.min(SIEGE_PRESSURE_CAP, occupierSiegeStrength / Math.max(1, county.castle.garrison));
       // Walls raised in the settlement itself wear the garrison down slower
       // — a defensive bonus distinct from (and stacking with) whatever made
       // the garrison bigger to begin with.
       const wallsReduction = siegeDefenseBonusFrom(county.buildings);
-      county.castle.garrison = Math.max(0, county.castle.garrison - (SIEGE_ATTRITION * pressure) / (1 + wallsReduction));
+      const attrition = (SIEGE_ATTRITION * pressure) / (1 + wallsReduction);
+      county.castle.garrison = Math.max(0, county.castle.garrison - attrition);
+      // The walls fall at whichever comes first: the siege clock running
+      // out, or the garrison worn to nothing at the current pressure.
+      const untilStarved = attrition > 0 ? Math.ceil(county.castle.garrison / attrition) : Infinity;
       sieges.push({
         countyId,
-        progress: Math.min(1, county.siegeProgress / SIEGE_TICKS),
+        progress: Math.min(1, county.siegeProgress / clock),
         besieger: occupier,
         kind: 'siege',
-        ticksRemaining: Math.max(0, SIEGE_TICKS - county.siegeProgress),
+        ticksRemaining: Math.max(0, Math.min(clock - county.siegeProgress, untilStarved)),
+        totalTicks: county.siegeProgress + Math.max(0, Math.min(clock - county.siegeProgress, untilStarved)),
       });
 
-      const starvedOut = county.siegeProgress >= SIEGE_TICKS || county.castle.garrison <= 0;
+      const starvedOut = county.siegeProgress >= clock || county.castle.garrison <= 0;
       if (!starvedOut) continue;
 
       county.castle.garrison = 0;
@@ -194,25 +258,30 @@ export function resolveWarfare(
       state.setOwner(countyId, occupier);
       // The walls change hands with the county, but they're left slighted.
       county.castle = { garrison: 0, upkeep: county.castle.upkeep };
-      applyLosses(armies, countyId, occupier, strength * STORM_CASUALTY_RATE);
+      applyLosses(armies.in(countyId).filter((army) => army.ownerId === occupier), strength * STORM_CASUALTY_RATE);
       taken.push({ countyId, from, to: occupier, stormed: true });
       continue;
     }
 
     // --- Occupation: no walls, no defenders, just time.
     county.siegeProgress += 1;
+    const needed = occupationTicks(county);
     sieges.push({
       countyId,
-      progress: Math.min(1, county.siegeProgress / OCCUPATION_TICKS),
+      progress: Math.min(1, county.siegeProgress / needed),
       besieger: occupier,
       kind: 'occupation',
-      ticksRemaining: Math.max(0, OCCUPATION_TICKS - county.siegeProgress),
+      ticksRemaining: Math.max(0, needed - county.siegeProgress),
+      totalTicks: needed,
     });
-    if (county.siegeProgress < OCCUPATION_TICKS) continue;
+    if (county.siegeProgress < needed) continue;
 
     const from = county.owner;
     state.setOwner(countyId, occupier);
-    applyLosses(armies, countyId, occupier, strength * OCCUPATION_CASUALTY_RATE);
+    applyLosses(
+      armies.in(countyId).filter((army) => army.ownerId === occupier),
+      strength * (from === UNCLAIMED ? CLAIM_CASUALTY_RATE : OCCUPATION_CASUALTY_RATE),
+    );
     taken.push({ countyId, from, to: occupier, stormed: false });
   }
 
@@ -242,28 +311,59 @@ function fightBattle(
   compositions: Map<PlayerId, Composition>,
   random: PseudoRandom,
 ): BattleOutcome {
-  const strengthA = sides.get(a) ?? 0;
-  const strengthB = sides.get(b) ?? 0;
-  const techsA = state.kingdoms.get(a)?.researchedTechs ?? EMPTY_TECHS;
-  const techsB = state.kingdoms.get(b)?.researchedTechs ?? EMPTY_TECHS;
+  const blows = exchangeBlows(state, countyId, a, b, sides.get(a) ?? 0, sides.get(b) ?? 0, compositions, random);
+  applyLosses(armies.in(countyId).filter((army) => army.ownerId === a), blows.attackerLosses);
+  applyLosses(armies.in(countyId).filter((army) => army.ownerId === b), blows.defenderLosses);
+  return blows;
+}
+
+/**
+ * Two hosts that met on the road between counties fight there, where they
+ * met — neither is moved into a county to do it. `countyId` is the county
+ * the clash is reported at (its terrain sets the frontage). Losses fall on
+ * the two hosts alone.
+ */
+export function fightRoadBattle(state: RealmState, countyId: number, a: Army, b: Army, random: PseudoRandom): BattleOutcome {
+  const compositions = new Map<PlayerId, Composition>([
+    [a.ownerId, a.composition],
+    [b.ownerId, b.composition],
+  ]);
+  const blows = exchangeBlows(state, countyId, a.ownerId, b.ownerId, a.men, b.men, compositions, random);
+  applyLosses([a], blows.attackerLosses);
+  applyLosses([b], blows.defenderLosses);
+  return blows;
+}
+
+/** One tick of fighting between two sides: what each loses, decided but not yet applied. */
+function exchangeBlows(
+  state: RealmState,
+  countyId: number,
+  a: PlayerId,
+  b: PlayerId,
+  strengthA: number,
+  strengthB: number,
+  compositions: Map<PlayerId, Composition>,
+  random: PseudoRandom,
+): BattleOutcome {
   const monumentsA = state.kingdoms.get(a)?.builtMonuments ?? EMPTY_MONUMENTS;
   const monumentsB = state.kingdoms.get(b)?.builtMonuments ?? EMPTY_MONUMENTS;
-  const effectiveA =
-    techAdjustedFieldStrength(compositions.get(a) ?? emptyComposition(), techsA) * (1 + monumentFieldStrengthBonus(monumentsA));
-  const effectiveB =
-    techAdjustedFieldStrength(compositions.get(b) ?? emptyComposition(), techsB) * (1 + monumentFieldStrengthBonus(monumentsB));
+  const effectiveA = fieldStrength(compositions.get(a) ?? emptyComposition()) * (1 + monumentFieldStrengthBonus(monumentsA));
+  const effectiveB = fieldStrength(compositions.get(b) ?? emptyComposition()) * (1 + monumentFieldStrengthBonus(monumentsB));
 
   // A little luck, so an even fight isn't perfectly predictable.
   const luck = 0.85 + random.next() * 0.3;
   const aWinning = effectiveA * luck >= effectiveB;
 
   // Each side's losses are the damage the *other* side deals, so being
-  // outnumbered (in effective strength, not just raw men) is what kills you.
-  const lossesA = Math.min(strengthA, effectiveB * (aWinning ? KILL_RATE_LOSING : KILL_RATE_WINNING));
-  const lossesB = Math.min(strengthB, effectiveA * (aWinning ? KILL_RATE_WINNING : KILL_RATE_LOSING));
-
-  applyLosses(armies, countyId, a, lossesA);
-  applyLosses(armies, countyId, b, lossesB);
+  // outnumbered (in effective strength, not just raw men) is what kills you
+  // — up to a point: only so many men can come to grips at once (see
+  // `frontage`), so a vast host facing a small one wins by outlasting it,
+  // not by killing it ten times over in a single morning.
+  const terrain = state.map.info(countyId)?.terrain;
+  const engagedA = Math.min(effectiveA, frontage(effectiveB, terrain));
+  const engagedB = Math.min(effectiveB, frontage(effectiveA, terrain));
+  const lossesA = Math.min(strengthA, engagedB * (aWinning ? KILL_RATE_LOSING : KILL_RATE_WINNING));
+  const lossesB = Math.min(strengthB, engagedA * (aWinning ? KILL_RATE_WINNING : KILL_RATE_LOSING));
 
   return {
     countyId,
@@ -277,12 +377,11 @@ function fightBattle(
 }
 
 /**
- * Spreads casualties across every army a side has in the county, uniformly
- * across whatever each army is made of — losses don't fall on one unit type
- * before another, they shrink the whole host together.
+ * Spreads casualties across a side's hosts, uniformly across whatever each
+ * is made of — losses don't fall on one unit type before another, they
+ * shrink the whole host together.
  */
-function applyLosses(armies: Armies, countyId: number, ownerId: PlayerId, losses: number): void {
-  const theirs = armies.in(countyId).filter((army) => army.ownerId === ownerId);
+function applyLosses(theirs: Army[], losses: number): void {
   const total = theirs.reduce((sum, army) => sum + army.men, 0);
   if (total <= 0) return;
 

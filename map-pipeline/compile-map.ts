@@ -3,6 +3,7 @@ import path from 'node:path';
 import { isLand, Terrain } from '../src/sim/TileMap.js';
 import {
   fetchNaturalEarthCountries,
+  fetchNaturalEarthLakes,
   toMultiPolygon,
   type MultiPolygonCoords,
   type NaturalEarthFeature,
@@ -29,6 +30,38 @@ interface MapSpec {
    * territory; omit to ship the map without counties for now.
    */
   tilesPerCounty?: number;
+  /**
+   * ISO A3 codes whose land may be carved into counties. Every other
+   * country inside the bbox is still drawn as land, but belongs to no
+   * county — nobody can enter, settle or own it. Omit to make all land
+   * playable.
+   */
+  playableCountries?: string[];
+  /** Keep only the largest connected piece of the playable land — the mainland, not its islands. */
+  mainlandOnly?: boolean;
+  /** Cut Natural Earth's lakes out of the land, so the Great Lakes are water rather than a plain. */
+  subtractLakes?: boolean;
+}
+
+/**
+ * Every playable map comes in three sizes: the same geography carved into
+ * bigger or smaller counties — fewer, larger places to fight over for a short
+ * game, more and smaller ones for a long one. Normal is the reference the
+ * game's balance is measured on.
+ */
+const MAP_SIZES = [
+  { suffix: 's', name: 'Small', countyScale: 1.65 },
+  { suffix: 'm', name: 'Normal', countyScale: 1 },
+  { suffix: 'l', name: 'Large', countyScale: 0.6 },
+] as const;
+
+function inThreeSizes(spec: MapSpec & { tilesPerCounty: number }): MapSpec[] {
+  return MAP_SIZES.map((size) => ({
+    ...spec,
+    id: `${spec.id}-${size.suffix}`,
+    displayName: `${spec.displayName} (${size.name})`,
+    tilesPerCounty: Math.round(spec.tilesPerCounty * size.countyScale),
+  }));
 }
 
 const MAP_SPECS: MapSpec[] = [
@@ -49,9 +82,9 @@ const MAP_SPECS: MapSpec[] = [
     pixelsPerDegree: 19,
     seed: 4242,
   },
-  {
-    id: 'europe-small',
-    displayName: 'Europe (Small)',
+  ...inThreeSizes({
+    id: 'europe',
+    displayName: 'Europe',
     description: 'The heart of Europe, tightly drawn. Short games with nowhere to hide.',
     // Trimmed to the crowded core -- Iberia through Poland, Ireland down to
     // Greece -- dropping the empty far north and east that make the full map
@@ -59,10 +92,26 @@ const MAP_SPECS: MapSpec[] = [
     bbox: { minLon: -11, maxLon: 32, minLat: 35, maxLat: 61 },
     pixelsPerDegree: 12,
     seed: 8121,
-    // ~94k land tiles / 340 => roughly 275 counties, which reads like a
-    // medieval political map rather than a grid.
+    // ~94k land tiles / 340 => roughly 275 counties at Normal size, which
+    // reads like a medieval political map rather than a grid.
     tilesPerCounty: 340,
-  },
+  }),
+  ...inThreeSizes({
+    id: 'usa',
+    displayName: 'United States',
+    description: 'The lower 48 states, coast to coast. Canada and Mexico frame the board but cannot be entered.',
+    // The contiguous United States with a margin of Canada, Mexico and the
+    // Caribbean around it for context.
+    bbox: { minLon: -126, maxLon: -65, minLat: 23, maxLat: 50.5 },
+    pixelsPerDegree: 10,
+    seed: 1776,
+    // ~83k mainland tiles / 300 => roughly 275 counties, the same scale as
+    // the Europe map.
+    tilesPerCounty: 300,
+    playableCountries: ['USA'],
+    mainlandOnly: true,
+    subtractLakes: true,
+  }),
   {
     id: 'australia',
     displayName: 'Australia',
@@ -148,6 +197,54 @@ function intersectsBBox(multiPolygon: MultiPolygonCoords, bbox: GeoBBox): boolea
   return false;
 }
 
+/**
+ * Which land tiles may become counties: the playable countries' own land
+ * (lakes already removed), and with `mainlandOnly` just its largest
+ * 4-connected piece — the same connectivity counties grow by, so an island
+ * that only touches the mainland at a corner stays off the board too.
+ */
+function playableMask(
+  spec: MapSpec,
+  collection: Awaited<ReturnType<typeof fetchNaturalEarthCountries>>,
+  landMask: Uint8Array,
+  width: number,
+  height: number,
+  bbox: GeoBBox,
+): Uint8Array {
+  const own = collection.features
+    .filter((f: NaturalEarthFeature) => isFeatureIncluded(f, spec.playableCountries))
+    .map((f: NaturalEarthFeature) => toMultiPolygon(f.geometry))
+    .filter((mp: MultiPolygonCoords) => intersectsBBox(mp, bbox));
+  const mask = rasterizeMultiPolygons(own, { width, height, bbox });
+  for (let i = 0; i < mask.length; i++) if (!landMask[i]) mask[i] = 0;
+  if (!spec.mainlandOnly) return mask;
+
+  const component = new Int32Array(mask.length).fill(-1);
+  const sizes: number[] = [];
+  const queue = new Int32Array(mask.length);
+  for (let start = 0; start < mask.length; start++) {
+    if (!mask[start] || component[start] !== -1) continue;
+    const label = sizes.length;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = start;
+    component[start] = label;
+    while (head < tail) {
+      const tile = queue[head++];
+      const x = tile % width;
+      for (const next of [x > 0 ? tile - 1 : -1, x < width - 1 ? tile + 1 : -1, tile - width, tile + width]) {
+        if (next < 0 || next >= mask.length || !mask[next] || component[next] !== -1) continue;
+        component[next] = label;
+        queue[tail++] = next;
+      }
+    }
+    sizes.push(tail);
+  }
+  const mainland = sizes.indexOf(Math.max(...sizes));
+  for (let i = 0; i < mask.length; i++) mask[i] = component[i] === mainland ? 1 : 0;
+  return mask;
+}
+
 async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof fetchNaturalEarthCountries>>) {
   const included = collection.features.filter((f: NaturalEarthFeature) => isFeatureIncluded(f, spec.onlyCountries));
   if (included.length === 0) throw new Error(`Map "${spec.id}" matched no countries`);
@@ -162,7 +259,16 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
   const height = Math.round((bbox.maxLat - bbox.minLat) * spec.pixelsPerDegree);
 
   const landMask = rasterizeMultiPolygons(visiblePolygons, { width, height, bbox });
+  if (spec.subtractLakes) {
+    const lakes = await fetchNaturalEarthLakes();
+    const lakePolygons = lakes.features
+      .map((f: NaturalEarthFeature) => toMultiPolygon(f.geometry))
+      .filter((mp: MultiPolygonCoords) => intersectsBBox(mp, bbox));
+    const lakeMask = rasterizeMultiPolygons(lakePolygons, { width, height, bbox });
+    for (let i = 0; i < landMask.length; i++) if (lakeMask[i]) landMask[i] = 0;
+  }
   const terrain = generateTerrain(landMask, width, height, { seed: spec.seed, bbox });
+  const playable = spec.playableCountries ? playableMask(spec, collection, landMask, width, height, bbox) : undefined;
 
   const counts = { plains: 0, highland: 0, mountain: 0 };
   let landTileCount = 0;
@@ -177,7 +283,12 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
   const { mip, mipWidth, mipHeight } = buildMip(terrain, width, height, MIP_SCALE);
 
   const countyGrid = spec.tilesPerCounty
-    ? generateCounties(terrain, width, height, { targetTilesPerCounty: spec.tilesPerCounty, seed: spec.seed, bbox })
+    ? generateCounties(terrain, width, height, {
+        targetTilesPerCounty: spec.tilesPerCounty,
+        seed: spec.seed,
+        bbox,
+        playable,
+      })
     : undefined;
 
   const outDir = path.resolve(process.cwd(), 'public/maps', spec.id);
@@ -255,11 +366,18 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
 }
 
 async function main() {
+  // `npm run build-maps -- --only usa` rebuilds one map without touching
+  // the others' files.
+  const onlyIndex = process.argv.indexOf('--only');
+  const only = onlyIndex >= 0 ? process.argv[onlyIndex + 1]?.split(',') : undefined;
+  const specs = only ? MAP_SPECS.filter((spec) => only.includes(spec.id)) : MAP_SPECS;
+  if (specs.length === 0) throw new Error(`No map matches --only ${only?.join(',')}`);
+
   const collection = await fetchNaturalEarthCountries();
-  for (const spec of MAP_SPECS) {
+  for (const spec of specs) {
     await compileMap(spec, collection);
   }
-  console.log(`\nCompiled ${MAP_SPECS.length} maps into public/maps/`);
+  console.log(`\nCompiled ${specs.length} map${specs.length === 1 ? '' : 's'} into public/maps/`);
 }
 
 main().catch((err) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Relation } from '../diplomacy/Diplomacy';
 import { CountyMap, type CountyInfo } from './CountyMap';
 import { SettlementTier } from './Realm';
-import { MIN_WAR_TICKS, PEACE_OFFER_TICKS, RealmSimulation } from './RealmSimulation';
+import { MIN_WAR_TICKS, PEACE_OFFER_TICKS, PEACE_SUIT_COOLDOWN_TICKS, RealmSimulation } from './RealmSimulation';
 
 /** A chain of counties in a row, so adjacency needs no explaining. */
 function chainMap(count = 5): CountyMap {
@@ -41,6 +41,38 @@ function twoPlayers() {
 }
 
 describe('suing for peace', () => {
+  it('makes a crown wait before suing the same enemy again after an offer is refused', () => {
+    const sim = twoPlayers();
+    sim.declareWar(1, 2);
+    run(sim, MIN_WAR_TICKS + 1);
+
+    expect(sim.suePeace(2, 1)).toBeUndefined();
+    sim.rejectPeace(1, 2);
+    expect(sim.suePeace(2, 1)).toContain('so soon');
+
+    run(sim, PEACE_SUIT_COOLDOWN_TICKS - 2);
+    expect(sim.suePeace(2, 1)).toContain('so soon');
+    run(sim, 2);
+    expect(sim.suePeace(2, 1)).toBeUndefined();
+  });
+
+  it('starts the wait when an unanswered offer lapses, not when it was made', () => {
+    const sim = twoPlayers();
+    sim.declareWar(1, 2);
+    run(sim, MIN_WAR_TICKS + 1);
+    sim.suePeace(2, 1);
+    run(sim, PEACE_OFFER_TICKS + 1); // left unanswered until it lapses
+    expect(sim.suePeace(2, 1)).toContain('so soon');
+  });
+
+  it('holds a crown suing an AI ruler to the same wait', () => {
+    const sim = playerAndRuler();
+    sim.declareWar(1, 2);
+    run(sim, MIN_WAR_TICKS + 1);
+    sim.suePeace(1, 2);
+    if (sim.diplomacy.atWar(1, 2)) expect(sim.suePeace(1, 2)).toContain('so soon');
+  });
+
   it('refuses to treat while the war is still new', () => {
     const sim = twoPlayers();
     sim.declareWar(1, 2);

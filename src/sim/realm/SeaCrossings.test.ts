@@ -26,7 +26,7 @@ function run(sim: RealmSimulation, ticks: number) {
 }
 
 describe('straits on the compiled map', () => {
-  const map = loadCompiledCounties('europe-small');
+  const map = loadCompiledCounties('europe-m');
 
   it('finds crossings, and not too many of them', () => {
     expect(map.crossings.length).toBeGreaterThan(10);

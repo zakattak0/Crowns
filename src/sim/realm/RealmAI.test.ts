@@ -129,7 +129,7 @@ describe('a rival crown under invasion', () => {
 
 describe('a rival crown raising men', () => {
   it('always gathers a host where it can be seen coming, never conjures one', () => {
-    const map = loadCompiledCounties('europe-small');
+    const map = loadCompiledCounties('europe-m');
     const sim = new RealmSimulation(map, 99);
     const spread = [...map.counties].sort((one, two) => one.seatTile - two.seatTile);
     const homes = [0, 1, 2, 3, 4, 5].map((i) => spread[Math.floor((spread.length * (i + 0.5)) / 6)].id);
@@ -164,6 +164,9 @@ describe('a rival crown raising men', () => {
 describe('a rival crown deciding on war', () => {
   it('does not declare war on a crown plainly stronger than itself', () => {
     const sim = board();
+    // No treasury to buy its way level: a rich crown turns gold into men
+    // (see `sustainableMen`), and then it isn't plainly weaker any more.
+    sim.state.kingdoms.get(2)!.gold = 0;
     host(sim, 2, 6, 300);
     host(sim, 1, 0, 4000);
 
@@ -175,14 +178,19 @@ describe('a rival crown deciding on war', () => {
 describe('a rival crown putting workers to use', () => {
   it('raises one of its own settlement\'s buildings directly, spending no worker at all', () => {
     const sim = board();
-    run(sim, 300); // enough for a Granary to finish, short of anything else complicating the picture
-
-    const held = [...sim.state.countiesOf(2)];
-    expect(held.some((id) => (sim.state.county(id)?.buildings?.size ?? 0) > 0)).toBe(true);
-    // The treasury can plainly afford a settlement raising its own buildings
-    // — there was never a reason to train and walk a worker over for it, and
-    // a worker would have refused anyway: it only ever improves open land.
-    expect(sim.settlers.of(2).some((s) => s.role === 'worker')).toBe(false);
+    // Up to the moment the first building finishes (a Granary, within 300
+    // ticks), no worker was ever put to work on a settlement: it raises its
+    // own buildings from the treasury, and a worker only ever improves open
+    // land — which the crown may well send one to, once its hosts claim some.
+    const built = () => [...sim.state.countiesOf(2)].some((id) => (sim.state.county(id)?.buildings?.size ?? 0) > 0);
+    let workedOnSettlement = false;
+    for (let t = 0; t < 300 && !built(); t++) {
+      for (const update of sim.step()) {
+        if (update.type === 'improvement-changed' && sim.state.county(update.countyId)?.settlement) workedOnSettlement = true;
+      }
+    }
+    expect(built()).toBe(true);
+    expect(workedOnSettlement).toBe(false);
   });
 
   it('sends a worker to improve land that has no settlement on it at all', () => {
@@ -195,11 +203,17 @@ describe('a rival crown putting workers to use', () => {
     kingdom.gold = 100; // enough for a Worker, never enough for a Settler
     sim.state.setOwner(1, 2);
 
-    run(sim, 600);
-    expect(sim.state.county(1)?.improved).toBe(true);
-    expect(sim.state.county(1)?.improvementKind).toBe('mine'); // no fertile ground on this map
+    // The crown's own income does eventually afford a settler, who may then
+    // found a village there and clear the farm away — so watch for the
+    // moment the improvement finishes rather than the end of the run.
+    let improvedAt: number | undefined;
+    for (let t = 0; t < 600 && improvedAt === undefined; t++) {
+      sim.step();
+      if (sim.state.county(1)?.improved) improvedAt = t;
+    }
+    expect(improvedAt).toBeDefined();
+    expect(sim.state.county(1)?.improvementKind).toBe('lumber'); // plain ground, no wheat
     expect(sim.settlers.of(2).some((s) => s.role === 'worker')).toBe(true);
-    expect(sim.settlers.of(2).some((s) => s.role === 'settler')).toBe(false);
   });
 
   it('leaves a worker standing still once it is actually mid-improvement, rather than reassigning it', () => {
@@ -230,7 +244,6 @@ describe('a rival crown racing for a wonder', () => {
   it('checks for one already under way before ever starting another', () => {
     const sim = board();
     const kingdom = sim.state.kingdoms.get(2)!;
-    kingdom.resources.research = 10_000;
     const seat = [...sim.state.countiesOf(2)][0];
     expect(sim.buildMonument(2, seat, 'great_ziggurat')).toBeUndefined();
 
@@ -246,9 +259,9 @@ describe('a rival crown racing for a wonder', () => {
 });
 
 describe("a rival crown's levy composition", () => {
-  it('mixes Archers into a fresh levy without needing any tech for them', () => {
+  it('mixes Archers into a fresh levy, which any settlement can muster', () => {
     const sim = board();
-    run(sim, 200); // enough for levyAvailable to clear WARBAND and a think to muster
+    run(sim, 300); // enough for levyAvailable to clear WARBAND, a think to muster, and the men to gather
     const composition = sim.armies.of(2).reduce(
       (sum, army) => ({
         infantry: sum.infantry + army.composition.infantry,
@@ -259,11 +272,9 @@ describe("a rival crown's levy composition", () => {
     expect(composition.archers).toBeGreaterThan(0);
   });
 
-  it('mixes in Cavalry and Siege Engines once both are researched and Iron allows', () => {
+  it('mixes in Cavalry and Catapults where its cities can muster them and Iron allows', () => {
     const sim = board();
     const kingdom = sim.state.kingdoms.get(2)!;
-    kingdom.researchedTechs.add('animal_husbandry');
-    kingdom.researchedTechs.add('siege_craft');
     kingdom.resources.iron = 10_000;
 
     // A deep treasury means a large first levy, so gathering it legitimately
@@ -331,5 +342,54 @@ describe('a rival crown on a road an enemy host is standing on', () => {
 
     // It takes the open county between them first, then goes for the host: the blocker is gone.
     expect(sim.armies.of(1).filter((army) => army.countyId === 2)).toEqual([]);
+  });
+});
+
+describe('a rival crown pressing a siege', () => {
+  it('keeps its host in the enemy county it is taking, rather than wandering off to rally', () => {
+    const sim = board();
+    sim.declareWar(1, 2);
+    sim.state.setOwner(3, 1);
+    // A host already camped in the player's county 3, and a bigger one back
+    // home — exactly where a stray "rally" order would walk it off to.
+    const besieger = host(sim, 2, 3, 900);
+    host(sim, 2, 6, 3000);
+
+    run(sim, 2); // the opening think, and a step
+
+    expect(besieger.countyId).toBe(3);
+    expect(besieger.marchingTo).toBeUndefined();
+  });
+});
+
+describe('a rival crown raising walls', () => {
+  it('trains a worker to build them, the same rule the player plays by, and spends it on the walls', () => {
+    const sim = board();
+    sim.declareWar(1, 2);
+    host(sim, 1, 3, 300); // an enemy at the gates makes walls worth having
+
+    let workerTrained = false;
+    for (let t = 0; t < 36 * 8 && sim.state.castleCount(2) === 0; t++) {
+      for (const update of sim.step()) {
+        if (update.type === 'settler-training-changed' && update.ownerId === 2 && update.role === 'worker') workerTrained = true;
+      }
+    }
+    expect(workerTrained).toBe(true);
+    expect(sim.state.castleCount(2)).toBeGreaterThan(0);
+  });
+});
+
+describe('a rival crown settling', () => {
+  it('only ever founds villages with open land between them and every other settlement', () => {
+    const map = loadCompiledCounties('europe-m');
+    const sim = new RealmSimulation(map, 3);
+    sim.foundAIKingdom({ id: 2, name: 'Baronia', color: 2, homeCounty: map.counties.find((c) => c.terrain === 'plains')!.id, seed: 3 });
+    for (let t = 0; t < 36 * 80; t++) sim.step();
+
+    const settled = map.counties.filter((c) => sim.state.county(c.id)?.settlement).map((c) => c.id);
+    expect(settled.length).toBeGreaterThan(2);
+    for (const id of settled) {
+      for (const neighbour of map.info(id)!.neighbours) expect(sim.state.county(neighbour)?.settlement).toBeUndefined();
+    }
   });
 });

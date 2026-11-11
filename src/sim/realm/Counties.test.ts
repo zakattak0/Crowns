@@ -3,7 +3,7 @@ import { loadCompiledCounties } from './loadCompiledCounties';
 
 
 describe('the shipped Europe (Small) map', () => {
-  const map = loadCompiledCounties('europe-small');
+  const map = loadCompiledCounties('europe-m');
 
   it('is carved into counties of broadly similar size', () => {
     expect(map.count).toBeGreaterThan(150);

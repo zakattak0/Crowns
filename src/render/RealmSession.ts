@@ -1,15 +1,15 @@
 import { Graphics } from 'pixi.js';
 import { CountyMap, CountyTerrain, type CountyInfo } from '../sim/realm/CountyMap';
 import type { RealmUpdate } from '../sim/realm/RealmUpdate';
-import { PseudoRandom } from '../sim/PseudoRandom';
-import { useRealmStore, type RealmSetup } from '../ui/state/realmStore';
+import { isLand } from '../sim/TileMap';
+import { useRealmStore, type FeedEntry, type RealmSetup } from '../ui/state/realmStore';
 import { RealmClient, type RivalSetup } from '../worker/RealmClient';
 import type { RealmOrder } from '../worker/RealmProtocol';
 import { findCountyPath } from '../sim/realm/CountyPath';
-import { UNCLAIMED } from '../sim/realm/Realm';
+import { seatRivals } from '../sim/realm/Seating';
+import { TIERS, UNCLAIMED } from '../sim/realm/Realm';
 import { findBuilding } from '../sim/realm/Buildings';
 import { findMonument } from '../sim/realm/Monuments';
-import { Era, ERA_DISPLAY_NAME, findTech } from '../sim/realm/Technology';
 import { TICKS_PER_TURN } from '../sim/realm/Turns';
 import { Relation } from '../sim/diplomacy/Diplomacy';
 import { CountyLayer } from './layers/CountyLayer';
@@ -21,11 +21,21 @@ import { RealmMarkerLayer } from './layers/RealmMarkerLayer';
 import { ResourceLayer } from './layers/ResourceLayer';
 import { SeaRouteLayer } from './layers/SeaRouteLayer';
 import { loadCompiledMap } from './MapLoader';
+import { ticksPerSecond } from '../ui/gameTime';
+import { BANNER_COLORS, EXTRA_RIVAL_COLORS } from '../ui/realm/realmMaps';
+import { visibleFrom } from './vision';
+import { loadMapArt } from './mapArt';
+import { ArtStyle, artStyleForTier } from './art/realmSprites';
 import { createPixiApp, destroyPixiApp } from './PixiApp';
 
 export const PLAYER_ID = 1;
-const PLAYER_COLOR = 0xf2c14e;
 /** A hovered-but-not-yet-ordered road — deliberately a cool colour nowhere near any crown's own banner, so it never reads as a real march already under way. */
+/** The clock hands the worker at most this many ticks at once, and no more often than this. */
+const MAX_BATCH_TICKS = 12;
+const MIN_BATCH_INTERVAL_MS = 90;
+/** The same county can't stop the clock twice for the same trouble within two months. */
+const ALERT_COOLDOWN_TICKS = 2 * TICKS_PER_TURN;
+
 const PREVIEW_COLOR = 0x7fd4ff;
 
 /** How often a battle throws up its casualty numbers, in ticks. */
@@ -34,15 +44,10 @@ const CASUALTY_EVERY_TICKS = 6;
 /** Counties out from your own land, or from a unit in the field, that stay lit up. */
 const VISION_RADIUS = 2;
 
-/** Heraldic colours for rival crowns — saturated enough to tell apart on a map. */
-const RIVAL_COLORS = [
-  0xc0453a, 0x4a72b8, 0x4f9d5d, 0x8f5bb5, 0xd07c2a, 0x3f9ea8, 0xb5486f, 0x7a6a4f,
-  0x9c3f8c, 0x5f8c3a, 0xa8562c, 0x4d6fa8,
-];
-
 const HOUSE_NAMES = [
   'Aldoria', 'Ravenmark', 'Highwater', 'Caldwyn', 'Ostmark', 'Vandry', 'Ferrand', 'Lothair',
-  'Brackenhold', 'Duncastle', 'Sarnia', 'Morwen',
+  'Brackenhold', 'Duncastle', 'Sarnia', 'Morwen', 'Thornbury', 'Glaswick', 'Elmhaven', 'Corvane',
+  'Wexmoor', 'Halbrecht', 'Saltmere', 'Ivelle',
 ];
 
 export interface RealmSessionHandle {
@@ -89,12 +94,20 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   // map, not of anything happening on it.
   const seaRoutes = new SeaRouteLayer(countyMap);
   pixi.viewport.addChild(seaRoutes.container);
-  const resources = new ResourceLayer(countyMap);
+  // Pixi rasterises text once, so the label faces have to be loaded first or
+  // every name is drawn (and stays) in the fallback font.
+  await Promise.all([
+    document.fonts.load('32px "IM Fell English"'),
+    document.fonts.load('700 32px "Alegreya Sans"'),
+  ]).catch(() => undefined);
+  const mapArt = await loadMapArt();
+  const resources = new ResourceLayer(countyMap, mapArt);
   pixi.viewport.addChild(resources.container);
 
   const paths = new MarchPathLayer();
   pixi.viewport.addChild(paths.container);
   const markers = new RealmMarkerLayer();
+  markers.battleIcon = mapArt.battle;
   pixi.viewport.addChild(markers.container);
 
   // On top of the markers, so fog actually hides what it covers rather than
@@ -113,7 +126,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   // A corner overview of the whole map — territory and fog, resampled down
   // rather than drawn with the pixi scene graph, since it's a small,
   // infrequently-updated bitmap rather than anything that needs sprites.
-  const minimap = new MinimapLayer(countyMap);
+  const minimap = new MinimapLayer(countyMap, compiled.terrain);
   minimap.canvas.title = 'Click to jump the camera there';
   container.appendChild(minimap.canvas);
   minimap.canvas.addEventListener('pointerdown', (event) => {
@@ -135,11 +148,19 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   updateMinimapViewport();
 
   const client = new RealmClient();
+  // The player's chosen banner; rivals are dealt every other one, in order.
+  const PLAYER_COLOR = setup.color;
+  const RIVAL_COLORS = [
+    ...BANNER_COLORS.map((banner) => banner.color).filter((color) => color !== PLAYER_COLOR),
+    ...EXTRA_RIVAL_COLORS,
+  ];
   const colors = new Map<number, number>([[PLAYER_ID, PLAYER_COLOR]]);
-  // Every crown's own place in the tech race, for era-flavored art — see
-  // `realmSprites.ts`. Defaults to Ancient, same as a freshly founded kingdom.
-  const eras = new Map<number, Era>();
-  const eraOf = (ownerId: number | undefined): Era => (ownerId === undefined ? Era.Ancient : (eras.get(ownerId) ?? Era.Ancient));
+  /** A crown's banner colour, or none for unclaimed ground. */
+  const ownerColor = (ownerId: number | undefined): number | undefined =>
+    ownerId === undefined || ownerId === UNCLAIMED ? undefined : colors.get(ownerId);
+  // A settlement (and the castle beside it) is painted in its size's look —
+  // see `artStyleForTier`.
+  const styleOf = (countyId: number) => artStyleForTier(store().countyState[countyId]?.tier);
   let started = false;
 
   const store = () => useRealmStore.getState();
@@ -147,8 +168,59 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
 
   pixi.app.ticker.add((ticker) => markers.update(pixi.viewport.scale.x, ticker.deltaMS));
   pixi.app.ticker.add((ticker) => countyLayer.render(ticker.deltaMS));
-  pixi.app.ticker.add((ticker) => resources.update(ticker.deltaMS));
   pixi.app.ticker.add((ticker) => oceanSparkles.update(ticker.deltaMS));
+
+  // The clock. The world runs in real time: each frame banks however many
+  // ticks the current speed says have passed, and hands them to the worker
+  // in small batches. Only one batch is ever in flight — a machine that
+  // can't keep up simply plays slower, rather than piling up a backlog it
+  // then races through.
+  const lastAlert = new Map<string, number>();
+  let tickBank = 0;
+  let batchInFlight = false;
+  let sinceLastBatchMS = 0;
+  pixi.app.ticker.add((ticker) => {
+    const s = store();
+    if (!started || s.paused || s.menuOpen || s.gameOver) {
+      tickBank = 0;
+      return;
+    }
+    tickBank = Math.min(tickBank + (ticker.deltaMS / 1000) * ticksPerSecond(s.speed), MAX_BATCH_TICKS * 2);
+    sinceLastBatchMS += ticker.deltaMS;
+    if (batchInFlight || sinceLastBatchMS < MIN_BATCH_INTERVAL_MS) return;
+    const ticks = Math.min(MAX_BATCH_TICKS, Math.floor(tickBank));
+    if (ticks < 1) return;
+    tickBank -= ticks;
+    sinceLastBatchMS = 0;
+    batchInFlight = true;
+    client.advance(ticks);
+  });
+
+  /**
+   * Posts to the notification center. `about` names the trouble (a battle in
+   * one county, say): a fight that skips a tick between reports must not read
+   * as a fresh one and post again, so the same trouble posts at most once
+   * every couple of months. Returns whether it posted.
+   */
+  function notify(text: string, tone: FeedEntry['tone'], about?: string): boolean {
+    if (about !== undefined) {
+      const last = lastAlert.get(about);
+      if (last !== undefined && tickOfBatch - last < ALERT_COOLDOWN_TICKS) return false;
+      lastAlert.set(about, tickOfBatch);
+    }
+    store().pushFeed(text, tone);
+    return true;
+  }
+
+  /**
+   * Stops the clock for something the player has to answer — a war on them,
+   * a peace offer, their land under siege — and says why in the notification
+   * center. Never resumes on its own: the player decides when time moves.
+   */
+  function pauseFor(reason: string, about?: string): void {
+    if (!notify(reason, 'alert', about)) return;
+    store().setPaused(true);
+  }
 
   const seatOf = (countyId: number) => {
     const seat = countyMap.info(countyId)?.seatTile ?? 0;
@@ -170,6 +242,13 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           const involvesPlayer = update.owner === PLAYER_ID || previousOwner === PLAYER_ID;
           s.setCountyOwner(update.countyId, update.owner);
           countyLayer.setOwner(update.countyId, update.owner, colors.get(update.owner) ?? 0xffffff, involvesPlayer);
+          // A settlement that changes hands flies its new owner's banners at once.
+          const taken = s.countyState[update.countyId];
+          if (taken?.tier) {
+            const seat = seatOf(update.countyId);
+            const name = taken.settlementName ?? countyMap.info(update.countyId)?.name ?? '';
+            markers.setSettlement(update.countyId, seat.x, seat.y, taken.tier, name, artStyleForTier(taken.tier), ownerColor(update.owner));
+          }
           // A county that has just changed hands isn't being taken any more.
           // Its last report this batch said 100%, and if the capture landed
           // on a turn's final tick nothing later in the batch would say
@@ -185,10 +264,14 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           s.setSettlement(update.countyId, update.tier, update.population, update.buildings, update.name, update.monumentBuilt);
           const owner = s.countyState[update.countyId]?.owner;
           const displayName = update.name ?? countyMap.info(update.countyId)?.name ?? '';
-          markers.setSettlement(update.countyId, x, y, update.tier, displayName, eraOf(owner));
-          // A village founded over a Worker's old Farm or Mine takes the
-          // seat over outright — nothing left here for that glyph to mark.
+          markers.setSettlement(update.countyId, x, y, update.tier, displayName, artStyleForTier(update.tier), ownerColor(owner));
+          // Its castle, if it has one, takes the settlement's new look too.
+          const garrison = s.countyState[update.countyId]?.garrison;
+          if (garrison !== undefined) markers.setCastle(update.countyId, x, y, true, artStyleForTier(update.tier), ownerColor(owner));
+          // A village takes the ground over outright: a Worker's old Farm or
+          // Mine, and the land's own wheat, are both built over.
           resources.clearImprovement(update.countyId);
+          resources.clearResource(update.countyId);
           break;
         }
         case 'rural-changed': {
@@ -201,11 +284,26 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           }
           break;
         }
+        case 'coronation-changed':
+          if (update.active) {
+            s.setCoronation(update.playerId, { countyId: update.countyId, progress: update.progress, totalTicks: update.totalTicks });
+          } else {
+            s.endCoronation(update.playerId, update.barredUntil);
+          }
+          break;
+        case 'county-unrest':
+          s.setRestless(
+            update.countyId,
+            update.formerOwner !== undefined && update.until !== undefined
+              ? { formerOwner: update.formerOwner, until: update.until }
+              : undefined,
+          );
+          break;
         case 'castle-changed': {
           const { x, y } = seatOf(update.countyId);
           s.setCastle(update.countyId, update.standing ? update.garrison : undefined);
           const owner = s.countyState[update.countyId]?.owner;
-          markers.setCastle(update.countyId, x, y, update.standing, eraOf(owner));
+          markers.setCastle(update.countyId, x, y, update.standing, styleOf(update.countyId), ownerColor(owner));
           break;
         }
         case 'army-moved': {
@@ -218,7 +316,9 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             x += (to.x - x) * update.fraction;
             y += (to.y - y) * update.fraction;
           }
-          markers.setArmy(update.armyId, x, y, update.men, colors.get(update.ownerId) ?? 0xffffff, eraOf(update.ownerId));
+          // Any Cavalry in the host puts a horseman at the head of its column.
+          const mounted = (update.composition?.cavalry ?? 0) >= 1;
+          markers.setArmy(update.armyId, x, y, update.men, colors.get(update.ownerId) ?? 0xffffff, ArtStyle.Medieval, mounted);
           markers.tintArmy(update.armyId, colors.get(update.ownerId) ?? 0xffffff);
           s.setArmy({
             id: update.armyId,
@@ -268,14 +368,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             ticksRemaining: update.ticksRemaining,
             totalTicks: update.totalTicks,
           });
-          const seat = seatOf(update.countyId);
-          markers.setSettlerTraining(
-            update.countyId,
-            seat.x,
-            seat.y,
-            1 - update.ticksRemaining / Math.max(1, update.totalTicks),
-            colors.get(update.ownerId) ?? 0xffffff,
-          );
+          markers.setSettlerTraining(update.countyId, update.role, update.ticksRemaining, update.totalTicks);
           break;
         }
         case 'settler-training-ended': {
@@ -296,7 +389,8 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             update.countyId,
             seat.x,
             seat.y,
-            1 - update.ticksRemaining / Math.max(1, update.totalTicks),
+            update.ticksRemaining,
+            update.totalTicks,
             colors.get(update.ownerId) ?? 0xffffff,
           );
           break;
@@ -314,19 +408,33 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             ticksRemaining: update.ticksRemaining,
             totalTicks: update.totalTicks,
           });
-          const seat = seatOf(update.countyId);
           markers.setBuilding(
             update.countyId,
-            seat.x,
-            seat.y,
-            1 - update.ticksRemaining / Math.max(1, update.totalTicks),
-            colors.get(update.ownerId) ?? 0xffffff,
+            findBuilding(update.buildingId)?.name ?? 'A building',
+            update.ticksRemaining,
+            update.totalTicks,
           );
           break;
         }
         case 'building-ended': {
           s.removeBuilding(update.countyId);
           markers.clearBuilding(update.countyId);
+          break;
+        }
+        case 'upgrade-changed': {
+          s.setUpgrade({
+            countyId: update.countyId,
+            ownerId: update.ownerId,
+            target: update.target,
+            ticksRemaining: update.ticksRemaining,
+            totalTicks: update.totalTicks,
+          });
+          markers.setUpgrade(update.countyId, TIERS[update.target].displayName, update.ticksRemaining, update.totalTicks);
+          break;
+        }
+        case 'upgrade-ended': {
+          s.removeUpgrade(update.countyId);
+          markers.clearUpgrade(update.countyId);
           break;
         }
         case 'building-finished': {
@@ -343,13 +451,11 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             ticksRemaining: update.ticksRemaining,
             totalTicks: update.totalTicks,
           });
-          const seat = seatOf(update.countyId);
           markers.setMonument(
             update.countyId,
-            seat.x,
-            seat.y,
-            1 - update.ticksRemaining / Math.max(1, update.totalTicks),
-            colors.get(update.ownerId) ?? 0xffffff,
+            findMonument(update.monumentId)?.name ?? 'A wonder',
+            update.ticksRemaining,
+            update.totalTicks,
           );
           break;
         }
@@ -380,15 +486,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           // Every crown's levy is shown gathering, not just your own. A rival
           // host that simply appears on the map looks conjured out of nothing;
           // watching it muster for several seconds first is the whole warning.
-          const musterSeat = seatOf(update.countyId);
-          markers.setMuster(
-            update.countyId,
-            musterSeat.x,
-            musterSeat.y,
-            1 - update.ticksRemaining / Math.max(1, update.totalTicks),
-            Math.round(update.men),
-            colors.get(update.ownerId) ?? 0xffffff,
-          );
+          markers.setMuster(update.countyId, Math.round(update.men), update.ticksRemaining, update.totalTicks);
           break;
         }
         case 'muster-ended': {
@@ -412,52 +510,49 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             settlementCount: update.settlementCount,
             levyAvailable: update.levyAvailable,
             menInField: update.menInField,
-            research: update.research,
             iron: update.iron,
-            era: update.era,
-            currentResearch: update.currentResearch,
-            researchedTechs: update.researchedTechs,
             builtMonuments: update.builtMonuments,
           });
           break;
         }
-        case 'research-changed': {
-          if (update.playerId === PLAYER_ID) s.setCurrentResearch(update.playerId, update.currentResearch);
-          break;
-        }
         case 'treasury-changed': {
-          if (update.playerId === PLAYER_ID) s.setTreasury(update.gold, update.research, update.iron);
-          break;
-        }
-        case 'tech-researched': {
-          if (update.playerId === PLAYER_ID) {
-            s.pushFeed(`${findTech(update.techId)?.name ?? 'A technology'} has been researched.`, 'neutral');
-          }
-          break;
-        }
-        case 'era-changed': {
-          // Every crown's art changes with its era, not just the player's —
-          // see `eraOf`. The feed message, like the rest of the HUD, stays
-          // about your own realm.
-          eras.set(update.playerId, update.era);
-          if (update.playerId === PLAYER_ID) {
-            s.pushFeed(`Your realm enters the ${ERA_DISPLAY_NAME[update.era]} era.`, 'neutral');
-          }
+          if (update.playerId === PLAYER_ID) s.setTreasury(update.gold, update.iron);
           break;
         }
         case 'siege-progress': {
+          if (
+            s.countyState[update.countyId]?.owner === PLAYER_ID &&
+            !markers.siegedCounties().includes(update.countyId)
+          ) {
+            const where = countyMap.info(update.countyId)?.name ?? 'Your county';
+            if (update.kind === 'siege') {
+              // Walls under siege are worth stopping for; open land being
+              // occupied is news the clock keeps running through.
+              pauseFor(`${where} is under siege. Time is paused.`, `siege:${update.countyId}`);
+            } else {
+              notify(`${where} is being occupied.`, 'war', `siege:${update.countyId}`);
+            }
+          }
           s.setSiege(update.countyId, {
             progress: update.progress,
             besieger: update.besieger,
             kind: update.kind,
+            ticksRemaining: update.ticksRemaining,
+            totalTicks: update.totalTicks,
           });
           const seat = seatOf(update.countyId);
-          markers.setSiege(update.countyId, seat.x, seat.y, update.progress, update.kind);
+          markers.setSiege(update.countyId, seat.x, seat.y, update.kind, update.ticksRemaining, update.totalTicks);
           besieged.add(update.countyId);
           break;
         }
         case 'battle-fought': {
           const seat = seatOf(update.countyId);
+          // A battle of yours is news, not an emergency: it's posted, and the
+          // clock keeps running.
+          const newBattle = !markers.battlingCounties().includes(update.countyId);
+          if (newBattle && (update.attacker === PLAYER_ID || update.defender === PLAYER_ID)) {
+            notify(`Battle joined in ${countyMap.info(update.countyId)?.name ?? 'the field'}.`, 'war', `battle:${update.countyId}`);
+          }
           // Your own side always reads first, so "120 ⚔ 100" means your 120
           // against their 100 rather than whichever crown the simulation
           // happened to name the attacker.
@@ -484,10 +579,6 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
             markers.addCasualty(seat.x - 1.2, seat.y, nearLosses, colors.get(near) ?? 0xffffff);
             markers.addCasualty(seat.x + 1.2, seat.y, farLosses, colors.get(far) ?? 0xffffff);
           }
-          // A feed line when the fighting starts, not every blow of it.
-          if (!fighting.has(update.countyId) && (update.attacker === PLAYER_ID || update.defender === PLAYER_ID)) {
-            s.pushFeed(`Battle joined in ${countyMap.info(update.countyId)?.name ?? 'the field'}.`, 'war');
-          }
           s.setBattle(update.countyId, {
             attacker: near,
             defender: far,
@@ -502,6 +593,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           const b = s.kingdomName(update.b);
           if (update.a === PLAYER_ID || update.b === PLAYER_ID) {
             s.setRelation(update.a === PLAYER_ID ? update.b : update.a, update.relation, tickOfBatch);
+            if (update.event === 'declared' && update.a !== PLAYER_ID) {
+              pauseFor(`${a} has declared war on you. Time is paused.`);
+              break;
+            }
           }
           s.pushFeed(
             update.event === 'declared'
@@ -516,7 +611,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
         case 'peace-offered': {
           if (update.to === PLAYER_ID) {
             s.addPeaceOffer(update.from);
-            s.pushFeed(`${s.kingdomName(update.from)} sues for peace.`, 'peace');
+            pauseFor(`${s.kingdomName(update.from)} sues for peace. Time is paused.`);
           }
           break;
         }
@@ -533,7 +628,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           break;
         }
         case 'notice': {
-          if (update.playerId === PLAYER_ID) s.showNotice(update.message);
+          if (update.playerId === PLAYER_ID) {
+            s.showNotice(update.message);
+            if (update.important) s.pushFeed(update.message, 'alert');
+          }
           break;
         }
         case 'game-over': {
@@ -548,13 +646,13 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       }
     }
 
-    // A batch carries a 'tick' update only when it came from an End Turn
-    // (advance), never from an order's own immediate feedback — so this is
-    // exactly the signal that the turn just resolved.
+    // A batch carries a 'tick' update only when the clock advanced the world,
+    // never from an order's own immediate feedback — so this is exactly the
+    // signal that a stretch of time just played out.
     const ranTicks = updates.some((update) => update.type === 'tick');
 
     // A siege or a battle that stopped simply stops being reported, so
-    // anything a *resolved turn* didn't mention is over. Only a batch that
+    // anything a batch of real time didn't mention is over. Only a batch that
     // actually ran ticks can say that: an order's feedback batch never
     // carries siege or battle reports at all, and treating its silence as
     // "over" wiped every bar on the map the moment a player gave an order.
@@ -576,7 +674,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     drawRoutes();
     refreshFog();
 
-    if (ranTicks) store().setResolving(false);
+    if (ranTicks) batchInFlight = false;
   });
 
   const armyPositions = new Map<number, { x: number; y: number }>();
@@ -635,20 +733,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     for (const army of Object.values(s.armies)) if (army.ownerId === PLAYER_ID) sources.add(army.countyId);
     for (const settler of Object.values(s.settlers)) if (settler.ownerId === PLAYER_ID) sources.add(settler.countyId);
 
-    const visible = new Set(sources);
-    let frontier = [...sources];
-    for (let hop = 0; hop < VISION_RADIUS; hop++) {
-      const next: number[] = [];
-      for (const id of frontier) {
-        for (const neighbour of countyMap.connections(id)) {
-          if (visible.has(neighbour)) continue;
-          visible.add(neighbour);
-          next.push(neighbour);
-        }
-      }
-      frontier = next;
-    }
-    return visible;
+    return visibleFrom(countyMap, sources, VISION_RADIUS);
   }
 
   // Every county ever brought into view, and whoever `countyState` said held
@@ -710,17 +795,6 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       },
       reachable && route !== undefined,
     );
-  }
-
-  /**
-   * Advances the world by one turn. Orders the player queued up beforehand
-   * were already applied instantly (that hasn't changed); this is what makes
-   * them — and everything the AI decided on its own — actually play out.
-   */
-  function endTurn(): void {
-    if (!started || store().resolving || store().gameOver) return;
-    store().setResolving(true);
-    client.advance(TICKS_PER_TURN);
   }
 
   /** Glides the camera to a county's seat — what the unit tray uses to jump to a pick. */
@@ -822,6 +896,15 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     if (event.button !== 0) return;
     const county = countyAtPointer(event);
     if (county === undefined) {
+      // Land with no county is another country beyond the board — say so
+      // when someone's trying to send a unit there, rather than ignoring it.
+      const world = worldAtPointer(event);
+      const tile = Math.floor(world.y) * countyMap.width + Math.floor(world.x);
+      const foreignLand = isLand(compiled.terrain[tile] ?? 0);
+      if (foreignLand && (!started || store().selectedArmy !== null || store().selectedSettler !== null)) {
+        store().showNotice('That land lies beyond the realm. No army or settler can go there.');
+        return;
+      }
       // Open water, or off the map entirely — there is nothing here to
       // govern, so nothing stays selected either.
       if (started) {
@@ -900,32 +983,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     started = true;
     hoverOutline.clear();
 
-    const rng = new PseudoRandom(homeCounty * 31 + setup.rivalCount);
-    const taken = new Set([homeCounty]);
     const rivals: RivalSetup[] = [];
 
-    // Seat rivals far apart, so nobody starts breathing down another's neck.
-    // An island is a fine seat now that straits connect it to the world.
-    const candidates = countyMap.counties.filter((c) => countyMap.connections(c.id).length > 0);
-    for (let i = 0; i < setup.rivalCount && candidates.length > 0; i++) {
-      let best = candidates[0];
-      let bestDistance = -1;
-      for (let attempt = 0; attempt < 120; attempt++) {
-        const candidate = candidates[rng.nextInt(0, candidates.length)];
-        if (taken.has(candidate.id)) continue;
-        let nearest = Infinity;
-        for (const other of taken) {
-          const seat = countyMap.info(other)!.seatTile;
-          const dx = (candidate.seatTile % countyMap.width) - (seat % countyMap.width);
-          const dy = Math.floor(candidate.seatTile / countyMap.width) - Math.floor(seat / countyMap.width);
-          nearest = Math.min(nearest, dx * dx + dy * dy);
-        }
-        if (nearest > bestDistance) {
-          bestDistance = nearest;
-          best = candidate;
-        }
-      }
-      taken.add(best.id);
+    // Fair seats, far apart: see seatRivals.
+    seatRivals(countyMap, homeCounty, setup.rivalCount).forEach((seat, i) => {
       const id = i + 2;
       const color = RIVAL_COLORS[i % RIVAL_COLORS.length];
       colors.set(id, color);
@@ -933,10 +994,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
         id,
         name: HOUSE_NAMES[i % HOUSE_NAMES.length],
         color,
-        homeCounty: best.id,
+        homeCounty: seat,
         seed: id * 7919 + homeCounty,
       });
-    }
+    });
 
     store().beginReign(
       [
@@ -955,6 +1016,10 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
 
     const seat = seatOf(homeCounty);
     pixi.viewport.animate({ position: { x: seat.x, y: seat.y }, scale: 3.2, time: 650 });
+    // The reign starts paused, so the player can look around and give first
+    // orders before the world starts moving.
+    store().setPaused(true);
+    store().pushFeed('Time is paused. Press Space, or pick a speed, when you are ready.', 'alert');
   }
 
   // React panels issue orders through here rather than holding the client.
@@ -1008,7 +1073,6 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   return {
     activate() {
       store().bindOrders(sendOrder);
-      store().bindEndTurn(endTurn);
       store().bindPanToCounty(panToCounty);
     },
     destroy() {
@@ -1024,7 +1088,6 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       minimap.canvas.remove();
       // Never leave the panels pointed at a worker that no longer exists.
       if (useRealmStore.getState().order === sendOrder) useRealmStore.getState().bindOrders(() => {});
-      if (useRealmStore.getState().endTurn === endTurn) useRealmStore.getState().bindEndTurn(() => {});
       if (useRealmStore.getState().panToCounty === panToCounty) useRealmStore.getState().bindPanToCounty(() => {});
     },
   };

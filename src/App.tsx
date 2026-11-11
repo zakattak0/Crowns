@@ -1,13 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { CORONATION_ENABLED, type VictoryReason } from './sim/realm/Victory';
 import { RealmCanvas } from './render/RealmCanvas';
 import { PLAYER_ID } from './render/RealmSession';
 import { CountyPanel } from './ui/realm/CountyPanel';
 import { HoverInfo } from './ui/realm/HoverInfo';
-import { PeaceOffers, RealmFeed, RealmHud, RealmNotice, TurnControls, UnitOrdersWarning } from './ui/realm/RealmHud';
+import { CoronationStatus, NotificationCenter, PeaceOffers, RealmHud, RealmNotice, TimeControls } from './ui/realm/RealmHud';
 import { RealmMenu } from './ui/realm/RealmMenu';
-import { ResearchWarning, TechPanel } from './ui/realm/TechPanel';
 import { UnitPanel } from './ui/realm/UnitPanel';
 import { UnitTray } from './ui/realm/UnitTray';
+import type { GameSpeed } from './ui/gameTime';
 import { useRealmStore } from './ui/state/realmStore';
 import './App.css';
 
@@ -20,10 +21,15 @@ function PauseMenu() {
   const debugMode = useRealmStore((s) => s.debugMode);
   const setDebugMode = useRealmStore((s) => s.setDebugMode);
   const order = useRealmStore((s) => s.order);
+  const kingdoms = useRealmStore((s) => s.kingdoms);
+  const coronations = useRealmStore((s) => s.coronations);
+  const rivals = Object.values(kingdoms).filter((k) => k.id !== PLAYER_ID);
+  const [crowning, setCrowning] = useState<number | undefined>(undefined);
+  const chosen = crowning ?? rivals[0]?.id;
 
   if (!open || gameOver) return null;
 
-  const grant = (amounts: { gold?: number; research?: number; iron?: number }) =>
+  const grant = (amounts: { gold?: number; iron?: number }) =>
     order({ order: 'debug-grant', playerId: PLAYER_ID, ...amounts });
 
   return (
@@ -36,22 +42,41 @@ function PauseMenu() {
           </button>
           <label className="debug-toggle">
             <input type="checkbox" checked={debugMode} onChange={(event) => setDebugMode(event.target.checked)} />
-            Debug mode — see the whole map, fog off (also: ` key)
+            Debug mode: see the whole map with fog off (or press `)
           </label>
           {debugMode ? (
             <div className="debug-grants">
-              <span className="debug-grants__label">Grant resources — click as many times as you like</span>
+              <span className="debug-grants__label">Grant resources (click as often as you like)</span>
               <div className="debug-grants__row">
                 <button type="button" className="secondary-button" onClick={() => grant({ gold: 10_000 })}>
-                  🪙 +10,000 Gold
-                </button>
-                <button type="button" className="secondary-button" onClick={() => grant({ research: 1_000 })}>
-                  📜 +1,000 Research
+                  +10,000 gold
                 </button>
                 <button type="button" className="secondary-button" onClick={() => grant({ iron: 500 })}>
-                  ⛏️ +500 Iron
+                  +500 iron
                 </button>
               </div>
+              {CORONATION_ENABLED ? (
+              <>
+              <span className="debug-grants__label">Make a rival begin a coronation (or move theirs on 10%)</span>
+              <div className="debug-grants__row">
+                <select value={chosen} onChange={(event) => setCrowning(Number(event.target.value))}>
+                  {rivals.map((rival) => (
+                    <option key={rival.id} value={rival.id}>
+                      {rival.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  disabled={chosen === undefined}
+                  onClick={() => chosen !== undefined && order({ order: 'debug-coronation', playerId: chosen })}
+                >
+                  {chosen !== undefined && coronations[chosen] ? '+10%' : 'Start a coronation'}
+                </button>
+              </div>
+              </>
+              ) : null}
             </div>
           ) : null}
           <button type="button" className="secondary-button" onClick={restart}>
@@ -66,6 +91,12 @@ function PauseMenu() {
   );
 }
 
+const VICTORY_TEXT: Record<VictoryReason, string> = {
+  domination: 'holding the greater part of the land',
+  elimination: 'outlasting every rival',
+  coronation: 'being crowned sovereign of the land',
+};
+
 function GameOver() {
   const gameOver = useRealmStore((s) => s.gameOver);
   const kingdoms = useRealmStore((s) => s.kingdoms);
@@ -79,7 +110,7 @@ function GameOver() {
         <h1 className={won ? 'modal__title modal__title--win' : 'modal__title'}>{won ? 'The realm is yours' : 'Your line ends'}</h1>
         <p className="modal__subtitle">
           {kingdoms[gameOver.winnerId]?.name ?? 'A rival crown'} prevailed by{' '}
-          {gameOver.reason === 'domination' ? 'holding the greater part of the land' : 'outlasting every rival'}.
+          {VICTORY_TEXT[gameOver.reason]}.
         </p>
         <button type="button" className="primary-button" onClick={returnToMenu}>
           Back to menu
@@ -87,6 +118,26 @@ function GameOver() {
       </div>
     </div>
   );
+}
+
+/**
+ * Whether a keystroke belongs to a field the player is typing into, and so
+ * mustn't double as a hotkey. Only real text entry counts: a slider or a
+ * checkbox keeps focus after it's touched, and treating those as typing
+ * left every hotkey dead until the player happened to click elsewhere.
+ */
+/** Keys for 1×, 2× and 3× — the number row, the numpad, or the character itself. */
+const SPEED_KEYS = [
+  ['Digit1', 'Numpad1', '1'],
+  ['Digit2', 'Numpad2', '2'],
+  ['Digit3', 'Numpad3', '3'],
+];
+
+const TEXT_INPUT_TYPES = new Set(['text', 'search', 'email', 'number', 'password', 'url', 'tel']);
+function isTyping(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable || target.tagName === 'TEXTAREA') return true;
+  return target instanceof HTMLInputElement && TEXT_INPUT_TYPES.has(target.type);
 }
 
 function App() {
@@ -97,16 +148,29 @@ function App() {
   const debugMode = useRealmStore((s) => s.debugMode);
   const hasUnitSelected = useRealmStore((s) => s.selectedArmy !== null || s.selectedSettler !== null);
 
-  // A quick toggle for testing, so debug mode doesn't require digging into
-  // the pause menu every time: the backtick key, same corner of the keyboard
-  // most dev-console shortcuts live in.
+  // Keyboard: Space pauses and resumes, 1–3 pick the game speed (and resume), and the
+  // backtick toggles debug mode (the same corner of the keyboard most
+  // dev-console shortcuts live in) without digging into the menu.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== '`' || event.repeat) return;
-      const target = event.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return;
+      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isTyping(event.target)) return;
       const store = useRealmStore.getState();
-      store.setDebugMode(!store.debugMode);
+      if (event.key === '`') {
+        store.setDebugMode(!store.debugMode);
+        return;
+      }
+      if (store.phase !== 'reigning' || store.menuOpen || store.gameOver) return;
+      // Matched by physical key as well as by character, so the hotkeys work
+      // on layouts where the number row needs Shift (AZERTY, for one).
+      if (event.code === 'Space' || event.key === ' ') {
+        // Space would otherwise also "click" whichever button has focus.
+        event.preventDefault();
+        store.togglePause();
+        return;
+      }
+      const speed = SPEED_KEYS.findIndex((keys) => keys.includes(event.code) || keys.includes(event.key));
+      if (speed >= 0) store.setSpeed(speed as GameSpeed);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -135,12 +199,10 @@ function App() {
           </div>
           <div className="hud-bottom-center">
             <UnitTray />
-            <RealmFeed />
           </div>
           <div className="hud-bottom-right">
-            <ResearchWarning />
-            <UnitOrdersWarning />
-            <TurnControls />
+            <NotificationCenter />
+            <TimeControls />
           </div>
           <PeaceOffers />
           <HoverInfo />
@@ -150,9 +212,9 @@ function App() {
       <div className="hud-top-banner">
         {choosing ? <span className="hud-top-banner__spacer" /> : <RealmHud />}
         <div className="hud-top-banner__right">
-          {choosing ? null : <TechPanel />}
+          {choosing || !CORONATION_ENABLED ? null : <CoronationStatus />}
           <button type="button" className="panel-toggle" onClick={() => setMenuOpen(true)}>
-            ☰ Menu
+            Menu
           </button>
         </div>
       </div>

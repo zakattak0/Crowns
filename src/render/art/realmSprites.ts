@@ -1,5 +1,27 @@
 import { Texture } from 'pixi.js';
-import { Era } from '../../sim/realm/Technology';
+import { SettlementTier } from '../../sim/realm/Realm';
+
+/**
+ * The looks a settlement or castle is painted in. Not a game rule: just
+ * which palette, chosen by how big the settlement is (see `artStyleForTier`).
+ */
+export const ArtStyle = {
+  Ancient: 'ancient',
+  Medieval: 'medieval',
+  Renaissance: 'renaissance',
+} as const;
+export type ArtStyle = (typeof ArtStyle)[keyof typeof ArtStyle];
+
+/**
+ * A settlement's look follows its size: a village is mud brick and thatch,
+ * a town the familiar timber and stone, a city brick and slate. Land with
+ * no settlement (a castle on open ground) takes the town look.
+ */
+export function artStyleForTier(tier: SettlementTier | undefined): ArtStyle {
+  if (tier === SettlementTier.Village) return ArtStyle.Ancient;
+  if (tier === SettlementTier.City) return ArtStyle.Renaissance;
+  return ArtStyle.Medieval;
+}
 
 /**
  * Every piece is drawn on a 16-wide grid: the bottom 16 rows are the icon
@@ -25,6 +47,11 @@ export const RealmSprite = {
   ArmySmall: 'army-small',
   ArmyMedium: 'army-medium',
   ArmyLarge: 'army-large',
+  // The same columns with a horseman riding at their head — a host with
+  // Cavalry in it, told apart from plain foot at a glance.
+  ArmySmallMounted: 'army-small-mounted',
+  ArmyMediumMounted: 'army-medium-mounted',
+  ArmyLargeMounted: 'army-large-mounted',
   Battle: 'battle',
   Settler: 'settler',
   Worker: 'worker',
@@ -43,66 +70,72 @@ interface PixelContext {
 }
 
 /**
- * The handful of colors that actually say "what era is this" — structure and
- * banner, not the fixed details (doors, dust, spear shafts) every era shares.
- * A new era is a new row in `ERA_PALETTE`, never a new branch in a painter.
+ * The handful of colors that actually say "which look is this" — structure
+ * and banner, not the fixed details (doors, dust, spear shafts) every look
+ * shares. A new look is a new row in `STYLE_PALETTE`, never a new branch in
+ * a painter.
  */
 export interface Palette {
-  era: Era;
+  style: ArtStyle;
   /** Hut/wood body, and its darker edge. */
   wall: string;
   wallTrim: string;
   /** Tower, keep, and city-wall stone, and its lighter highlight. */
   stone: string;
   stoneTrim: string;
+  /** A castle's own stone — grey in every look, so walls read as walls, never as one more sandy building. */
+  castleStone: string;
+  castleStoneTrim: string;
   /** A crown's banner cloth, lit and in shadow. */
   banner: string;
   bannerDark: string;
-  /** One small era-flavored sparkle — a weathervane glint, a spire's crest. */
+  /** One small sparkle — a weathervane glint, a spire's crest. */
   accent: string;
+  /** What a crown's people wear — soldiers' tunics, a worker's smock. Their crown's own colour, when it's known. */
+  cloth: string;
 }
 
-export const ERA_PALETTE: Record<Era, Palette> = {
+export const STYLE_PALETTE: Record<ArtStyle, Palette> = {
   ancient: {
-    era: Era.Ancient,
+    style: ArtStyle.Ancient,
     wall: '#b5895a',
     wallTrim: '#8c6540',
     stone: '#c7a978',
     stoneTrim: '#ddc294',
+    castleStone: '#8a8781',
+    castleStoneTrim: '#a8a59e',
     banner: '#c79a2e',
     bannerDark: '#a67f22',
     accent: '#e3c88a',
+    cloth: '#4a5a72',
   },
-  classical: {
-    era: Era.Classical,
-    wall: '#e6ddc6',
-    wallTrim: '#c2b795',
-    stone: '#d8d0bd',
-    stoneTrim: '#f2ecd9',
-    banner: '#7a4a6b',
-    bannerDark: '#5f3a54',
-    accent: '#c9a84f',
-  },
-  // Unchanged from before eras existed — every other palette is measured against this one.
+
+  // The original look — every other palette is measured against this one.
   medieval: {
-    era: Era.Medieval,
+    style: ArtStyle.Medieval,
     wall: '#8c6a45',
     wallTrim: '#5f4630',
     stone: '#8f929a',
     stoneTrim: '#a8abb4',
+    castleStone: '#82858c',
+    castleStoneTrim: '#a2a5ad',
     banner: '#c0453a',
     bannerDark: '#a83a30',
     accent: '#e8c04a',
+    cloth: '#4a5a72',
   },
   renaissance: {
-    era: Era.Renaissance,
+    style: ArtStyle.Renaissance,
     wall: '#9c4a3a',
     wallTrim: '#6e3327',
     stone: '#5a5f68',
     stoneTrim: '#80868f',
+    castleStone: '#5a5f68',
+    castleStoneTrim: '#80868f',
     banner: '#2e4a7a',
     bannerDark: '#24395e',
     accent: '#c9c9c9',
+    cloth: '#4a5a72',
   },
 };
 
@@ -110,13 +143,30 @@ type Painter = (px: PixelContext, frame: number, palette: Palette) => void;
 
 const cache = new Map<string, SpriteAnimation>();
 
-export function realmSprite(kind: RealmSprite, era: Era = Era.Medieval): SpriteAnimation {
-  const key = `${kind}:${era}`;
+/** A colour as a CSS hex string, scaled toward black by `shade` (1 = unchanged). */
+function cssColor(color: number, shade = 1): string {
+  const r = Math.round(((color >> 16) & 0xff) * shade);
+  const g = Math.round(((color >> 8) & 0xff) * shade);
+  const b = Math.round((color & 0xff) * shade);
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+}
+
+/**
+ * The sprite for a kind of thing, in a look's palette — and, given the
+ * crown's own colour, flying that crown's banners and dressed in its cloth,
+ * so whose host or wagon it is reads at a glance.
+ */
+export function realmSprite(kind: RealmSprite, style: ArtStyle = ArtStyle.Medieval, ownerColor?: number): SpriteAnimation {
+  const key = `${kind}:${style}:${ownerColor ?? 'none'}`;
   const cached = cache.get(key);
   if (cached) return cached;
 
   const spec = SPECS[kind];
-  const palette = ERA_PALETTE[era];
+  const base = STYLE_PALETTE[style];
+  const palette: Palette =
+    ownerColor === undefined
+      ? base
+      : { ...base, banner: cssColor(ownerColor), bannerDark: cssColor(ownerColor, 0.78), cloth: cssColor(ownerColor, 0.72) };
   const frames: Texture[] = [];
   for (let frame = 0; frame < spec.frameCount; frame++) frames.push(renderFrame(spec.paint, frame, palette));
 
@@ -126,10 +176,11 @@ export function realmSprite(kind: RealmSprite, era: Era = Era.Medieval): SpriteA
 }
 
 /** Picks the banner size that matches how many men are marching. */
-export function armySpriteFor(men: number): RealmSprite {
-  if (men >= 900) return RealmSprite.ArmyLarge;
-  if (men >= 300) return RealmSprite.ArmyMedium;
-  return RealmSprite.ArmySmall;
+/** The army sprite for a host's size, mounted when any of its men are Cavalry. */
+export function armySpriteFor(men: number, mounted = false): RealmSprite {
+  if (men >= 900) return mounted ? RealmSprite.ArmyLargeMounted : RealmSprite.ArmyLarge;
+  if (men >= 300) return mounted ? RealmSprite.ArmyMediumMounted : RealmSprite.ArmyMedium;
+  return mounted ? RealmSprite.ArmySmallMounted : RealmSprite.ArmySmall;
 }
 
 function renderFrame(paint: Painter, frame: number, palette: Palette): Texture {
@@ -239,8 +290,9 @@ const paintCity: Painter = (px, frame, palette) => {
   smoke(px, 13.5, row(5), frame, 2);
 };
 
-/** Castle: curtain wall, keep, gatehouse, and a banner that stirs. */
-const paintCastle: Painter = (px, frame, palette) => {
+/** Castle: curtain wall, keep, gatehouse, and a banner that stirs — in grey castle stone whatever the look. */
+const paintCastle: Painter = (px, frame, look) => {
+  const palette = { ...look, stone: look.castleStone, stoneTrim: look.castleStoneTrim };
   px.rect(0, row(13), 16, 3, palette.stone);
 
   px.rect(1, row(8), 14, 5, palette.stone);
@@ -257,7 +309,7 @@ const paintCastle: Painter = (px, frame, palette) => {
 
   // Renaissance alone answers a wall with a wall of its own — a cannon run
   // out through the gatehouse, the one piece of this that isn't just a color.
-  if (palette.era === Era.Renaissance) {
+  if (palette.style === ArtStyle.Renaissance) {
     px.rect(9, row(11), 3, 1, palette.stone);
     px.dot(12, row(11), '#2a2c30');
   }
@@ -269,8 +321,17 @@ const paintCastle: Painter = (px, frame, palette) => {
 };
 
 /** Shared body for a marching column; `size` scales the banner and the men. */
-function paintArmy(px: PixelContext, frame: number, size: 'small' | 'medium' | 'large', palette: Palette): void {
-  const men = size === 'small' ? 2 : size === 'medium' ? 4 : 6;
+function paintArmy(
+  px: PixelContext,
+  frame: number,
+  size: 'small' | 'medium' | 'large',
+  palette: Palette,
+  mounted = false,
+): void {
+  // A mounted host gives the front of the column to its horseman, and keeps
+  // its foot in a single file behind — the banner still tells the size.
+  const men = mounted ? (size === 'large' ? 2 : 1) : size === 'small' ? 2 : size === 'medium' ? 4 : 6;
+  const perRank = mounted ? 1 : 3;
   const bob = frame % 4 < 2 ? 0 : 1;
 
   // Dust kicked up by the column, drifting behind it.
@@ -279,7 +340,7 @@ function paintArmy(px: PixelContext, frame: number, size: 'small' | 'medium' | '
     px.rect(1 + i, row(14) - Math.floor(age / 4), 2, 1, '#c8b998', Math.max(0, 0.4 - age * 0.04));
   }
 
-  // The banner is what tells you the size — and now the era — at a glance.
+  // The banner is what tells you the size — and the look — at a glance.
   const poleX = 3;
   px.rect(poleX, row(2), 1, 9, '#7c7268');
   const bannerWidth = size === 'small' ? 2 : size === 'medium' ? 3 : 4;
@@ -288,12 +349,47 @@ function paintArmy(px: PixelContext, frame: number, size: 'small' | 'medium' | '
 
   // Spearmen, in ranks.
   for (let i = 0; i < men; i++) {
-    const x = 5 + (i % 3) * 3;
-    const y = row(8) + Math.floor(i / 3) * 3 + ((i + frame) % 2 === 0 ? 0 : bob);
-    px.rect(x, y + 1, 2, 3, '#4a5a72'); // body
+    const x = 5 + (i % perRank) * 3;
+    const y = row(8) + Math.floor(i / perRank) * 3 + ((i + frame) % 2 === 0 ? 0 : bob);
+    px.rect(x, y + 1, 2, 3, palette.cloth); // body
     px.dot(x, y, '#d8c9a8'); // head
     px.rect(x + 2, y - 1, 1, 5, '#8a7a5c'); // spear
   }
+
+  if (mounted) paintHorseman(px, frame, palette);
+}
+
+const HORSE = '#7a5232';
+const HORSE_DARK = '#4e3420';
+
+/**
+ * A rider at a gallop, lance upright and pennant flying in the crown's
+ * colour — what marks a host as carrying Cavalry. Faces the same way the
+ * column marches, at its head.
+ */
+function paintHorseman(px: PixelContext, frame: number, palette: Palette): void {
+  const stride = frame % 4 < 2;
+  const lift = stride ? 0 : -1; // the whole horse rises and falls with the gallop
+
+  // Horse: tail, body, neck, head, ear, mane.
+  px.rect(8, row(10) + lift, 1, 2, HORSE_DARK);
+  px.rect(9, row(10) + lift, 5, 2, HORSE);
+  px.rect(13, row(8) + lift, 2, 2, HORSE);
+  px.rect(14, row(7) + lift, 2, 1, HORSE);
+  px.dot(15, row(8) + lift, HORSE_DARK); // muzzle
+  px.dot(14, row(6) + lift, HORSE_DARK);
+  px.dot(13, row(7) + lift, HORSE_DARK);
+  // Legs — gathered, then stretched out at full stride.
+  for (const x of stride ? [9, 10, 12, 13] : [8, 10, 12, 14]) px.rect(x, row(12) + lift, 1, 2, HORSE_DARK);
+
+  // Rider: helmet, face, body.
+  px.dot(11, row(6) + lift, '#a8abb4');
+  px.dot(11, row(7) + lift, '#d8c9a8');
+  px.rect(11, row(8) + lift, 2, 2, palette.cloth);
+
+  // Lance held upright behind the rider, the crown's pennant at its tip.
+  px.rect(10, row(3) + lift, 1, 7, '#8a7a5c');
+  px.rect(11, row(3) + lift + (frame % 8 < 4 ? 0 : 1), 2, 1, palette.banner);
 }
 
 /**
@@ -350,7 +446,7 @@ const paintBattle: Painter = (px, frame) => {
 };
 
 /** A settler: a covered wagon of colonists, with someone walking ahead of it. */
-const paintSettler: Painter = (px, frame) => {
+const paintSettler: Painter = (px, frame, palette) => {
   for (let i = 0; i < 3; i++) {
     const age = (frame + i * 2) % 8;
     px.rect(1 + i, row(14) - Math.floor(age / 4), 2, 1, '#c8b998', Math.max(0, 0.4 - age * 0.05));
@@ -370,12 +466,15 @@ const paintSettler: Painter = (px, frame) => {
 
   // A colonist walking alongside, leading the way.
   const bob = frame % 4 < 2 ? 0 : 1;
-  px.rect(13, row(9) + bob, 2, 3, '#4a6a4a');
+  px.rect(13, row(9) + bob, 2, 3, palette.cloth);
   px.dot(13, row(8) + bob, '#d8c9a8');
+  // A pennant on the wagon's tilt, in its crown's colour.
+  px.rect(7, row(5), 1, 2, '#7c7268');
+  px.rect(8, row(5), 2, 1, palette.banner);
 };
 
 /** A worker: a labourer swinging a pick, with a spoil-heap growing beside them. */
-const paintWorker: Painter = (px, frame) => {
+const paintWorker: Painter = (px, frame, palette) => {
   px.rect(2, row(13), 12, 2, '#6b5f45');
 
   // A little heap of turned earth — the work already done.
@@ -384,7 +483,7 @@ const paintWorker: Painter = (px, frame) => {
 
   const swing = frame % 4;
   const armY = swing < 2 ? row(7) : row(9);
-  px.rect(8, row(9), 2, 4, '#4a5a72'); // body
+  px.rect(8, row(9), 2, 4, palette.cloth); // body
   px.dot(9, row(8), '#d8c9a8'); // head
   px.rect(10, armY, 3, 1, '#8a7a5c'); // pick handle
   px.dot(swing < 2 ? 12 : 11, armY - 1, '#9aa0a8'); // pick head
@@ -399,6 +498,9 @@ const paintWorker: Painter = (px, frame) => {
 const paintArmySmall: Painter = (px, frame, palette) => paintArmy(px, frame, 'small', palette);
 const paintArmyMedium: Painter = (px, frame, palette) => paintArmy(px, frame, 'medium', palette);
 const paintArmyLarge: Painter = (px, frame, palette) => paintArmy(px, frame, 'large', palette);
+const paintArmySmallMounted: Painter = (px, frame, palette) => paintArmy(px, frame, 'small', palette, true);
+const paintArmyMediumMounted: Painter = (px, frame, palette) => paintArmy(px, frame, 'medium', palette, true);
+const paintArmyLargeMounted: Painter = (px, frame, palette) => paintArmy(px, frame, 'large', palette, true);
 
 interface SpriteSpec {
   frameCount: number;
@@ -414,6 +516,10 @@ const SPECS: Record<RealmSprite, SpriteSpec> = {
   'army-small': { frameCount: 9, speed: 0.14, paint: paintArmySmall },
   'army-medium': { frameCount: 9, speed: 0.14, paint: paintArmyMedium },
   'army-large': { frameCount: 9, speed: 0.14, paint: paintArmyLarge },
+  // A gallop reads faster than a march.
+  'army-small-mounted': { frameCount: 8, speed: 0.2, paint: paintArmySmallMounted },
+  'army-medium-mounted': { frameCount: 8, speed: 0.2, paint: paintArmyMediumMounted },
+  'army-large-mounted': { frameCount: 8, speed: 0.2, paint: paintArmyLargeMounted },
   // Faster than anything else on the map, because a fight should look frantic.
   battle: { frameCount: 6, speed: 0.32, paint: paintBattle },
   settler: { frameCount: 8, speed: 0.1, paint: paintSettler },

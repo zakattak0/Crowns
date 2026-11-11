@@ -119,6 +119,11 @@ export class Diplomacy {
     return relation !== Relation.Truce && relation !== Relation.Alliance;
   }
 
+  /** Ends a peace treaty early, leaving the two crowns merely at peace. Anything else is left as it is. */
+  endTruce(a: PlayerId, b: PlayerId): void {
+    if (this.relation(a, b) === Relation.Truce) this.standings.delete(pairKey(a, b));
+  }
+
   /** Reason an attack is forbidden, for a message the player can act on. */
   attackBlockedReason(attacker: PlayerId, defender: PlayerId): string | undefined {
     const relation = this.relation(attacker, defender);

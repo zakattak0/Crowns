@@ -1,20 +1,60 @@
+/*
+ * Crowns' look is heraldic enamel: flat tinctures on a warm iron-black
+ * ground, laid over a cool navy map so the chrome never blends into the sea.
+ * Heraldry's own rule of tincture holds — a metal (gold, silver) sits on a
+ * colour, never on another metal — and each tincture means one thing:
+ *
+ *   Or (gold)    — your crown, and the action you're about to take
+ *   Gules (red)  — war, danger, loss
+ *   Vert (green) — peace, done, safe
+ *   Azure (blue) — musters and plain information
+ *
+ * IM Fell English (the Fell types, 1670s) is kept for proper nouns: the
+ * game's name, counties, the turn. Everything else is Alegreya Sans.
+ */
 :root {
   color-scheme: dark;
-  font: 16px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.45 'Alegreya Sans', 'Gill Sans', sans-serif;
   font-synthesis: none;
+  /* Both faces default to old-style figures, where 0 reads as a letter o. */
+  font-variant-numeric: lining-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --bg: #070d15;
-  --panel: rgba(12, 20, 31, 0.92);
-  --panel-solid: #0e1723;
-  --border: rgba(232, 236, 241, 0.14);
-  --border-strong: rgba(232, 236, 241, 0.28);
-  --text: #e8ecf1;
-  --text-dim: rgba(232, 236, 241, 0.6);
-  --accent: #ffd23f;
-  --danger: #ef5350;
+  --font-display: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+
+  --bg: #14120f;
+  --sable: #1f1c19;
+  --panel: rgba(31, 28, 25, 0.95);
+  --panel-solid: #1f1c19;
+  --raised: rgba(235, 229, 216, 0.06);
+  --raised-hover: rgba(235, 229, 216, 0.11);
+  --border: rgba(235, 229, 216, 0.12);
+  --border-strong: rgba(235, 229, 216, 0.24);
+  --text: #ebe5d8;
+  --text-dim: rgba(235, 229, 216, 0.62);
+
+  --or: #d2a62f;
+  --or-soft: rgba(210, 166, 47, 0.14);
+  --or-text: #e6c364;
+  --on-or: #241c08;
+  --gules: #b5372c;
+  --gules-soft: rgba(181, 55, 44, 0.2);
+  --gules-text: #ec8c80;
+  --vert: #5a8c52;
+  --vert-soft: rgba(90, 140, 82, 0.2);
+  --vert-text: #a6cf98;
+  --azure: #4a77ad;
+  --azure-soft: rgba(74, 119, 173, 0.28);
+
+  /* Kept so older rules that still name them pick up the new tinctures. */
+  --accent: var(--or);
+  --danger: var(--gules);
+
+  --radius-panel: 6px;
+  --radius-control: 3px;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 /*
@@ -46,4 +86,19 @@ body {
 
 button {
   font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

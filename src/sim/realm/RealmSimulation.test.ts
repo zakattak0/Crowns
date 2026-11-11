@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CountyMap, type CountyInfo } from './CountyMap';
-import { SettlementTier, TIERS, UNCLAIMED } from './Realm';
+import { SettlementTier, TIERS, UNCLAIMED, upgradeCost } from './Realm';
 import { MARCH_TICKS } from './Armies';
 import { musterTicks } from './Musters';
 import { MIN_LEVY, RealmSimulation } from './RealmSimulation';
 import { levyAvailable } from './RealmEconomy';
-import { OCCUPATION_TICKS, SIEGE_TICKS } from './Warfare';
+import { OCCUPATION_TICKS, occupationTicks, SIEGE_TICKS } from './Warfare';
 import { TICKS_PER_TURN } from './Turns';
 
 /**
@@ -98,10 +98,30 @@ describe('the peacetime economy', () => {
     sim.state.kingdoms.get(1)!.gold = 5000;
 
     expect(sim.upgradeSettlement(1, 0)).toBeUndefined();
+    // Raising a town takes time: still a village, and still growing into one.
+    expect(sim.state.county(0)!.settlement!.tier).toBe(SettlementTier.Village);
+    expect(sim.upgradeSettlement(1, 0)).toContain('already growing');
+    run(sim, TIERS.town.upgradeTicks);
     expect(sim.state.county(0)!.settlement!.tier).toBe(SettlementTier.Town);
 
     run(sim, 2000);
     expect(sim.state.county(0)!.settlement!.population).toBeGreaterThan(TIERS.village.populationCap);
+  });
+
+  it('takes longer to raise a city than a town', () => {
+    expect(TIERS.town.upgradeTicks).toBeGreaterThan(0);
+    expect(TIERS.city.upgradeTicks).toBeGreaterThan(TIERS.town.upgradeTicks);
+  });
+
+  it('abandons an upgrade when the county is lost', () => {
+    const sim = twoKingdoms();
+    run(sim, 600);
+    sim.state.kingdoms.get(1)!.gold = 5000;
+    expect(sim.upgradeSettlement(1, 0)).toBeUndefined();
+    sim.state.setOwner(0, 2);
+    run(sim, TIERS.town.upgradeTicks + 1);
+    expect(sim.state.county(0)!.settlement!.tier).toBe(SettlementTier.Village);
+    expect(sim.hasUpgradeInProgress(0)).toBe(false);
   });
 
   it('refuses to upgrade a county you do not hold', () => {
@@ -114,8 +134,12 @@ describe('the peacetime economy', () => {
     const sim = twoKingdoms();
     sim.state.kingdoms.get(1)!.gold = 5000;
 
+    expect(sim.buildCastle(1, 0)).toBe('A worker must stand here to raise the walls.');
+    const worker = sim.settlers.raise(1, 0, 'worker');
     expect(sim.buildCastle(1, 0)).toBeUndefined();
     expect(sim.state.county(0)!.castle!.garrison).toBeGreaterThan(0);
+    // The worker went into the walls.
+    expect(sim.settlers.get(worker.id)).toBeUndefined();
 
     const withCastle = sim.step().find((u) => u.type === 'realm-stats' && u.playerId === 1);
     expect(withCastle?.type === 'realm-stats' && withCastle.upkeep).toBeGreaterThan(0);
@@ -129,11 +153,14 @@ describe('raising and marching armies', () => {
     sim.state.kingdoms.get(1)!.gold = 5000;
 
     const populationBefore = sim.state.populationOf(1);
-    expect(muster(sim, 1, 0, 100)).toBeUndefined();
+    expect(sim.raiseArmy(1, 0, 100)).toBeUndefined();
+    // Paid for the moment it's ordered — checked before the crown's own
+    // income has a chance to refill the treasury while the men gather.
+    expect(sim.state.kingdoms.get(1)!.gold).toBeLessThan(5000);
+    run(sim, musterTicks(100, 1) + 2);
 
     expect(sim.armies.of(1)).toHaveLength(1);
     expect(sim.state.populationOf(1)).toBeLessThan(populationBefore);
-    expect(sim.state.kingdoms.get(1)!.gold).toBeLessThan(5000);
   });
 
   it('musters only as many men as the realm can spare, however many are asked for', () => {
@@ -257,6 +284,7 @@ describe('hosts combining and dividing', () => {
     muster(sim, 1, 0, 150); // plain Infantry, like every muster without a composition
     const resident = sim.armies.of(1)[0];
 
+    sim.state.setOwner(1, 1); // the road home is ours, so nothing is claimed on the way
     sim.state.setOwner(2, 1);
     sim.state.county(2)!.settlement = { tier: SettlementTier.Village, population: 900 }; // a muster needs one to form up in
     muster(sim, 1, 2, 120);
@@ -278,6 +306,7 @@ describe('hosts combining and dividing', () => {
     const sim = twoHosts();
     const resident = sim.armies.raise(1, 0, 150); // Infantry
     const marcher = sim.armies.raise(1, 2, 120, { cavalry: 120 });
+    sim.state.setOwner(1, 1);
     sim.state.setOwner(2, 1);
     const total = resident.men + marcher.men;
 
@@ -303,10 +332,11 @@ describe('hosts combining and dividing', () => {
     const totalBefore = sim.armies.of(1).reduce((sum, a) => sum + a.men, 0);
 
     // A fourth host, marched in from elsewhere, tips it over the limit.
+    sim.state.setOwner(1, 1);
     sim.state.setOwner(2, 1);
     const incoming = sim.armies.raise(1, 2, 90, { siege: 90 });
     const incomingMen = incoming.men;
-    sim.moveArmy(1, incoming.id, 0); // two legs: county 2 to 1 to 0, slowed by the Siege Engines in it
+    sim.moveArmy(1, incoming.id, 0); // two legs: county 2 to 1 to 0, slowed by the Catapults in it
     run(sim, MARCH_TICKS * 2 * 2 + 4);
 
     // Still no more than three markers, and not a single man was lost —
@@ -419,12 +449,13 @@ describe('war', () => {
     expect(sim.armies.get(army.id)!.countyId).toBe(2);
 
     expect(sim.state.ownerOf(2)).toBe(2); // not yet
-    run(sim, OCCUPATION_TICKS + 5);
+    run(sim, occupationTicks(sim.state.county(2)!) + 5);
     expect(sim.state.ownerOf(2)).toBe(1); // taken
   });
 
   it('a castle holds out far longer than an open county', () => {
     const sim = readyForWar();
+    sim.settlers.raise(2, 2, 'worker');
     sim.buildCastle(2, 2);
     sim.declareWar(1, 2);
     muster(sim, 1, 0, 400);
@@ -643,6 +674,7 @@ describe('the cost of conquest', () => {
     sim.state.kingdoms.get(1)!.gold = 20_000;
     if (withCastle) {
       sim.state.kingdoms.get(2)!.gold = 20_000;
+      sim.settlers.raise(2, 1, 'worker');
       sim.buildCastle(2, 1);
     }
 
@@ -658,7 +690,7 @@ describe('the cost of conquest', () => {
     const { sim, armyId } = invasion(false);
     const before = sim.armies.get(armyId)!.men;
 
-    run(sim, OCCUPATION_TICKS + 5);
+    run(sim, occupationTicks(sim.state.county(1)!) + 5);
     expect(sim.state.ownerOf(1)).toBe(1); // taken
 
     const after = sim.armies.get(armyId)?.men ?? 0;
@@ -688,17 +720,18 @@ describe('the cost of conquest', () => {
 describe('founding villages', () => {
   /** A crown with a purse deep enough that only the price is in question. */
   function rich() {
-    const sim = twoKingdoms(6);
+    const sim = twoKingdoms(8);
     run(sim, 500);
     sim.state.kingdoms.get(1)!.gold = 1_000_000;
-    for (let county = 1; county <= 4; county++) sim.state.setOwner(county, 1);
+    for (let county = 1; county <= 5; county++) sim.state.setOwner(county, 1);
     return sim;
   }
 
   it('costs no gold at all, on owned land already held or on conquered ground alike', () => {
     const sim = rich();
 
-    for (let county = 1; county <= 4; county++) {
+    // Every other county, so each has open land between it and the next.
+    for (const county of [2, 4]) {
       sim.settlers.raise(1, county, 'settler');
       const before = sim.state.kingdoms.get(1)!.gold;
       expect(sim.foundVillage(1, county)).toBeUndefined();
@@ -708,7 +741,22 @@ describe('founding villages', () => {
 
   it('refuses a village on owned land with no settler standing there, however rich the crown is', () => {
     const sim = rich();
-    expect(sim.foundVillage(1, 1)).toContain('settler');
+    expect(sim.foundVillage(1, 2)).toContain('settler');
+  });
+
+  it("refuses a village right next to another settlement, anyone's — it needs open land between", () => {
+    const sim = rich();
+    sim.settlers.raise(1, 1, 'settler');
+    expect(sim.foundVillage(1, 1)).toContain('Too close');
+    expect(sim.state.county(1)!.settlement).toBeUndefined();
+    // The settler isn't spent on a refusal.
+    expect(sim.settlers.of(1)).toHaveLength(1);
+  });
+
+  it('makes each further town or city dearer than the last', () => {
+    expect(upgradeCost(SettlementTier.City, 0)).toBe(TIERS.city.upgradeCost);
+    expect(upgradeCost(SettlementTier.City, 2)).toBeGreaterThan(upgradeCost(SettlementTier.City, 1));
+    expect(upgradeCost(SettlementTier.City, 1)).toBeGreaterThan(upgradeCost(SettlementTier.City, 0));
   });
 });
 
@@ -826,10 +874,9 @@ describe('debug grants', () => {
     const goldBefore = mine.gold;
     const rivalGoldBefore = rival.gold;
 
-    sim.debugGrant(1, { gold: 10_000, research: 500, iron: 50 });
+    sim.debugGrant(1, { gold: 10_000, iron: 50 });
 
     expect(mine.gold).toBeCloseTo(goldBefore + 10_000, 3);
-    expect(mine.resources.research).toBeCloseTo(500, 3);
     expect(mine.resources.iron).toBeCloseTo(50, 3);
     // Nothing granted to one crown ever reaches another.
     expect(rival.gold).toBe(rivalGoldBefore);
@@ -840,10 +887,9 @@ describe('debug grants', () => {
     const kingdom = sim.state.kingdoms.get(1)!;
     const goldBefore = kingdom.gold;
 
-    sim.debugGrant(1, { gold: -5000, research: -1, iron: 0 });
+    sim.debugGrant(1, { gold: -5000, iron: 0 });
 
     expect(kingdom.gold).toBe(goldBefore);
-    expect(kingdom.resources.research).toBe(0);
     expect(kingdom.resources.iron).toBe(0);
   });
 });
@@ -866,6 +912,11 @@ describe('capture progress when the besieger leaves', () => {
 
   it('keeps building across a turn boundary while the besieger stays', () => {
     const sim = twoKingdoms();
+    // An enemy's village, which takes longer than a month to occupy — open
+    // land would already have fallen (see OCCUPATION_TICKS).
+    sim.state.setOwner(1, 2);
+    sim.state.county(1)!.settlement = { tier: SettlementTier.Village, population: 100 };
+    sim.declareWar(1, 2);
     sim.armies.raise(1, 1, 100);
     stepTo(sim, TICKS_PER_TURN + 4);
     expect(sim.state.county(1)!.siegeProgress).toBe(TICKS_PER_TURN + 4);
@@ -876,6 +927,7 @@ describe('a castle after its siege is lifted', () => {
   function castled() {
     const sim = twoKingdoms();
     sim.state.kingdoms.get(1)!.gold = 5000;
+    sim.settlers.raise(1, 0, 'worker');
     expect(sim.buildCastle(1, 0)).toBeUndefined();
     const castle = sim.state.county(0)!.castle!;
     const full = castle.fullGarrison!;
@@ -897,5 +949,112 @@ describe('a castle after its siege is lifted', () => {
     sim.armies.raise(2, 0, 5); // too few to make the siege move fast, but a siege all the same
     while (sim.currentTick < TICKS_PER_TURN) sim.step();
     expect(castle.garrison).toBeLessThanOrEqual(full * 0.2);
+  });
+});
+
+describe('taking a settlement', () => {
+  it('takes longer than open country, and longer the bigger the settlement', () => {
+    const open = { id: 0, owner: 2, siegeProgress: 0 };
+    const village = { ...open, settlement: { tier: SettlementTier.Village, population: 500 } };
+    const town = { ...open, settlement: { tier: SettlementTier.Town, population: 2000 } };
+    const city = { ...open, settlement: { tier: SettlementTier.City, population: 6000 } };
+
+    expect(occupationTicks(open)).toBe(OCCUPATION_TICKS);
+    expect(occupationTicks(village)).toBeGreaterThan(occupationTicks(open));
+    expect(occupationTicks(town)).toBeGreaterThan(occupationTicks(village));
+    expect(occupationTicks(city)).toBeGreaterThan(occupationTicks(town));
+  });
+
+  it('holds out past the time open country would have fallen', () => {
+    const sim = twoKingdoms(2);
+    sim.declareWar(1, 2);
+    sim.armies.raise(1, 1, 500);
+
+    run(sim, OCCUPATION_TICKS + 5);
+    expect(sim.state.ownerOf(1)).toBe(2); // a village still standing
+
+    run(sim, occupationTicks(sim.state.county(1)!));
+    expect(sim.state.ownerOf(1)).toBe(1);
+  });
+});
+
+describe('a county under siege', () => {
+  function besieged() {
+    const sim = twoKingdoms();
+    run(sim, 600);
+    sim.state.kingdoms.get(1)!.gold = 100_000;
+    sim.state.county(0)!.settlement!.population = TIERS.village.populationCap;
+    sim.declareWar(2, 1);
+    return sim;
+  }
+
+  it('can start nothing while an enemy host stands in it — no levy, no training, no building, no upgrade, no walls', () => {
+    const sim = besieged();
+    sim.settlers.raise(1, 0, 'worker');
+    sim.armies.raise(2, 0, 50);
+
+    expect(sim.raiseArmy(1, 0, 20)).toContain('enemy host');
+    expect(sim.trainSettler(1, 0)).toContain('enemy host');
+    expect(sim.trainWorker(1, 0)).toContain('enemy host');
+    expect(sim.buildBuilding(1, 0, 'granary')).toContain('enemy host');
+    expect(sim.upgradeSettlement(1, 0)).toContain('enemy host');
+    expect(sim.buildCastle(1, 0)).toContain('enemy host');
+  });
+
+  it('holds work already under way until the enemy is gone', () => {
+    const sim = besieged();
+    expect(sim.raiseArmy(1, 0, 20)).toBeUndefined();
+    expect(sim.buildBuilding(1, 0, 'granary')).toBeUndefined();
+    const enemy = sim.armies.raise(2, 0, 50);
+
+    // Longer than the levy needs, shorter than the village would take to fall.
+    expect(musterTicks(20, 1)).toBeLessThan(60);
+    run(sim, 60);
+    expect(sim.state.ownerOf(0)).toBe(1);
+    expect(sim.armies.of(1)).toHaveLength(0); // the levy never finished gathering
+    expect(sim.state.county(0)!.buildings?.has('granary') ?? false).toBe(false);
+
+    sim.disbandArmy(2, enemy.id); // the siege is lifted
+    run(sim, 300);
+    expect(sim.armies.of(1).length).toBeGreaterThan(0);
+  });
+
+  it('carries on as normal at peace, even with a foreign host standing there', () => {
+    const sim = twoKingdoms();
+    run(sim, 600);
+    sim.state.kingdoms.get(1)!.gold = 100_000;
+    sim.armies.raise(2, 0, 50);
+    expect(sim.raiseArmy(1, 0, 20)).toBeUndefined();
+  });
+});
+
+describe('taking an empire\'s last settlement', () => {
+  /** Aldoria at 0; Baronia's only settlement at 6, with open land of its own at 2, 3 and 4. */
+  function lastStand() {
+    const sim = twoKingdoms(7);
+    for (const county of [2, 3, 4]) sim.state.setOwner(county, 2);
+    sim.declareWar(1, 2);
+    sim.armies.raise(1, 6, 900);
+    return sim;
+  }
+
+  it('hands the conqueror every county the fallen crown still held, and the crown falls', () => {
+    const sim = lastStand();
+    const updates = run(sim, occupationTicks(sim.state.county(6)!) + 5);
+
+    expect(sim.state.ownerOf(6)).toBe(1);
+    for (const county of [2, 3, 4]) expect(sim.state.ownerOf(county)).toBe(1);
+    expect(sim.state.kingdoms.get(2)!.countyCount).toBe(0);
+    expect(updates.some((u) => u.type === 'nation-eliminated' && u.playerId === 2)).toBe(true);
+    expect(updates.some((u) => u.type === 'notice' && u.playerId === 1 && u.message.includes('remaining 3 counties'))).toBe(true);
+  });
+
+  it('leaves the rest alone while the crown still has a settlement standing elsewhere', () => {
+    const sim = lastStand();
+    sim.state.county(3)!.settlement = { tier: SettlementTier.Village, population: 300 };
+    run(sim, occupationTicks(sim.state.county(6)!) + 5);
+
+    expect(sim.state.ownerOf(6)).toBe(1);
+    for (const county of [2, 3, 4]) expect(sim.state.ownerOf(county)).toBe(2);
   });
 });

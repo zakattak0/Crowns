@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CountyMap, type CountyInfo } from './CountyMap';
 import { RealmSimulation } from './RealmSimulation';
-import { SETTLER_GOLD_COST, SETTLER_POPULATION_COST } from './Realm';
+import { SettlementTier, SETTLER_GOLD_COST, SETTLER_POPULATION_COST, TIERS } from './Realm';
 
 function chainMap(count = 5): CountyMap {
   const counties: CountyInfo[] = [];
@@ -21,41 +21,40 @@ function run(sim: RealmSimulation, ticks: number) {
 }
 
 describe('resources besides gold', () => {
-  it('a kingdom starts with nothing banked yet — Research and Iron are both earned, never given', () => {
+  it('a kingdom starts with no Iron banked yet — it is earned, never given', () => {
     const sim = new RealmSimulation(chainMap(), 1);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
-    expect(kingdom.resources.research).toBe(0);
     expect(kingdom.resources.iron).toBe(0);
   });
 
-  it('accumulates research and iron over time from a settled county', () => {
+  it('accumulates iron over time from a settled county', () => {
     const sim = new RealmSimulation(chainMap(), 4);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
 
     run(sim, 500);
 
-    expect(kingdom.resources.research).toBeGreaterThan(0);
     expect(kingdom.resources.iron).toBeGreaterThan(0);
   });
 
-  it('never touches iron or research when founding villages, upgrading, or building castles — gold alone', () => {
+  it('never touches iron when founding villages, upgrading, or building castles — gold alone', () => {
     const sim = new RealmSimulation(chainMap(), 2);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
-    sim.state.setOwner(1, 1);
-    sim.settlers.raise(1, 1, 'settler');
+    sim.state.setOwner(2, 1);
+    sim.settlers.raise(1, 2, 'settler');
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 1_000_000;
     kingdom.resources.iron = 0;
-    kingdom.resources.research = 0;
 
-    expect(sim.foundVillage(1, 1)).toBeUndefined();
+    expect(sim.foundVillage(1, 2)).toBeUndefined();
+    sim.settlers.raise(1, 0, 'worker');
     expect(sim.buildCastle(1, 0)).toBeUndefined();
+    // A settlement has to fill up before it can be raised a tier.
+    sim.state.county(0)!.settlement!.population = TIERS.village.populationCap;
     expect(sim.upgradeSettlement(1, 0)).toBeUndefined();
 
     expect(kingdom.resources.iron).toBe(0);
-    expect(kingdom.resources.research).toBe(0);
   });
 });
 
@@ -67,9 +66,9 @@ describe('unit types that need iron', () => {
     run(sim, 2500); // grow the levy pool
     kingdom.gold = 100_000;
     kingdom.resources.iron = 0;
-    // Animal Husbandry researched — Cavalry is unlocked, so it's specifically
-    // the Iron shortage under test here, not the tech gate.
-    kingdom.researchedTechs.add('animal_husbandry');
+    // A Town, so Cavalry may be mustered here at all — it's specifically the
+    // Iron shortage under test here, not the tier gate.
+    sim.state.county(0)!.settlement!.tier = SettlementTier.Town;
 
     expect(sim.raiseArmy(1, 0, { cavalry: 100 })).toContain('iron');
 
@@ -77,7 +76,7 @@ describe('unit types that need iron', () => {
     expect(sim.raiseArmy(1, 0, { cavalry: 100 })).toBeUndefined();
   });
 
-  it('refuses to raise cavalry at all before Animal Husbandry is researched, iron or no iron', () => {
+  it('refuses to raise cavalry at all in a mere village, iron or no iron', () => {
     const sim = new RealmSimulation(chainMap(), 6);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
@@ -85,9 +84,9 @@ describe('unit types that need iron', () => {
     kingdom.gold = 100_000;
     kingdom.resources.iron = 1000;
 
-    expect(sim.raiseArmy(1, 0, { cavalry: 100 })).toContain('Animal Husbandry');
+    expect(sim.raiseArmy(1, 0, { cavalry: 100 })).toContain('Town');
 
-    kingdom.researchedTechs.add('animal_husbandry');
+    sim.state.county(0)!.settlement!.tier = SettlementTier.Town;
     expect(sim.raiseArmy(1, 0, { cavalry: 100 })).toBeUndefined();
   });
 
@@ -130,14 +129,15 @@ describe('settlers', () => {
     run(sim, 200);
     const settler = sim.settlers.of(1)[0];
 
-    expect(sim.state.ownerOf(1)).toBe(-1); // unclaimed to start
-    sim.moveSettler(1, settler.id, 1);
-    run(sim, 40);
-    expect(sim.settlers.get(settler.id)!.countyId).toBe(1);
+    // Two counties out: a village needs open land between it and the seat.
+    expect(sim.state.ownerOf(2)).toBe(-1); // unclaimed to start
+    sim.moveSettler(1, settler.id, 2);
+    run(sim, 80);
+    expect(sim.settlers.get(settler.id)!.countyId).toBe(2);
 
-    expect(sim.foundVillage(1, 1)).toBeUndefined();
-    expect(sim.state.ownerOf(1)).toBe(1);
-    expect(sim.state.county(1)!.settlement).toBeDefined();
+    expect(sim.foundVillage(1, 2)).toBeUndefined();
+    expect(sim.state.ownerOf(2)).toBe(1);
+    expect(sim.state.county(2)!.settlement).toBeDefined();
     expect(sim.settlers.get(settler.id)).toBeUndefined();
   });
 

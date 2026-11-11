@@ -45,7 +45,7 @@ export async function createPixiApp(container: HTMLElement, map: CompiledMap): P
   });
   app.stage.addChild(viewport);
 
-  const terrainTexture = buildTerrainTexture(map.terrain, worldWidth, worldHeight);
+  const terrainTexture = buildTerrainTexture(map.terrain, worldWidth, worldHeight, map.countyIds);
   viewport.addChild(new Sprite(terrainTexture));
 
   const fitScale = computeFitScale(container, worldWidth, worldHeight);

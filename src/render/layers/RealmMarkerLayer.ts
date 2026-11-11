@@ -1,25 +1,70 @@
-import { AnimatedSprite, Container, Graphics, Text } from 'pixi.js';
+import { AnimatedSprite, Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
 import {
+  ArtStyle,
   armySpriteFor,
   BOX_CENTRE_ANCHOR,
   BOX_HEIGHT_FRACTION,
   realmSprite,
   RealmSprite,
 } from '../art/realmSprites';
-import { Era } from '../../sim/realm/Technology';
 
 const ICON_SCREEN_SIZE = 30;
 const MIN_WORLD = 5;
 const MAX_WORLD = 40;
 const LABEL_BASE_FONT = 32;
 
+/** A settlement's name is set in the same Fell type the panels use for proper nouns. */
+const NAME_FONT = '"IM Fell English", Georgia, serif';
+/** What it's producing, under the name, in the plain UI face. */
+const PRODUCTION_FONT = '"Alegreya Sans", sans-serif';
+
+/** The order a settlement's work in progress is listed under its name. */
+type ProductionKind = 'upgrade' | 'monument' | 'building' | 'training' | 'muster';
+const PRODUCTION_ORDER: ProductionKind[] = ['upgrade', 'monument', 'building', 'training', 'muster'];
+
+/** Something under way: what it is, and how far along. */
+interface WorkProgress {
+  text: string;
+  ticksRemaining: number;
+  totalTicks: number;
+  color: number;
+}
+
+/** One line of a settlement's production: its name and how far along, over a bar that fills as it goes. */
+interface ProductionRow {
+  label: Text;
+  bar: Graphics;
+  entry: WorkProgress;
+}
+
+/** How far along a job is, 0 to 1. */
+function fractionDone(ticksRemaining: number, totalTicks: number): number {
+  return Math.min(1, Math.max(0, 1 - ticksRemaining / Math.max(1, totalTicks)));
+}
+
+/** "45%" — how far along a job is, as a whole percentage. */
+function percentDone(ticksRemaining: number, totalTicks: number): string {
+  return `${Math.floor(fractionDone(ticksRemaining, totalTicks) * 100)}%`;
+}
+
+/** A progress bar: dark track, filled in the job's colour to how far along it is. */
+function drawProgressBar(g: Graphics, left: number, top: number, width: number, height: number, progress: WorkProgress): void {
+  const done = fractionDone(progress.ticksRemaining, progress.totalTicks);
+  g.roundRect(left, top, width, height, height / 2).fill({ color: 0x1a0d06, alpha: 0.8 });
+  if (done > 0) g.roundRect(left, top, width * done, height, height / 2).fill({ color: progress.color, alpha: 0.95 });
+}
+
 interface Marker {
   group: Container;
   icon: AnimatedSprite;
   kind: RealmSprite;
-  /** Which era's palette the icon is currently painted in — see `create`. */
-  era: Era;
+  /** Which look's palette the icon is currently painted in — see `create`. */
+  style: ArtStyle;
+  /** The crown colour its banners and cloth are painted in, if any. */
+  color?: number;
   label?: Text;
+  /** A settlement's work in progress, one row per thing, set just under its name. */
+  production?: ProductionRow[];
   ring?: Graphics;
   /** Drawn under a selected army so the host in hand is unmistakable. */
   halo?: Graphics;
@@ -28,9 +73,8 @@ interface Marker {
   x: number;
   y: number;
   /**
-   * Where it was drawn before this move, so a turn's worth of marching reads
-   * as a glide across the map rather than a jump-cut the instant the turn
-   * resolves. Undefined once the glide finishes or for anything that never
+   * Where it was drawn before this move, so marching reads as a glide
+   * across the map rather than a jump-cut at every report. Undefined once the glide finishes or for anything that never
    * moves at all.
    */
   animFromX?: number;
@@ -38,8 +82,13 @@ interface Marker {
   animElapsedMS?: number;
 }
 
-/** How long a marker takes to glide to a new position once one is reported. */
-const MOVE_GLIDE_MS = 700;
+/**
+ * How long a marker takes to glide to a new position once one is reported.
+ * Positions arrive several times a second as the clock runs, so this is
+ * just long enough to bridge one report to the next — moving men read as
+ * walking, not hopping, and never trail far behind where they really are.
+ */
+const MOVE_GLIDE_MS = 160;
 
 /** Eases out, so a glide settles into place rather than stopping short. */
 function easeOutQuad(t: number): number {
@@ -55,7 +104,11 @@ interface BattleMarker {
   group: Container;
   icon: AnimatedSprite;
   bar: Graphics;
+  /** The attacker's strength — or, without the swords art, the whole "a ⚔ b" score. */
   label: Text;
+  /** The defender's strength, and the crossed swords between the two, when the art loaded. */
+  labelRight?: Text;
+  swords?: Sprite;
   x: number;
   y: number;
   /** The attacker's share of the men present, 0..1. */
@@ -90,8 +143,7 @@ interface ProgressBadge {
   label: Text;
   x: number;
   y: number;
-  progress: number;
-  color: number;
+  turns: WorkProgress;
   /** Where the bar sits relative to the marker, so two badges never overlap. */
   offset: number;
 }
@@ -101,38 +153,108 @@ interface ProgressBadge {
  * castles beside them, and armies wherever they are. All animated, and all
  * counter-scaled so they stay readable however far you zoom out.
  */
+/**
+ * Draw order, back to front: what stands on the land, then what moves over
+ * it. A host is always drawn in front of the village or castle it's standing
+ * at, however recently either appeared.
+ */
+const LAYER = { settlement: 0, castle: 1, badge: 2, battle: 3, colonist: 4, army: 5 } as const;
+
 export class RealmMarkerLayer {
-  readonly container = new Container();
+  readonly container = new Container({ sortableChildren: true });
   private readonly settlements = new Map<number, Marker>();
   private readonly castles = new Map<number, Marker>();
   private readonly armies = new Map<number, Marker>();
   private readonly settlers = new Map<number, Marker>();
   private readonly sieges = new Map<number, ProgressBadge>();
-  private readonly musters = new Map<number, ProgressBadge>();
-  private readonly settlerTraining = new Map<number, ProgressBadge>();
   private readonly improvements = new Map<number, ProgressBadge>();
-  private readonly monuments = new Map<number, ProgressBadge>();
-  private readonly buildings = new Map<number, ProgressBadge>();
+  /** Per county, each kind of work a settlement has under way — shown under the settlement's name. */
+  private readonly production = new Map<number, Map<ProductionKind, WorkProgress>>();
   private readonly battles = new Map<number, BattleMarker>();
+  /** Crossed swords drawn between a battle's two strengths; the score falls back to a ⚔ glyph without it. */
+  battleIcon?: Texture;
   private readonly casualties: Casualty[] = [];
   private size = ICON_SCREEN_SIZE;
   private scale = 1;
 
-  setSettlement(countyId: number, x: number, y: number, kind: RealmSprite, name: string, era: Era): void {
+  setSettlement(countyId: number, x: number, y: number, kind: RealmSprite, name: string, style: ArtStyle, ownerColor?: number): void {
     const existing = this.settlements.get(countyId);
-    // A village becoming a town is a different sprite, and an era advancing
-    // is a different palette — either one means a fresh icon.
-    if (existing && (existing.kind !== kind || existing.era !== era)) {
+    // A village becoming a town is a different sprite in a different
+    // palette, and a new owner flies different banners — either means a
+    // fresh icon.
+    if (existing && (existing.kind !== kind || existing.style !== style || existing.color !== ownerColor)) {
       existing.group.destroy({ children: true });
       this.settlements.delete(countyId);
     }
 
     let marker = this.settlements.get(countyId);
     if (!marker) {
-      marker = this.create(x, y, kind, era, name);
+      marker = this.create(x, y, kind, style, name, undefined, ownerColor);
+      marker.group.zIndex = LAYER.settlement;
+      if (marker.label) {
+        marker.label.style.fontFamily = NAME_FONT;
+        marker.label.style.fontWeight = '400';
+        marker.label.style.fill = 0xf3ead2;
+        marker.label.anchor.set(0.5, 1);
+      }
+      marker.production = [];
       this.settlements.set(countyId, marker);
+      this.refreshProduction(countyId);
     }
     if (marker.label) marker.label.text = name;
+  }
+
+  /** Records (or, with `entry` undefined, clears) one kind of work in progress at a settlement. */
+  private setProduction(countyId: number, kind: ProductionKind, entry: WorkProgress | undefined): void {
+    let entries = this.production.get(countyId);
+    if (entry === undefined) {
+      entries?.delete(kind);
+      if (entries?.size === 0) this.production.delete(countyId);
+    } else {
+      if (!entries) {
+        entries = new Map();
+        this.production.set(countyId, entries);
+      }
+      entries.set(kind, entry);
+    }
+    this.refreshProduction(countyId);
+  }
+
+  /** Matches a settlement's production rows to what it has under way — reusing rows, since this runs every tick. */
+  private refreshProduction(countyId: number): void {
+    const marker = this.settlements.get(countyId);
+    if (!marker?.production) return;
+    const entries = this.production.get(countyId);
+    const wanted = entries ? PRODUCTION_ORDER.flatMap((kind) => entries.get(kind) ?? []) : [];
+    const rows = marker.production;
+    while (rows.length > wanted.length) {
+      const row = rows.pop()!;
+      row.label.destroy();
+      row.bar.destroy();
+    }
+    while (rows.length < wanted.length) {
+      const label = new Text({
+        text: '',
+        style: {
+          fill: 0xe6c364,
+          fontFamily: PRODUCTION_FONT,
+          fontSize: LABEL_BASE_FONT,
+          fontWeight: '700',
+          stroke: { color: 0x120d08, width: 7 },
+        },
+      });
+      label.anchor.set(0.5, 1);
+      const bar = new Graphics();
+      marker.group.addChild(bar);
+      marker.group.addChild(label);
+      rows.push({ label, bar, entry: wanted[rows.length] });
+    }
+    rows.forEach((row, i) => {
+      row.entry = wanted[i];
+      row.label.text = row.entry.text;
+      row.label.visible = marker.label?.visible ?? true;
+      row.bar.visible = row.label.visible;
+    });
   }
 
   /**
@@ -151,16 +273,21 @@ export class RealmMarkerLayer {
    */
   setLabelVisibility(visibleCounties: ReadonlySet<number> | null): void {
     for (const [countyId, marker] of this.settlements) {
-      if (marker.label) marker.label.visible = visibleCounties === null || visibleCounties.has(countyId);
+      const visible = visibleCounties === null || visibleCounties.has(countyId);
+      if (marker.label) marker.label.visible = visible;
+      for (const row of marker.production ?? []) {
+        row.label.visible = visible;
+        row.bar.visible = visible;
+      }
     }
-    for (const store of [this.sieges, this.musters, this.settlerTraining, this.improvements, this.monuments, this.buildings]) {
+    for (const store of [this.sieges, this.improvements]) {
       for (const [countyId, badge] of store) {
         badge.group.visible = visibleCounties === null || visibleCounties.has(countyId);
       }
     }
   }
 
-  setCastle(countyId: number, x: number, y: number, standing: boolean, era: Era): void {
+  setCastle(countyId: number, x: number, y: number, standing: boolean, style: ArtStyle, ownerColor?: number): void {
     const existing = this.castles.get(countyId);
     if (!standing) {
       if (existing) {
@@ -169,19 +296,21 @@ export class RealmMarkerLayer {
       }
       return;
     }
-    if (existing && existing.era !== era) {
+    if (existing && (existing.style !== style || existing.color !== ownerColor)) {
       existing.group.destroy({ children: true });
       this.castles.delete(countyId);
     }
     if (this.castles.has(countyId)) return;
     // Offset so a castle and its town don't sit on top of each other.
-    this.castles.set(countyId, this.create(x + 3.2, y - 1.4, 'castle', era));
+    const castle = this.create(x + 3.2, y - 1.4, 'castle', style, undefined, undefined, ownerColor);
+    castle.group.zIndex = LAYER.castle;
+    this.castles.set(countyId, castle);
   }
 
-  setArmy(armyId: number, x: number, y: number, men: number, ownerColor: number, era: Era): void {
-    const kind = armySpriteFor(men);
+  setArmy(armyId: number, x: number, y: number, men: number, ownerColor: number, style: ArtStyle, mounted = false): void {
+    const kind = armySpriteFor(men, mounted);
     const existing = this.armies.get(armyId);
-    if (existing && (existing.kind !== kind || existing.era !== era)) {
+    if (existing && (existing.kind !== kind || existing.style !== style || existing.color !== ownerColor)) {
       existing.group.destroy({ children: true });
       this.armies.delete(armyId);
     }
@@ -189,7 +318,8 @@ export class RealmMarkerLayer {
     let marker = this.armies.get(armyId);
     const isNew = !marker;
     if (!marker) {
-      marker = this.create(x, y, kind, era, undefined, ownerColor);
+      marker = this.create(x, y, kind, style, undefined, ownerColor, ownerColor);
+      marker.group.zIndex = LAYER.army;
       this.armies.set(armyId, marker);
     }
     this.moveMarker(marker, x, y, isNew);
@@ -206,7 +336,8 @@ export class RealmMarkerLayer {
   setSettler(settlerId: number, x: number, y: number, ownerColor: number, role: 'settler' | 'worker' = 'settler'): void {
     const kind = role === 'worker' ? RealmSprite.Worker : RealmSprite.Settler;
     const existing = this.settlers.get(settlerId);
-    if (existing && existing.kind !== kind) {
+    // A captured wagon changes colours, so a new owner means a fresh icon.
+    if (existing && (existing.kind !== kind || existing.color !== ownerColor)) {
       existing.group.destroy({ children: true });
       this.settlers.delete(settlerId);
     }
@@ -214,7 +345,8 @@ export class RealmMarkerLayer {
     let marker = this.settlers.get(settlerId);
     const isNew = !marker;
     if (!marker) {
-      marker = this.create(x, y, kind, undefined, undefined, ownerColor);
+      marker = this.create(x, y, kind, undefined, undefined, ownerColor, ownerColor);
+      marker.group.zIndex = LAYER.colonist;
       this.settlers.set(settlerId, marker);
     }
     this.moveMarker(marker, x, y, isNew);
@@ -246,11 +378,23 @@ export class RealmMarkerLayer {
     }
   }
 
-  private create(x: number, y: number, kind: RealmSprite, era: Era = Era.Medieval, name?: string, ownerColor?: number): Marker {
+  /**
+   * `ownerColor` gives the marker its coloured ring underfoot (armies and
+   * colonists); `paintColor` dresses the sprite itself in a crown's colour.
+   */
+  private create(
+    x: number,
+    y: number,
+    kind: RealmSprite,
+    style: ArtStyle = ArtStyle.Medieval,
+    name?: string,
+    ownerColor?: number,
+    paintColor?: number,
+  ): Marker {
     const group = new Container();
     group.position.set(x, y);
 
-    const animation = realmSprite(kind, era);
+    const animation = realmSprite(kind, style, paintColor);
     const icon = new AnimatedSprite(animation.frames);
     icon.animationSpeed = animation.speed;
     // Stagger start frames so identical markers don't animate in lockstep.
@@ -258,7 +402,7 @@ export class RealmMarkerLayer {
     icon.anchor.set(0.5, BOX_CENTRE_ANCHOR);
     icon.play();
 
-    const marker: Marker = { group, icon, kind, era, x, y };
+    const marker: Marker = { group, icon, kind, style, x, y, color: paintColor };
 
     if (ownerColor !== undefined) {
       // Armies carry their crown's colour underfoot, since the banner alone
@@ -369,11 +513,11 @@ export class RealmMarkerLayer {
     return hits.map((hit) => hit.id);
   }
 
-  /** Shows how far along a siege or occupation is, over the county it is taking. */
-  setSiege(countyId: number, x: number, y: number, progress: number, kind: 'siege' | 'occupation'): void {
-    const badge = this.badge(this.sieges, countyId, x, y, 0xd8813a, -0.95);
-    badge.progress = progress;
-    badge.label.text = kind === 'siege' ? `Siege · ${Math.round(progress * 100)}%` : `Occupying · ${Math.round(progress * 100)}%`;
+  /** Shows how far along a siege or occupation is, under the county it is taking — the name sits above. */
+  setSiege(countyId: number, x: number, y: number, kind: 'siege' | 'occupation', ticksRemaining: number, totalTicks: number): void {
+    const badge = this.badge(this.sieges, countyId, x, y, 0xd8813a, 0.95);
+    badge.turns = { text: '', ticksRemaining, totalTicks, color: 0xd8813a };
+    badge.label.text = `${kind === 'siege' ? 'Siege' : 'Occupying'} · ${percentDone(ticksRemaining, totalTicks)}`;
   }
 
   clearSiege(countyId: number): void {
@@ -401,6 +545,7 @@ export class RealmMarkerLayer {
     let marker = this.battles.get(countyId);
     if (!marker) {
       const group = new Container();
+      group.zIndex = LAYER.battle;
       group.position.set(x, y);
 
       const animation = realmSprite(RealmSprite.Battle);
@@ -414,14 +559,25 @@ export class RealmMarkerLayer {
         text: '',
         style: { fill: 0xffe6c2, fontSize: LABEL_BASE_FONT, fontWeight: '700', stroke: { color: 0x1a0d06, width: 8 } },
       });
-      label.anchor.set(0.5, 1);
+      label.anchor.set(this.battleIcon ? 1 : 0.5, 1);
 
       group.addChild(icon);
       group.addChild(bar);
       group.addChild(label);
+
+      let labelRight: Text | undefined;
+      let swords: Sprite | undefined;
+      if (this.battleIcon) {
+        labelRight = new Text({ text: '', style: label.style });
+        labelRight.anchor.set(0, 1);
+        swords = new Sprite(this.battleIcon);
+        swords.anchor.set(0.5, 0.85);
+        group.addChild(labelRight);
+        group.addChild(swords);
+      }
       this.container.addChild(group);
 
-      marker = { group, icon, bar, label, x, y, share: 0.5, attackerColor, defenderColor };
+      marker = { group, icon, bar, label, labelRight, swords, x, y, share: 0.5, attackerColor, defenderColor };
       this.battles.set(countyId, marker);
     }
 
@@ -429,7 +585,12 @@ export class RealmMarkerLayer {
     marker.share = total > 0 ? attackerStrength / total : 0.5;
     marker.attackerColor = attackerColor;
     marker.defenderColor = defenderColor;
-    marker.label.text = `${Math.round(attackerStrength)} ⚔ ${Math.round(defenderStrength)}`;
+    if (marker.labelRight) {
+      marker.label.text = String(Math.round(attackerStrength));
+      marker.labelRight.text = String(Math.round(defenderStrength));
+    } else {
+      marker.label.text = `${Math.round(attackerStrength)} ⚔ ${Math.round(defenderStrength)}`;
+    }
   }
 
   /** Throws a casualty count up off a battle, where it drifts and fades. */
@@ -457,41 +618,39 @@ export class RealmMarkerLayer {
     return [...this.battles.keys()];
   }
 
-  /** Shows a levy gathering, so the wait for men is visible on the map. */
-  setMuster(countyId: number, x: number, y: number, progress: number, men: number, color = 0x6fa8dc): void {
-    const badge = this.badge(this.musters, countyId, x, y, color, 0.95);
-    badge.color = color;
-    badge.progress = progress;
-    badge.label.text = `Mustering ${men}`;
+  /** A levy gathering at a settlement, listed under its name — every crown's, so a rival's host never appears from nowhere. */
+  setMuster(countyId: number, men: number, ticksRemaining: number, totalTicks: number): void {
+    this.setProduction(countyId, 'muster', {
+      text: `Levy of ${men} · ${percentDone(ticksRemaining, totalTicks)}`,
+      ticksRemaining,
+      totalTicks,
+      color: 0x4a77ad,
+    });
   }
 
   clearMuster(countyId: number): void {
-    this.removeBadge(this.musters, countyId);
+    this.setProduction(countyId, 'muster', undefined);
   }
 
-  /** Shows a settler being trained, the same way a muster does. */
-  setSettlerTraining(countyId: number, x: number, y: number, progress: number, color = 0x8fb06a): void {
-    const badge = this.badge(this.settlerTraining, countyId, x, y, color, 1.55);
-    badge.color = color;
-    badge.progress = progress;
-    badge.label.text = `Settlers · ${Math.round(progress * 100)}%`;
+  /** Settlers or a Worker being trained at a settlement. */
+  setSettlerTraining(countyId: number, role: 'settler' | 'worker', ticksRemaining: number, totalTicks: number): void {
+    this.setProduction(countyId, 'training', {
+      text: `${role === 'worker' ? 'Worker' : 'Settlers'} · ${percentDone(ticksRemaining, totalTicks)}`,
+      ticksRemaining,
+      totalTicks,
+      color: 0x5a8c52,
+    });
   }
 
   clearSettlerTraining(countyId: number): void {
-    this.removeBadge(this.settlerTraining, countyId);
+    this.setProduction(countyId, 'training', undefined);
   }
 
-  /** Counties currently training a settler, so the session can prune finished ones. */
-  settlerTrainingCounties(): number[] {
-    return [...this.settlerTraining.keys()];
-  }
-
-  /** Shows a worker's improvement under way, the same way a muster does. */
-  setImprovement(countyId: number, x: number, y: number, progress: number, color = 0xd8a13a): void {
-    const badge = this.badge(this.improvements, countyId, x, y, color, -1.9);
-    badge.color = color;
-    badge.progress = progress;
-    badge.label.text = `Improving · ${Math.round(progress * 100)}%`;
+  /** Shows a worker's improvement under way on open land — no settlement there to list it under, so it keeps its own bar. */
+  setImprovement(countyId: number, x: number, y: number, ticksRemaining: number, totalTicks: number, color = 0xd8a13a): void {
+    const badge = this.badge(this.improvements, countyId, x, y, color, -0.95);
+    badge.turns = { text: '', ticksRemaining, totalTicks, color };
+    badge.label.text = `Improving · ${percentDone(ticksRemaining, totalTicks)}`;
   }
 
   clearImprovement(countyId: number): void {
@@ -502,32 +661,46 @@ export class RealmMarkerLayer {
     return [...this.improvements.keys()];
   }
 
-  /** Shows a wonder rising — the same progress-bar language as everything else under construction. */
-  setMonument(countyId: number, x: number, y: number, progress: number, color = 0xcf9bd8): void {
-    const badge = this.badge(this.monuments, countyId, x, y, color, -2.5);
-    badge.color = color;
-    badge.progress = progress;
-    badge.label.text = `Wonder · ${Math.round(progress * 100)}%`;
+  /** A wonder rising at a settlement. */
+  setMonument(countyId: number, name: string, ticksRemaining: number, totalTicks: number): void {
+    this.setProduction(countyId, 'monument', {
+      text: `${name} · ${percentDone(ticksRemaining, totalTicks)}`,
+      ticksRemaining,
+      totalTicks,
+      color: 0xb48ac0,
+    });
   }
 
   clearMonument(countyId: number): void {
-    this.removeBadge(this.monuments, countyId);
+    this.setProduction(countyId, 'monument', undefined);
   }
 
-  monumentCounties(): number[] {
-    return [...this.monuments.keys()];
+  /** A settlement growing into its next tier — "Town · 40%". */
+  setUpgrade(countyId: number, tierName: string, ticksRemaining: number, totalTicks: number): void {
+    this.setProduction(countyId, 'upgrade', {
+      text: `${tierName} · ${percentDone(ticksRemaining, totalTicks)}`,
+      ticksRemaining,
+      totalTicks,
+      color: 0xebe5d8,
+    });
   }
 
-  /** Shows a settlement raising one of its own buildings — see `Buildings.ts`. */
-  setBuilding(countyId: number, x: number, y: number, progress: number, color = 0x7bb37a): void {
-    const badge = this.badge(this.buildings, countyId, x, y, color, -3.1);
-    badge.color = color;
-    badge.progress = progress;
-    badge.label.text = `Building · ${Math.round(progress * 100)}%`;
+  clearUpgrade(countyId: number): void {
+    this.setProduction(countyId, 'upgrade', undefined);
+  }
+
+  /** A settlement raising one of its own buildings — see `Buildings.ts`. */
+  setBuilding(countyId: number, name: string, ticksRemaining: number, totalTicks: number): void {
+    this.setProduction(countyId, 'building', {
+      text: `${name} · ${percentDone(ticksRemaining, totalTicks)}`,
+      ticksRemaining,
+      totalTicks,
+      color: 0xd2a62f,
+    });
   }
 
   clearBuilding(countyId: number): void {
-    this.removeBadge(this.buildings, countyId);
+    this.setProduction(countyId, 'building', undefined);
   }
 
   private badge(
@@ -542,6 +715,7 @@ export class RealmMarkerLayer {
     if (existing) return existing;
 
     const group = new Container();
+    group.zIndex = LAYER.badge;
     group.position.set(x, y);
     const bar = new Graphics();
     const label = new Text({
@@ -553,7 +727,7 @@ export class RealmMarkerLayer {
     group.addChild(label);
     this.container.addChild(group);
 
-    const badge: ProgressBadge = { group, bar, label, x, y, progress: 0, color, offset };
+    const badge: ProgressBadge = { group, bar, label, x, y, turns: { text: '', ticksRemaining: 0, totalTicks: 0, color }, offset };
     store.set(countyId, badge);
     return badge;
   }
@@ -588,7 +762,24 @@ export class RealmMarkerLayer {
 
         marker.icon.width = this.size;
         marker.icon.height = this.size / BOX_HEIGHT_FRACTION;
-        if (marker.label) {
+        if (marker.production && marker.label) {
+          // A settlement, read top to bottom: its name, then each thing it
+          // has under way with a progress bar beneath, then the village itself.
+          let y = -this.size * 0.58;
+          const barWidth = this.size * 1.3;
+          const barHeight = this.size * 0.16;
+          for (let i = marker.production.length - 1; i >= 0; i--) {
+            const row = marker.production[i];
+            row.bar.clear();
+            drawProgressBar(row.bar, -barWidth / 2, y - barHeight, barWidth, barHeight, row.entry);
+            y -= barHeight + this.size * 0.04;
+            row.label.scale.set((this.size * 0.3) / LABEL_BASE_FONT);
+            row.label.position.set(0, y);
+            y -= row.label.height + this.size * 0.04;
+          }
+          marker.label.scale.set((this.size * 0.48) / LABEL_BASE_FONT);
+          marker.label.position.set(0, y);
+        } else if (marker.label) {
           marker.label.scale.set((this.size * 0.42) / LABEL_BASE_FONT);
           marker.label.position.set(0, this.size * 0.42);
         }
@@ -627,8 +818,20 @@ export class RealmMarkerLayer {
         .fill({ color: marker.defenderColor, alpha: 0.95 })
         .roundRect(-width / 2, top, width * marker.share, height, height / 2)
         .fill({ color: marker.attackerColor, alpha: 0.95 });
-      marker.label.scale.set((this.size * 0.34) / LABEL_BASE_FONT);
-      marker.label.position.set(0, top - height * 0.4);
+      const labelScale = (this.size * 0.34) / LABEL_BASE_FONT;
+      const labelY = top - height * 0.4;
+      marker.label.scale.set(labelScale);
+      if (marker.swords && marker.labelRight) {
+        const swordsSize = this.size * 0.42;
+        marker.swords.width = swordsSize;
+        marker.swords.height = swordsSize;
+        marker.swords.position.set(0, labelY);
+        marker.label.position.set(-swordsSize * 0.6, labelY);
+        marker.labelRight.scale.set(labelScale);
+        marker.labelRight.position.set(swordsSize * 0.6, labelY);
+      } else {
+        marker.label.position.set(0, labelY);
+      }
     }
 
     for (let i = this.casualties.length - 1; i >= 0; i--) {
@@ -645,17 +848,13 @@ export class RealmMarkerLayer {
       casualty.text.alpha = 1 - life * life;
     }
 
-    for (const store of [this.sieges, this.musters, this.settlerTraining, this.improvements, this.monuments, this.buildings]) {
+    for (const store of [this.sieges, this.improvements]) {
       for (const badge of store.values()) {
-        const width = this.size * 1.1;
-        const height = this.size * 0.14;
+        const width = this.size * 1.3;
+        const height = this.size * 0.16;
         const top = this.size * badge.offset;
-        badge.bar
-          .clear()
-          .roundRect(-width / 2, top, width, height, height / 2)
-          .fill({ color: 0x1a0d06, alpha: 0.75 })
-          .roundRect(-width / 2, top, width * Math.min(1, Math.max(0, badge.progress)), height, height / 2)
-          .fill({ color: badge.color, alpha: 0.95 });
+        badge.bar.clear();
+        drawProgressBar(badge.bar, -width / 2, top, width, height, badge.turns);
         badge.label.scale.set((this.size * 0.34) / LABEL_BASE_FONT);
         badge.label.position.set(0, badge.offset < 0 ? top - height * 0.4 : top + height * 1.4);
       }

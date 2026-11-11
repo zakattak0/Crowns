@@ -5,7 +5,7 @@ import { RealmSimulation } from './RealmSimulation';
 
 describe('a full game on the real map', () => {
   it('rival crowns settle, muster, declare war and take counties off each other', () => {
-    const map = loadCompiledCounties('europe-small');
+    const map = loadCompiledCounties('europe-m');
     const sim = new RealmSimulation(map, 99);
 
     const spread = [...map.counties].sort((a, b) => a.seatTile - b.seatTile);
@@ -32,7 +32,7 @@ describe('a full game on the real map', () => {
     console.log(
       `wars=${wars} battles=${battles} conquests=${conquests} settled=${settled} castles=${castles} ` +
         `wonders=${sim.state.monumentsBuilt.size}\n` +
-        `  ${held.map((k) => `${k.name}:${k.countyCount}c ${Math.round(k.gold)}g era=${k.era} wonders=[${[...k.builtMonuments].join(',')}]`).join('\n  ')}`,
+        `  ${held.map((k) => `${k.name}:${k.countyCount}c ${Math.round(k.gold)}g wonders=[${[...k.builtMonuments].join(',')}]`).join('\n  ')}`,
     );
 
     // The AI crowns run the whole world on their own.
@@ -43,10 +43,9 @@ describe('a full game on the real map', () => {
     expect(battles).toBeGreaterThan(0);
     expect(castles).toBeGreaterThan(0);
 
-    // The tech race actually runs on its own too — some crown has moved past
-    // Ancient, and at least one has something researched.
-    expect(held.some((k) => k.era !== 'ancient')).toBe(true);
-    expect(held.some((k) => k.researchedTechs.size > 0)).toBe(true);
+    // Settlements grow on their own too — some crown has raised a Town,
+    // which is what opens Cavalry and the bigger buildings to it.
+    expect([...sim.state.counties.values()].some((c) => c.settlement && c.settlement.tier !== 'village')).toBe(true);
 
     // And a crown with the treasury to spare races for a wonder.
     expect(sim.state.monumentsBuilt.size).toBeGreaterThan(0);

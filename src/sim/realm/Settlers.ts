@@ -1,6 +1,7 @@
 import type { PlayerId } from '../Game';
 import type { CountyMap } from './CountyMap';
 import { legTicks, MARCH_TICKS } from './Armies';
+import { TICKS_PER_TURN, wholeTurns } from './Turns';
 
 /**
  * Ticks a settler or a worker takes to walk into a neighbouring plains
@@ -151,11 +152,11 @@ export { SETTLER_MARCH_TICKS };
 
 /**
  * Ticks a Settler takes to train, at the very start of a crown's first
- * expansion — a little over two turns. Unlike a Worker, this is never sped
+ * expansion — two turns. Unlike a Worker, this is never sped
  * up by Production: a colonizing venture takes about as long as it takes
  * regardless of how productive the sending settlement is.
  */
-export const SETTLER_TRAIN_BASE_TICKS = 90;
+export const SETTLER_TRAIN_BASE_TICKS = 2 * TICKS_PER_TURN;
 
 /**
  * How much longer training drags on with every settlement a crown already
@@ -177,7 +178,7 @@ const SETTLER_TRAIN_POWER = 1.5;
  */
 export function settlerTrainTicks(settlementsHeld: number, settlersOut: number): number {
   const scale = Math.max(0, settlementsHeld - 1) + Math.max(0, settlersOut);
-  return Math.round(SETTLER_TRAIN_BASE_TICKS * (1 + scale * SETTLER_TRAIN_SPACING) ** SETTLER_TRAIN_POWER);
+  return wholeTurns(SETTLER_TRAIN_BASE_TICKS * (1 + scale * SETTLER_TRAIN_SPACING) ** SETTLER_TRAIN_POWER);
 }
 
 /** Work a Worker takes to train, before Production is applied — see `musterWork` in Musters.ts for the same idea. */
@@ -186,7 +187,7 @@ const MIN_WORKER_TRAIN_TICKS = 6;
 
 /** Ticks training a Worker actually takes, given the settlement's current Production rate. */
 export function workerTrainTicks(productionPerTick: number): number {
-  return Math.max(MIN_WORKER_TRAIN_TICKS, Math.round(WORKER_TRAIN_WORK / Math.max(0.01, productionPerTick)));
+  return wholeTurns(Math.max(MIN_WORKER_TRAIN_TICKS, WORKER_TRAIN_WORK / Math.max(0.01, productionPerTick)));
 }
 
 /** A colonist being trained: paid for and drawn from the population, but not walking anywhere yet. */
@@ -230,9 +231,11 @@ export class SettlerTrainingQueue {
   }
 
   /** Advances every order in training; returns the ones that finished this tick. */
-  step(): SettlerTraining[] {
+  /** Advances every training a tick — except those `paused` holds back (a county under siege), which wait where they are. */
+  step(paused: (countyId: number) => boolean = () => false): SettlerTraining[] {
     const ready: SettlerTraining[] = [];
     for (const order of this.all()) {
+      if (paused(order.countyId)) continue;
       order.ticksRemaining -= 1;
       if (order.ticksRemaining > 0) continue;
       this.training.delete(order.id);

@@ -88,11 +88,20 @@ describe('generateTerrain', () => {
     const bbox = { minLon: -0.5, maxLon: 19.5, minLat: 36.3, maxLat: 56.3 };
     const mask = blobMask(size);
 
-    const nearAlpsRate = averageOver(mask, size, bbox, 30, 30, 4);
-    const farFromAnyRangeRate = averageOver(mask, size, bbox, 10, 50, 4);
+    // The crest itself, not a box wide enough to take in the lowlands either side.
+    const nearAlpsRate = averageOver(mask, size, bbox, 30, 30, 2);
+    const farFromAnyRangeRate = averageOver(mask, size, bbox, 10, 50, 2);
 
     expect(nearAlpsRate).toBeGreaterThan(farFromAnyRangeRate);
     expect(nearAlpsRate).toBeGreaterThan(0.5);
+  });
+
+  it('keeps the Po Valley, just south of the Alps, open lowland rather than mountains', () => {
+    // Same bbox: 3 tiles per degree, so the valley floor (lon 10.0, lat 45.2)
+    // sits at tile (31.5, 33.3).
+    const bbox = { minLon: -0.5, maxLon: 19.5, minLat: 36.3, maxLat: 56.3 };
+    const mask = blobMask(size);
+    expect(averageOver(mask, size, bbox, 31, 33, 1)).toBeLessThan(0.2);
   });
 
   it('does not bias anything when no bbox is given, same as before this feature existed', () => {

@@ -320,12 +320,16 @@ export class Armies {
     return destroyed;
   }
 
-  /** Advances every march; returns the armies that finished a leg this tick. */
-  step(): ArmyArrival[] {
+  /**
+   * Advances every march; returns the armies that finished a leg this tick.
+   * A host `held` (one fighting on the road) stays where it is on its leg.
+   */
+  step(held?: (army: Army) => boolean): ArmyArrival[] {
     const arrivals: ArmyArrival[] = [];
 
     for (const army of this.all()) {
       if (army.marchingTo === undefined) continue;
+      if (held?.(army)) continue;
 
       army.marchProgress += 1;
       if (army.marchProgress < army.legTicks) continue;

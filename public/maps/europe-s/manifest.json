@@ -1,0 +1,2853 @@
+{
+  "id": "europe-s",
+  "displayName": "Europe (Small)",
+  "description": "The heart of Europe, tightly drawn. Short games with nowhere to hide.",
+  "format": "wcg-map-v2",
+  "width": 516,
+  "height": 312,
+  "bbox": {
+    "minLon": -11,
+    "maxLon": 32,
+    "minLat": 35,
+    "maxLat": 61
+  },
+  "projection": "equirectangular",
+  "totalTileCount": 160992,
+  "landTileCount": 93864,
+  "terrainCounts": {
+    "plains": 62889,
+    "highland": 22528,
+    "mountain": 8447
+  },
+  "mip": {
+    "scale": 4,
+    "width": 129,
+    "height": 78
+  },
+  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector",
+  "countryNames": [
+    "Albania",
+    "Algeria",
+    "Austria",
+    "Belarus",
+    "Belgium",
+    "Bosnia and Herzegovina",
+    "Bulgaria",
+    "Croatia",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Kosovo",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Moldova",
+    "Montenegro",
+    "Morocco",
+    "Netherlands",
+    "North Macedonia",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Republic of Serbia",
+    "Romania",
+    "Russia",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "Tunisia",
+    "Turkey",
+    "Ukraine",
+    "United Kingdom"
+  ],
+  "counties": [
+    {
+      "id": 0,
+      "name": "Ashford",
+      "seatTile": 65252,
+      "tileCount": 892,
+      "neighbours": [
+        44,
+        53,
+        62,
+        72,
+        93,
+        100,
+        104
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 1,
+      "name": "Whiteford",
+      "seatTile": 147543,
+      "tileCount": 464,
+      "neighbours": [
+        70,
+        117,
+        142,
+        165
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 2,
+      "name": "Ramford",
+      "seatTile": 6178,
+      "tileCount": 573,
+      "neighbours": [
+        76,
+        149,
+        156
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 3,
+      "name": "Northmoor",
+      "seatTile": 139871,
+      "tileCount": 856,
+      "neighbours": [
+        51,
+        114,
+        121
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 4,
+      "name": "Hollymoor",
+      "seatTile": 44921,
+      "tileCount": 344,
+      "neighbours": [
+        91,
+        143,
+        145
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 5,
+      "name": "Cranwold",
+      "seatTile": 155543,
+      "tileCount": 453,
+      "neighbours": [
+        82,
+        112,
+        154,
+        160
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 6,
+      "name": "Barrowwold",
+      "seatTile": 73151,
+      "tileCount": 675,
+      "neighbours": [
+        81,
+        115,
+        122,
+        147,
+        162
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 7,
+      "name": "Shawwold",
+      "seatTile": 5998,
+      "tileCount": 520,
+      "neighbours": [
+        98,
+        102,
+        119,
+        155
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 8,
+      "name": "Redbeck",
+      "seatTile": 103843,
+      "tileCount": 712,
+      "neighbours": [
+        43,
+        67,
+        83,
+        84,
+        141,
+        148
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 9,
+      "name": "Mallowbeck",
+      "seatTile": 126759,
+      "tileCount": 179,
+      "neighbours": [
+        71,
+        157
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 10,
+      "name": "Graymere",
+      "seatTile": 83062,
+      "tileCount": 688,
+      "neighbours": [
+        86,
+        110,
+        158
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 11,
+      "name": "Deepmere",
+      "seatTile": 4336,
+      "tileCount": 531,
+      "neighbours": [
+        78,
+        90
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 12,
+      "name": "Stillmere",
+      "seatTile": 55863,
+      "tileCount": 688,
+      "neighbours": [
+        74,
+        125
+      ],
+      "coastal": true,
+      "seaLinks": [
+        46,
+        113
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 13,
+      "name": "Silvergate",
+      "seatTile": 158026,
+      "tileCount": 321,
+      "neighbours": [
+        107,
+        134
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 14,
+      "name": "Norgate",
+      "seatTile": 105527,
+      "tileCount": 604,
+      "neighbours": [
+        68,
+        88,
+        139,
+        140
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 15,
+      "name": "Ironhollow",
+      "seatTile": 3515,
+      "tileCount": 263,
+      "neighbours": [
+        92,
+        150
+      ],
+      "coastal": true,
+      "seaLinks": [
+        130
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 16,
+      "name": "Frosthollow",
+      "seatTile": 41221,
+      "tileCount": 700,
+      "neighbours": [
+        94,
+        103,
+        106,
+        128,
+        132,
+        138
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 17,
+      "name": "Torhollow",
+      "seatTile": 115497,
+      "tileCount": 717,
+      "neighbours": [
+        126,
+        129,
+        131,
+        152
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 18,
+      "name": "Westbury",
+      "seatTile": 47281,
+      "tileCount": 764,
+      "neighbours": [
+        80,
+        97,
+        105,
+        123
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 19,
+      "name": "Quarrybury",
+      "seatTile": 19170,
+      "tileCount": 387,
+      "neighbours": [
+        77,
+        137
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 20,
+      "name": "Milldale",
+      "seatTile": 114619,
+      "tileCount": 743,
+      "neighbours": [
+        67,
+        89,
+        109,
+        114
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 21,
+      "name": "Hearthdale",
+      "seatTile": 83922,
+      "tileCount": 872,
+      "neighbours": [
+        47,
+        57,
+        73,
+        85,
+        101,
+        108
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 22,
+      "name": "Caldholt",
+      "seatTile": 144256,
+      "tileCount": 170,
+      "neighbours": [
+        151
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 23,
+      "name": "Abbotholt",
+      "seatTile": 146943,
+      "tileCount": 303,
+      "neighbours": [
+        146,
+        163
+      ],
+      "coastal": true,
+      "seaLinks": [
+        59
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 24,
+      "name": "Saltholt",
+      "seatTile": 33814,
+      "tileCount": 199,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        80,
+        136,
+        161
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 25,
+      "name": "Ravenwick",
+      "seatTile": 79040,
+      "tileCount": 369,
+      "neighbours": [
+        83,
+        144
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 26,
+      "name": "Loamwick",
+      "seatTile": 92565,
+      "tileCount": 735,
+      "neighbours": [
+        62,
+        66,
+        68,
+        87,
+        99,
+        111
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 27,
+      "name": "Foxstead",
+      "seatTile": 42698,
+      "tileCount": 815,
+      "neighbours": [
+        61,
+        65,
+        97,
+        106,
+        116,
+        147
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 28,
+      "name": "Copperstead",
+      "seatTile": 129104,
+      "tileCount": 594,
+      "neighbours": [
+        54,
+        64,
+        67,
+        84,
+        89,
+        166
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 29,
+      "name": "Starnstead",
+      "seatTile": 127960,
+      "tileCount": 374,
+      "neighbours": [
+        70,
+        96
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 30,
+      "name": "Sheepcombe",
+      "seatTile": 88170,
+      "tileCount": 815,
+      "neighbours": [
+        39,
+        63,
+        81,
+        86,
+        126,
+        158,
+        159
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 31,
+      "name": "Nettlecombe",
+      "seatTile": 56229,
+      "tileCount": 718,
+      "neighbours": [
+        58,
+        94,
+        95,
+        110,
+        132
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 32,
+      "name": "Highthorpe",
+      "seatTile": 69843,
+      "tileCount": 643,
+      "neighbours": [
+        93,
+        111,
+        113,
+        124,
+        133
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 33,
+      "name": "Fenthorpe",
+      "seatTile": 98935,
+      "tileCount": 824,
+      "neighbours": [
+        49,
+        79,
+        85,
+        115,
+        122,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 34,
+      "name": "Timberthorpe",
+      "seatTile": 52718,
+      "tileCount": 562,
+      "neighbours": [
+        74,
+        120,
+        125
+      ],
+      "coastal": true,
+      "seaLinks": [
+        69
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 35,
+      "name": "Undermarsh",
+      "seatTile": 158996,
+      "tileCount": 177,
+      "neighbours": [
+        134
+      ],
+      "coastal": true,
+      "seaLinks": [
+        121
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 36,
+      "name": "Pennymarsh",
+      "seatTile": 5424,
+      "tileCount": 623,
+      "neighbours": [
+        75,
+        78,
+        98
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 37,
+      "name": "Marchbrook",
+      "seatTile": 65818,
+      "tileCount": 788,
+      "neighbours": [
+        73,
+        80,
+        100,
+        104,
+        108,
+        123,
+        153
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 38,
+      "name": "Hartbrook",
+      "seatTile": 154978,
+      "tileCount": 517,
+      "neighbours": [
+        107,
+        112,
+        154
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 39,
+      "name": "Brackridge",
+      "seatTile": 103148,
+      "tileCount": 630,
+      "neighbours": [
+        30,
+        86,
+        126,
+        131
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 40,
+      "name": "Yarrowridge",
+      "seatTile": 129756,
+      "tileCount": 362,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        118
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 41,
+      "name": "Rushridge",
+      "seatTile": 119498,
+      "tileCount": 395,
+      "neighbours": [
+        88,
+        140,
+        157
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 42,
+      "name": "Pinefell",
+      "seatTile": 17486,
+      "tileCount": 651,
+      "neighbours": [
+        103,
+        130,
+        138,
+        156
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 43,
+      "name": "Lindenfell",
+      "seatTile": 115737,
+      "tileCount": 650,
+      "neighbours": [
+        8,
+        84,
+        87,
+        148
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 44,
+      "name": "Fairhaven",
+      "seatTile": 83839,
+      "tileCount": 750,
+      "neighbours": [
+        0,
+        62,
+        68,
+        104,
+        139,
+        153
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 45,
+      "name": "Coldhaven",
+      "seatTile": 28880,
+      "tileCount": 659,
+      "neighbours": [
+        95,
+        103,
+        132,
+        149,
+        156
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 46,
+      "name": "Staghaven",
+      "seatTile": 75989,
+      "tileCount": 633,
+      "neighbours": [
+        83,
+        113,
+        124,
+        141,
+        144
+      ],
+      "coastal": true,
+      "seaLinks": [
+        12
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 47,
+      "name": "Sandchurch",
+      "seatTile": 72593,
+      "tileCount": 855,
+      "neighbours": [
+        21,
+        61,
+        73,
+        85,
+        105,
+        115
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 48,
+      "name": "Moorchurch",
+      "seatTile": 64418,
+      "tileCount": 603,
+      "neighbours": [
+        65,
+        81,
+        127,
+        128,
+        159,
+        162
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 49,
+      "name": "Hawkford",
+      "seatTile": 107683,
+      "tileCount": 868,
+      "neighbours": [
+        33,
+        79,
+        85,
+        101,
+        135
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 50,
+      "name": "Fallowford",
+      "seatTile": 128875,
+      "tileCount": 490,
+      "neighbours": [
+        79,
+        129,
+        135,
+        146,
+        163
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 51,
+      "name": "Thistleford",
+      "seatTile": 124392,
+      "tileCount": 603,
+      "neighbours": [
+        3,
+        109,
+        114
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 52,
+      "name": "Thornmoor",
+      "seatTile": 132558,
+      "tileCount": 416,
+      "neighbours": [
+        96,
+        117,
+        142
+      ],
+      "coastal": true,
+      "seaLinks": [
+        131
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 53,
+      "name": "Peatmoor",
+      "seatTile": 52335,
+      "tileCount": 799,
+      "neighbours": [
+        0,
+        72,
+        93,
+        133
+      ],
+      "coastal": true,
+      "seaLinks": [
+        56
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 54,
+      "name": "Longwold",
+      "seatTile": 136817,
+      "tileCount": 656,
+      "neighbours": [
+        28,
+        64,
+        89,
+        114,
+        121
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 55,
+      "name": "Hallowwold",
+      "seatTile": 24561,
+      "tileCount": 433,
+      "neighbours": [
+        119,
+        155,
+        161
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 56,
+      "name": "Blackbeck",
+      "seatTile": 32746,
+      "tileCount": 464,
+      "neighbours": [
+        72,
+        136
+      ],
+      "coastal": true,
+      "seaLinks": [
+        53
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 57,
+      "name": "Wyndbeck",
+      "seatTile": 91634,
+      "tileCount": 752,
+      "neighbours": [
+        21,
+        101,
+        108,
+        139,
+        153
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 58,
+      "name": "Ridgebeck",
+      "seatTile": 66527,
+      "tileCount": 662,
+      "neighbours": [
+        31,
+        94,
+        110,
+        127,
+        158,
+        159
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 59,
+      "name": "Oldmere",
+      "seatTile": 159874,
+      "tileCount": 126,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        23
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 60,
+      "name": "Kilnmere",
+      "seatTile": 28804,
+      "tileCount": 508,
+      "neighbours": [
+        106,
+        116,
+        130,
+        138
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 61,
+      "name": "Eldergate",
+      "seatTile": 56613,
+      "tileCount": 780,
+      "neighbours": [
+        27,
+        47,
+        97,
+        105,
+        115,
+        147
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 62,
+      "name": "Briargate",
+      "seatTile": 81231,
+      "tileCount": 842,
+      "neighbours": [
+        0,
+        26,
+        44,
+        68,
+        93,
+        111
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 63,
+      "name": "Southgate",
+      "seatTile": 95370,
+      "tileCount": 688,
+      "neighbours": [
+        30,
+        81,
+        122,
+        126,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 64,
+      "name": "Sablehollow",
+      "seatTile": 144062,
+      "tileCount": 687,
+      "neighbours": [
+        28,
+        54,
+        121,
+        166
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 65,
+      "name": "Misthollow",
+      "seatTile": 50977,
+      "tileCount": 698,
+      "neighbours": [
+        27,
+        48,
+        106,
+        128,
+        147,
+        162
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 66,
+      "name": "Harrowbury",
+      "seatTile": 92532,
+      "tileCount": 672,
+      "neighbours": [
+        26,
+        87,
+        111,
+        124,
+        141,
+        148
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 67,
+      "name": "Emberbury",
+      "seatTile": 114138,
+      "tileCount": 721,
+      "neighbours": [
+        8,
+        20,
+        28,
+        84,
+        89
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 68,
+      "name": "Tanglebury",
+      "seatTile": 96210,
+      "tileCount": 801,
+      "neighbours": [
+        14,
+        26,
+        44,
+        62,
+        99,
+        139
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 69,
+      "name": "Stormdale",
+      "seatTile": 39322,
+      "tileCount": 488,
+      "neighbours": [
+        125,
+        164
+      ],
+      "coastal": true,
+      "seaLinks": [
+        34,
+        137
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 70,
+      "name": "Otterdale",
+      "seatTile": 138274,
+      "tileCount": 445,
+      "neighbours": [
+        1,
+        29,
+        96,
+        142,
+        165
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 71,
+      "name": "Larkholt",
+      "seatTile": 135519,
+      "tileCount": 261,
+      "neighbours": [
+        9,
+        157
+      ],
+      "coastal": true,
+      "seaLinks": [
+        151
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 72,
+      "name": "Goldholt",
+      "seatTile": 46173,
+      "tileCount": 782,
+      "neighbours": [
+        0,
+        53,
+        56,
+        80,
+        100
+      ],
+      "coastal": true,
+      "seaLinks": [
+        136
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 73,
+      "name": "Bramwick",
+      "seatTile": 68951,
+      "tileCount": 720,
+      "neighbours": [
+        21,
+        37,
+        47,
+        105,
+        108,
+        123
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 74,
+      "name": "Wolfwick",
+      "seatTile": 59448,
+      "tileCount": 511,
+      "neighbours": [
+        12,
+        34,
+        120,
+        125
+      ],
+      "coastal": true,
+      "seaLinks": [
+        144
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 75,
+      "name": "Reedwick",
+      "seatTile": 16276,
+      "tileCount": 609,
+      "neighbours": [
+        36,
+        98,
+        155,
+        161
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 76,
+      "name": "Oakenstead",
+      "seatTile": 2541,
+      "tileCount": 291,
+      "neighbours": [
+        2,
+        92,
+        156
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 77,
+      "name": "Kestrelstead",
+      "seatTile": 26901,
+      "tileCount": 376,
+      "neighbours": [
+        19,
+        137,
+        164
+      ],
+      "coastal": true,
+      "seaLinks": [
+        143
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 78,
+      "name": "Duncombe",
+      "seatTile": 6945,
+      "tileCount": 646,
+      "neighbours": [
+        11,
+        36,
+        90
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 79,
+      "name": "Bellcombe",
+      "seatTile": 113907,
+      "tileCount": 703,
+      "neighbours": [
+        33,
+        49,
+        50,
+        129,
+        135,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 80,
+      "name": "Slatecombe",
+      "seatTile": 48274,
+      "tileCount": 813,
+      "neighbours": [
+        18,
+        37,
+        72,
+        100,
+        123
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 81,
+      "name": "Rookthorpe",
+      "seatTile": 79885,
+      "tileCount": 812,
+      "neighbours": [
+        6,
+        30,
+        48,
+        63,
+        122,
+        159,
+        162
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 82,
+      "name": "Marlthorpe",
+      "seatTile": 157631,
+      "tileCount": 308,
+      "neighbours": [
+        5,
+        160
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 83,
+      "name": "Greenmarsh",
+      "seatTile": 87841,
+      "tileCount": 522,
+      "neighbours": [
+        8,
+        25,
+        46,
+        141,
+        144
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 84,
+      "name": "Duskmarsh",
+      "seatTile": 120872,
+      "tileCount": 778,
+      "neighbours": [
+        8,
+        28,
+        43,
+        67,
+        166
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 85,
+      "name": "Swanmarsh",
+      "seatTile": 90656,
+      "tileCount": 803,
+      "neighbours": [
+        21,
+        33,
+        47,
+        49,
+        101,
+        115
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 86,
+      "name": "Stonebrook",
+      "seatTile": 92328,
+      "tileCount": 643,
+      "neighbours": [
+        10,
+        30,
+        39,
+        158
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 87,
+      "name": "Orchardbrook",
+      "seatTile": 103895,
+      "tileCount": 675,
+      "neighbours": [
+        26,
+        43,
+        66,
+        99,
+        148
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 88,
+      "name": "Kingsridge",
+      "seatTile": 109676,
+      "tileCount": 370,
+      "neighbours": [
+        14,
+        41,
+        140
+      ],
+      "coastal": true,
+      "seaLinks": [
+        139
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 89,
+      "name": "Glenridge",
+      "seatTile": 123923,
+      "tileCount": 583,
+      "neighbours": [
+        20,
+        28,
+        54,
+        67,
+        114
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 90,
+      "name": "Ashfell",
+      "seatTile": 13116,
+      "tileCount": 484,
+      "neighbours": [
+        11,
+        78
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 91,
+      "name": "Whitefell",
+      "seatTile": 49582,
+      "tileCount": 326,
+      "neighbours": [
+        4,
+        143,
+        145
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 92,
+      "name": "Ramfell",
+      "seatTile": 1991,
+      "tileCount": 227,
+      "neighbours": [
+        15,
+        76
+      ],
+      "coastal": true,
+      "seaLinks": [
+        130
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 93,
+      "name": "Northhaven",
+      "seatTile": 67805,
+      "tileCount": 698,
+      "neighbours": [
+        0,
+        32,
+        53,
+        62,
+        111,
+        133
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 94,
+      "name": "Hollyhaven",
+      "seatTile": 51559,
+      "tileCount": 634,
+      "neighbours": [
+        16,
+        31,
+        58,
+        127,
+        128,
+        132
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 95,
+      "name": "Cranchurch",
+      "seatTile": 42303,
+      "tileCount": 549,
+      "neighbours": [
+        31,
+        45,
+        132
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 96,
+      "name": "Barrowchurch",
+      "seatTile": 128456,
+      "tileCount": 411,
+      "neighbours": [
+        29,
+        52,
+        70,
+        142
+      ],
+      "coastal": true,
+      "seaLinks": [
+        131
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 97,
+      "name": "Shawchurch",
+      "seatTile": 45245,
+      "tileCount": 681,
+      "neighbours": [
+        18,
+        27,
+        61,
+        105
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 98,
+      "name": "Redford",
+      "seatTile": 4937,
+      "tileCount": 525,
+      "neighbours": [
+        7,
+        36,
+        75,
+        155
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 99,
+      "name": "Mallowford",
+      "seatTile": 103925,
+      "tileCount": 607,
+      "neighbours": [
+        26,
+        68,
+        87
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 100,
+      "name": "Graymoor",
+      "seatTile": 57022,
+      "tileCount": 744,
+      "neighbours": [
+        0,
+        37,
+        72,
+        80,
+        104
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 101,
+      "name": "Deepmoor",
+      "seatTile": 100433,
+      "tileCount": 833,
+      "neighbours": [
+        21,
+        49,
+        57,
+        85
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 102,
+      "name": "Stillmoor",
+      "seatTile": 7050,
+      "tileCount": 446,
+      "neighbours": [
+        7,
+        119
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 103,
+      "name": "Silverwold",
+      "seatTile": 29369,
+      "tileCount": 638,
+      "neighbours": [
+        16,
+        42,
+        45,
+        132,
+        138,
+        156
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 104,
+      "name": "Norwold",
+      "seatTile": 71984,
+      "tileCount": 685,
+      "neighbours": [
+        0,
+        37,
+        44,
+        100,
+        153
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 105,
+      "name": "Ironbeck",
+      "seatTile": 59166,
+      "tileCount": 717,
+      "neighbours": [
+        18,
+        47,
+        61,
+        73,
+        97,
+        123
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 106,
+      "name": "Frostbeck",
+      "seatTile": 40155,
+      "tileCount": 708,
+      "neighbours": [
+        16,
+        27,
+        60,
+        65,
+        116,
+        128,
+        138
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 107,
+      "name": "Torbeck",
+      "seatTile": 155470,
+      "tileCount": 472,
+      "neighbours": [
+        13,
+        38
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 108,
+      "name": "Westmere",
+      "seatTile": 77186,
+      "tileCount": 670,
+      "neighbours": [
+        21,
+        37,
+        57,
+        73,
+        153
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 109,
+      "name": "Quarrymere",
+      "seatTile": 112527,
+      "tileCount": 615,
+      "neighbours": [
+        20,
+        51
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 110,
+      "name": "Millgate",
+      "seatTile": 69648,
+      "tileCount": 628,
+      "neighbours": [
+        10,
+        31,
+        58,
+        158
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 111,
+      "name": "Hearthgate",
+      "seatTile": 81716,
+      "tileCount": 640,
+      "neighbours": [
+        26,
+        32,
+        62,
+        66,
+        93,
+        124
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 112,
+      "name": "Caldhollow",
+      "seatTile": 151396,
+      "tileCount": 317,
+      "neighbours": [
+        5,
+        38,
+        154
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 113,
+      "name": "Abbothollow",
+      "seatTile": 66725,
+      "tileCount": 562,
+      "neighbours": [
+        32,
+        46,
+        124,
+        133
+      ],
+      "coastal": true,
+      "seaLinks": [
+        12
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 114,
+      "name": "Salthollow",
+      "seatTile": 129056,
+      "tileCount": 682,
+      "neighbours": [
+        3,
+        20,
+        51,
+        54,
+        89,
+        121
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 115,
+      "name": "Ravenbury",
+      "seatTile": 79839,
+      "tileCount": 765,
+      "neighbours": [
+        6,
+        33,
+        47,
+        61,
+        85,
+        122,
+        147
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 116,
+      "name": "Loambury",
+      "seatTile": 29295,
+      "tileCount": 691,
+      "neighbours": [
+        27,
+        60,
+        106
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 117,
+      "name": "Foxdale",
+      "seatTile": 142878,
+      "tileCount": 398,
+      "neighbours": [
+        1,
+        52,
+        142
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 118,
+      "name": "Copperdale",
+      "seatTile": 116340,
+      "tileCount": 151,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        14,
+        40
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 119,
+      "name": "Starndale",
+      "seatTile": 18899,
+      "tileCount": 419,
+      "neighbours": [
+        7,
+        55,
+        102,
+        155
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 120,
+      "name": "Sheepholt",
+      "seatTile": 63550,
+      "tileCount": 292,
+      "neighbours": [
+        34,
+        74
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 121,
+      "name": "Nettleholt",
+      "seatTile": 147124,
+      "tileCount": 687,
+      "neighbours": [
+        3,
+        54,
+        64,
+        114
+      ],
+      "coastal": true,
+      "seaLinks": [
+        35
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 122,
+      "name": "Highwick",
+      "seatTile": 89668,
+      "tileCount": 747,
+      "neighbours": [
+        6,
+        33,
+        63,
+        81,
+        115,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 123,
+      "name": "Fenwick",
+      "seatTile": 57584,
+      "tileCount": 707,
+      "neighbours": [
+        18,
+        37,
+        73,
+        80,
+        105
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 124,
+      "name": "Timberwick",
+      "seatTile": 79625,
+      "tileCount": 612,
+      "neighbours": [
+        32,
+        46,
+        66,
+        111,
+        113,
+        141
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 125,
+      "name": "Understead",
+      "seatTile": 48102,
+      "tileCount": 595,
+      "neighbours": [
+        12,
+        34,
+        69,
+        74
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 126,
+      "name": "Pennystead",
+      "seatTile": 104675,
+      "tileCount": 599,
+      "neighbours": [
+        17,
+        30,
+        39,
+        63,
+        131,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 127,
+      "name": "Marchcombe",
+      "seatTile": 60830,
+      "tileCount": 594,
+      "neighbours": [
+        48,
+        58,
+        94,
+        128,
+        159
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 128,
+      "name": "Hartcombe",
+      "seatTile": 51008,
+      "tileCount": 650,
+      "neighbours": [
+        16,
+        48,
+        65,
+        94,
+        106,
+        127
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 129,
+      "name": "Brackthorpe",
+      "seatTile": 122702,
+      "tileCount": 604,
+      "neighbours": [
+        17,
+        50,
+        79,
+        152
+      ],
+      "coastal": true,
+      "seaLinks": [
+        146
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 130,
+      "name": "Yarrowthorpe",
+      "seatTile": 14880,
+      "tileCount": 671,
+      "neighbours": [
+        42,
+        60,
+        138
+      ],
+      "coastal": true,
+      "seaLinks": [
+        15,
+        92,
+        150
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 131,
+      "name": "Rushthorpe",
+      "seatTile": 120167,
+      "tileCount": 759,
+      "neighbours": [
+        17,
+        39,
+        126
+      ],
+      "coastal": true,
+      "seaLinks": [
+        52,
+        96
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 132,
+      "name": "Pinemarsh",
+      "seatTile": 40734,
+      "tileCount": 553,
+      "neighbours": [
+        16,
+        31,
+        45,
+        94,
+        95,
+        103
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 133,
+      "name": "Lindenmarsh",
+      "seatTile": 56437,
+      "tileCount": 666,
+      "neighbours": [
+        32,
+        53,
+        93,
+        113
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 134,
+      "name": "Fairbrook",
+      "seatTile": 160058,
+      "tileCount": 111,
+      "neighbours": [
+        13,
+        35
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 135,
+      "name": "Coldbrook",
+      "seatTile": 123181,
+      "tileCount": 515,
+      "neighbours": [
+        49,
+        50,
+        79,
+        163
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 136,
+      "name": "Stagbrook",
+      "seatTile": 26566,
+      "tileCount": 298,
+      "neighbours": [
+        56
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24,
+        72
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 137,
+      "name": "Sandridge",
+      "seatTile": 24863,
+      "tileCount": 329,
+      "neighbours": [
+        19,
+        77,
+        164
+      ],
+      "coastal": true,
+      "seaLinks": [
+        69
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 138,
+      "name": "Moorridge",
+      "seatTile": 29342,
+      "tileCount": 606,
+      "neighbours": [
+        16,
+        42,
+        60,
+        103,
+        106,
+        130
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 139,
+      "name": "Hawkfell",
+      "seatTile": 94178,
+      "tileCount": 689,
+      "neighbours": [
+        14,
+        44,
+        57,
+        68,
+        153
+      ],
+      "coastal": true,
+      "seaLinks": [
+        88
+      ],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 140,
+      "name": "Fallowfell",
+      "seatTile": 116897,
+      "tileCount": 321,
+      "neighbours": [
+        14,
+        41,
+        88
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 141,
+      "name": "Thistlefell",
+      "seatTile": 90442,
+      "tileCount": 606,
+      "neighbours": [
+        8,
+        46,
+        66,
+        83,
+        124,
+        148
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 142,
+      "name": "Thornhaven",
+      "seatTile": 137220,
+      "tileCount": 368,
+      "neighbours": [
+        1,
+        52,
+        70,
+        96,
+        117
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 143,
+      "name": "Peathaven",
+      "seatTile": 40812,
+      "tileCount": 391,
+      "neighbours": [
+        4,
+        91
+      ],
+      "coastal": true,
+      "seaLinks": [
+        77,
+        164
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 144,
+      "name": "Longchurch",
+      "seatTile": 77514,
+      "tileCount": 419,
+      "neighbours": [
+        25,
+        46,
+        83
+      ],
+      "coastal": true,
+      "seaLinks": [
+        74
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 145,
+      "name": "Hallowchurch",
+      "seatTile": 53691,
+      "tileCount": 312,
+      "neighbours": [
+        4,
+        91
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 146,
+      "name": "Blackford",
+      "seatTile": 139211,
+      "tileCount": 322,
+      "neighbours": [
+        23,
+        50,
+        163
+      ],
+      "coastal": true,
+      "seaLinks": [
+        129
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 147,
+      "name": "Wyndford",
+      "seatTile": 60245,
+      "tileCount": 630,
+      "neighbours": [
+        6,
+        27,
+        61,
+        65,
+        115,
+        162
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 148,
+      "name": "Ridgeford",
+      "seatTile": 103867,
+      "tileCount": 614,
+      "neighbours": [
+        8,
+        43,
+        66,
+        87,
+        141
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 149,
+      "name": "Oldmoor",
+      "seatTile": 18049,
+      "tileCount": 530,
+      "neighbours": [
+        2,
+        45,
+        156
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 150,
+      "name": "Kilnmoor",
+      "seatTile": 2464,
+      "tileCount": 167,
+      "neighbours": [
+        15
+      ],
+      "coastal": true,
+      "seaLinks": [
+        130
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 151,
+      "name": "Elderwold",
+      "seatTile": 145820,
+      "tileCount": 230,
+      "neighbours": [
+        22
+      ],
+      "coastal": true,
+      "seaLinks": [
+        71
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 152,
+      "name": "Briarwold",
+      "seatTile": 105672,
+      "tileCount": 726,
+      "neighbours": [
+        17,
+        33,
+        63,
+        79,
+        122,
+        126,
+        129
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 153,
+      "name": "Southwold",
+      "seatTile": 82322,
+      "tileCount": 673,
+      "neighbours": [
+        37,
+        44,
+        57,
+        104,
+        108,
+        139
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 154,
+      "name": "Sablebeck",
+      "seatTile": 157581,
+      "tileCount": 333,
+      "neighbours": [
+        5,
+        38,
+        112
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 155,
+      "name": "Mistbeck",
+      "seatTile": 13205,
+      "tileCount": 449,
+      "neighbours": [
+        7,
+        55,
+        75,
+        98,
+        119,
+        161
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 156,
+      "name": "Harrowmere",
+      "seatTile": 14929,
+      "tileCount": 633,
+      "neighbours": [
+        2,
+        42,
+        45,
+        76,
+        103,
+        149
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 157,
+      "name": "Embermere",
+      "seatTile": 124675,
+      "tileCount": 384,
+      "neighbours": [
+        9,
+        41,
+        71
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 158,
+      "name": "Tanglemere",
+      "seatTile": 79423,
+      "tileCount": 671,
+      "neighbours": [
+        10,
+        30,
+        58,
+        86,
+        110,
+        159
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 159,
+      "name": "Stormgate",
+      "seatTile": 74238,
+      "tileCount": 661,
+      "neighbours": [
+        30,
+        48,
+        58,
+        81,
+        127,
+        158
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 160,
+      "name": "Ottergate",
+      "seatTile": 150402,
+      "tileCount": 323,
+      "neighbours": [
+        5,
+        82
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 161,
+      "name": "Larkhollow",
+      "seatTile": 28156,
+      "tileCount": 479,
+      "neighbours": [
+        55,
+        75,
+        155
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 162,
+      "name": "Goldhollow",
+      "seatTile": 64398,
+      "tileCount": 571,
+      "neighbours": [
+        6,
+        48,
+        65,
+        81,
+        147
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 163,
+      "name": "Brambury",
+      "seatTile": 137644,
+      "tileCount": 314,
+      "neighbours": [
+        23,
+        50,
+        135,
+        146
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 164,
+      "name": "Wolfbury",
+      "seatTile": 34142,
+      "tileCount": 463,
+      "neighbours": [
+        69,
+        77,
+        137
+      ],
+      "coastal": true,
+      "seaLinks": [
+        143
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 165,
+      "name": "Reedbury",
+      "seatTile": 147049,
+      "tileCount": 357,
+      "neighbours": [
+        1,
+        70
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 166,
+      "name": "Oakendale",
+      "seatTile": 136343,
+      "tileCount": 545,
+      "neighbours": [
+        28,
+        64,
+        84
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    }
+  ],
+  "seaCrossings": [
+    {
+      "a": 24,
+      "b": 161,
+      "fromTile": 32791,
+      "toTile": 31761
+    },
+    {
+      "a": 40,
+      "b": 118,
+      "fromTile": 122534,
+      "toTile": 120986
+    },
+    {
+      "a": 71,
+      "b": 151,
+      "fromTile": 141188,
+      "toTile": 141185
+    },
+    {
+      "a": 35,
+      "b": 121,
+      "fromTile": 156415,
+      "toTile": 154867
+    },
+    {
+      "a": 96,
+      "b": 131,
+      "fromTile": 123290,
+      "toTile": 122255
+    },
+    {
+      "a": 88,
+      "b": 139,
+      "fromTile": 101931,
+      "toTile": 99868
+    },
+    {
+      "a": 52,
+      "b": 131,
+      "fromTile": 127911,
+      "toTile": 125846
+    },
+    {
+      "a": 24,
+      "b": 136,
+      "fromTile": 32255,
+      "toTile": 30187
+    },
+    {
+      "a": 34,
+      "b": 69,
+      "fromTile": 47048,
+      "toTile": 44988
+    },
+    {
+      "a": 12,
+      "b": 113,
+      "fromTile": 60004,
+      "toTile": 62072
+    },
+    {
+      "a": 129,
+      "b": 146,
+      "fromTile": 128893,
+      "toTile": 131469
+    },
+    {
+      "a": 24,
+      "b": 80,
+      "fromTile": 37945,
+      "toTile": 41044
+    },
+    {
+      "a": 69,
+      "b": 137,
+      "fromTile": 31578,
+      "toTile": 28993
+    },
+    {
+      "a": 15,
+      "b": 130,
+      "fromTile": 6100,
+      "toTile": 9715
+    },
+    {
+      "a": 92,
+      "b": 130,
+      "fromTile": 5078,
+      "toTile": 9207
+    },
+    {
+      "a": 72,
+      "b": 136,
+      "fromTile": 36886,
+      "toTile": 32243
+    },
+    {
+      "a": 77,
+      "b": 143,
+      "fromTile": 34637,
+      "toTile": 38760
+    },
+    {
+      "a": 130,
+      "b": 150,
+      "fromTile": 11249,
+      "toTile": 7115
+    },
+    {
+      "a": 143,
+      "b": 164,
+      "fromTile": 39795,
+      "toTile": 36707
+    },
+    {
+      "a": 12,
+      "b": 46,
+      "fromTile": 63090,
+      "toTile": 68254
+    },
+    {
+      "a": 53,
+      "b": 56,
+      "fromTile": 45119,
+      "toTile": 42032
+    },
+    {
+      "a": 74,
+      "b": 144,
+      "fromTile": 64093,
+      "toTile": 69769
+    },
+    {
+      "a": 59,
+      "b": 23,
+      "fromTile": 157280,
+      "toTile": 152113
+    },
+    {
+      "a": 118,
+      "b": 14,
+      "fromTile": 111700,
+      "toTile": 109132
+    }
+  ],
+  "mountainPasses": [
+    {
+      "a": 160,
+      "b": 40
+    },
+    {
+      "a": 90,
+      "b": 136
+    }
+  ],
+  "generatedAt": "2026-10-26T22:02:04.432Z"
+}

@@ -4,7 +4,7 @@ import { PseudoRandom } from '../PseudoRandom';
 import type { Army } from './Armies';
 import { buildingsAvailableIn } from './Buildings';
 import { countyTravelTicks } from './CountyPath';
-import { MONUMENTS } from './Monuments';
+import { MONUMENTS, type Monument } from './Monuments';
 import {
   CASTLE_BUILD_COST,
   nextTier,
@@ -14,13 +14,18 @@ import {
   UNCLAIMED,
   WORKER_GOLD_COST,
   WORKER_POPULATION_COST,
+  UPGRADE_FULLNESS,
+  upgradeCost,
+  SettlementTier,
+  tierAtLeast,
 } from './Realm';
-import { levyAvailable } from './RealmEconomy';
+import { ARMY_UPKEEP_PER_MAN, ARMY_UPKEEP_SCALE_MEN, assessRealm, levyAvailable } from './RealmEconomy';
 import type { RealmSimulation } from './RealmSimulation';
 import { ColonistRole } from './Settlers';
-import { ERA_ORDER, techsOf, unitUnlocked } from './Technology';
+import { CORONATION_GOLD } from './Victory';
+import { supplyLimit } from './Supply';
 import { TICKS_PER_TURN } from './Turns';
-import { marchMultiplier, UnitType, type Composition } from './UnitTypes';
+import { marchMultiplier, unitAvailableAt, UnitType, type Composition } from './UnitTypes';
 
 /** Men a kingdom wants standing before it starts a war of its own. */
 const WAR_READY_MEN = 260;
@@ -40,6 +45,38 @@ const ATTACK_MARGIN = 1.25;
 
 /** How much of the threat a defence tries to bring, so relief actually relieves. */
 const RELIEF_MARGIN = 1.15;
+
+/** A host fighting an enemy more than twice its strength pulls back rather than being ground away. */
+const RETREAT_BELOW = 0.5;
+
+/** The share of its taxes a ruler is willing to spend keeping men under arms. */
+const UPKEEP_SHARE = 0.5;
+
+/** A ruler would spend its whole treasury on upkeep over this many ticks: two years. */
+const TREASURY_DRAW_TICKS = 24 * TICKS_PER_TURN;
+
+/** The most men whose upkeep (see `armyUpkeep`) comes to `goldPerTick`. */
+function sustainableMen(goldPerTick: number): number {
+  // armyUpkeep(n) = b·n·(1 + n/S) = goldPerTick, solved for n.
+  const b = ARMY_UPKEEP_PER_MAN;
+  const a = b / ARMY_UPKEEP_SCALE_MEN;
+  return (-b + Math.sqrt(b * b + 4 * a * Math.max(0, goldPerTick))) / (2 * a);
+}
+
+/** How much further a levy will form up to be in a settlement that can muster horse: two months' march. */
+const MUSTER_DETOUR_TICKS = 2 * TICKS_PER_TURN;
+
+/** How much of a crown about to win the age a ruler must match in the field to join the war on it. */
+const STOP_THE_LEADER_MARGIN = 0.6;
+
+/**
+ * Extra worth of the city where a crown about to win is preparing its
+ * coronation — enough to outweigh any other objective and the longest march.
+ */
+const CORONATION_TARGET_BONUS = 100;
+
+/** How far into open, unclaimed country a ruler will send settlers: four months' walk. Its own land, any distance. */
+const SETTLING_REACH_TICKS = 4 * TICKS_PER_TURN;
 
 /** A county more than this many turns' march away, at the host's own pace, is not this army's problem. */
 const REACH_TURNS = 7;
@@ -83,6 +120,9 @@ function destinationOf(army: Army): number {
  * however good its attacks are.
  */
 export class RealmAI {
+  /** Where this ruler means to raise walls next — the Worker standing (or training) there is kept for it. */
+  private wallSite: number | undefined;
+
   readonly playerId: PlayerId;
   private readonly personality: Personality;
   private readonly rng: PseudoRandom;
@@ -105,7 +145,7 @@ export class RealmAI {
     if (!kingdom || kingdom.countyCount === 0) return;
 
     this.develop(sim, kingdom.gold);
-    this.research(sim);
+    this.crown(sim);
     this.negotiate(sim);
     this.muster(sim, kingdom.gold);
     this.buildWonder(sim, kingdom.id);
@@ -115,52 +155,32 @@ export class RealmAI {
   /**
    * A wonder is worth starting once the treasury can afford one with real
    * room to spare — settling, walling and keeping an army fed all come
-   * first, the same priority a player would give them. Cheapest reachable
-   * wonder first: ambition scaled to what's actually been built up, not a
-   * fixed target every crown chases regardless of how it's doing.
+   * first, the same priority a player would give them. Cheapest wonder its
+   * settlements are big enough for first: ambition scaled to what's actually
+   * been built up, not a fixed target every crown chases regardless.
    */
   private buildWonder(sim: RealmSimulation, playerId: PlayerId): void {
     const kingdom = sim.state.kingdoms.get(playerId);
     if (!kingdom || sim.hasMonumentInProgress(playerId)) return;
+    if (this.savingForCoronation(sim, kingdom.gold)) return;
 
-    const eraIndex = ERA_ORDER.indexOf(kingdom.era);
+    const sites = [...sim.state.countiesOf(playerId)].filter((id) => {
+      const county = sim.state.county(id);
+      return county?.settlement && !county.monumentBuilt && !sim.isBesieged(id);
+    });
+    const siteFor = (monument: Monument) =>
+      sites.find((id) => tierAtLeast(sim.state.county(id)?.settlement?.tier, monument.tier));
     const candidates = MONUMENTS.filter(
       (monument) =>
-        ERA_ORDER.indexOf(monument.era) <= eraIndex &&
-        !sim.state.monumentsBuilt.has(monument.id) &&
-        !kingdom.builtMonuments.has(monument.id),
+        !sim.state.monumentsBuilt.has(monument.id) && !kingdom.builtMonuments.has(monument.id) && siteFor(monument) !== undefined,
     );
     if (candidates.length === 0) return;
 
     const target = candidates.reduce((a, b) => (a.goldCost <= b.goldCost ? a : b));
     // A real surplus, not the whole vault — a wonder must never be the thing
     // that leaves a kingdom unable to answer a war the moment one starts.
-    if (kingdom.gold < target.goldCost * 1.4 || kingdom.resources.research < target.researchCost) return;
-
-    const seat = [...sim.state.countiesOf(playerId)].find((id) => sim.state.county(id)?.settlement);
-    if (seat === undefined) return;
-    sim.buildMonument(playerId, seat, target.id);
-  }
-
-  /**
-   * Always aiming at something — a ruler that lets Research pile up unspent
-   * is a ruler standing still while its neighbors move through the eras.
-   * Half the time it goes for whatever unlocks a new unit type outright
-   * (Cavalry, then Siege Engines), which is the single biggest thing a tech
-   * can do for an army; the rest of the time it's simply the cheapest tech
-   * left in the era, so the era itself turns over as fast as it can.
-   */
-  private research(sim: RealmSimulation): void {
-    const kingdom = sim.state.kingdoms.get(this.playerId);
-    if (!kingdom || kingdom.currentResearch) return;
-
-    const available = techsOf(kingdom.era).filter((tech) => !kingdom.researchedTechs.has(tech.id));
-    if (available.length === 0) return;
-
-    const unlock = available.find((tech) => tech.effects.some((effect) => effect.kind === 'unlockUnit'));
-    const cheapest = available.reduce((a, b) => (a.cost <= b.cost ? a : b));
-    const target = unlock && this.rng.next() < 0.5 ? unlock : cheapest;
-    sim.selectResearch(this.playerId, target.id);
+    if (kingdom.gold < target.goldCost * 1.4) return;
+    sim.buildMonument(playerId, siteFor(target)!, target.id);
   }
 
   // --- Peace ------------------------------------------------------------
@@ -175,21 +195,15 @@ export class RealmAI {
     // there already are (`settlerTrainTicks`), and the realm shouldn't just
     // sit idle for all of it — see `fortify`'s own boolean return for why
     // this doesn't simply claim the whole turn regardless.
+    // A realm's first Town and first City come before anything else: they
+    // are what let it muster Cavalry and Catapults at all (`unitAvailableAt`).
+    const firstOf = this.firstTierWanted(sim);
+    if (firstOf && this.upgradeOne(sim, held, gold, firstOf)) return;
+
     if (this.settle(sim, held, gold)) return;
 
     // A settlement that has outgrown its walls is worth raising up.
-    for (const id of held) {
-      const settlement = sim.state.county(id)?.settlement;
-      if (!settlement) continue;
-      const target = nextTier(settlement.tier);
-      if (!target) continue;
-
-      const full = settlement.population >= TIERS[settlement.tier].populationCap * 0.75;
-      if (full && gold >= TIERS[target].upgradeCost) {
-        sim.upgradeSettlement(this.playerId, id);
-        return;
-      }
-    }
+    if (this.upgradeOne(sim, held, gold)) return;
 
     // Walls come before polish: a castle is survival, an improvement is a
     // standing return that can wait one more cycle to start collecting.
@@ -197,14 +211,83 @@ export class RealmAI {
     this.improveSettlements(sim, held, gold);
   }
 
-  /** Walks a settler onto the nearest empty county and founds a village there, training one first if there's none to send. */
-  private settle(sim: RealmSimulation, held: number[], gold: number): boolean {
-    const empty = held.filter((id) => !sim.state.county(id)?.settlement);
-    if (empty.length === 0) return false;
+  /**
+   * With a City and the gold, and nobody else's coronation under way, a
+   * ruler begins its own at once — it is the surest road to winning the
+   * land, and it costs mostly time.
+   */
+  private crown(sim: RealmSimulation): void {
+    const kingdom = sim.state.kingdoms.get(this.playerId);
+    if (!kingdom || !sim.coronationOpenTo(this.playerId) || kingdom.gold < CORONATION_GOLD) return;
+    const city = [...sim.state.countiesOf(this.playerId)]
+      .filter((id) => sim.state.county(id)?.settlement?.tier === SettlementTier.City && !sim.isBesieged(id))
+      .sort((a, b) => (sim.state.county(b)!.settlement!.population - sim.state.county(a)!.settlement!.population))[0];
+    if (city !== undefined) sim.beginCoronation(this.playerId, city);
+  }
 
+  /** Whether a ruler with a City, free to begin a coronation, is saving its gold for one. */
+  private savingForCoronation(sim: RealmSimulation, gold: number): boolean {
+    if (!sim.coronationOpenTo(this.playerId) || gold >= CORONATION_GOLD) return false;
+    return sim.state.settlementsAtLeast(this.playerId, SettlementTier.City) > 0;
+  }
+
+  /** The tier this realm has none of yet — its first Town, then its first City. */
+  private firstTierWanted(sim: RealmSimulation): SettlementTier | undefined {
+    if (sim.state.settlementsAtLeast(this.playerId, SettlementTier.Town) === 0) return SettlementTier.Town;
+    if (sim.state.settlementsAtLeast(this.playerId, SettlementTier.City) === 0) return SettlementTier.City;
+    return undefined;
+  }
+
+  /**
+   * Whether the treasury is being saved for that first Town or City: a
+   * settlement is full enough to raise, and only the gold is missing.
+   */
+  private savingForFirstTier(sim: RealmSimulation, gold: number): boolean {
+    const wanted = this.firstTierWanted(sim);
+    if (!wanted) return false;
+    const cost = upgradeCost(wanted, 0);
+    if (gold >= cost) return false;
+    return [...sim.state.countiesOf(this.playerId)].some((id) => {
+      const settlement = sim.state.county(id)?.settlement;
+      return (
+        settlement !== undefined &&
+        nextTier(settlement.tier) === wanted &&
+        !sim.hasUpgradeInProgress(id) &&
+        settlement.population >= TIERS[settlement.tier].populationCap * UPGRADE_FULLNESS
+      );
+    });
+  }
+
+  /**
+   * Raises one full settlement a tier — to `only` that tier, if given —
+   * when the treasury can pay for it. Whether one was started.
+   */
+  private upgradeOne(sim: RealmSimulation, held: number[], gold: number, only?: SettlementTier): boolean {
+    if (held.some((id) => sim.hasUpgradeInProgress(id) && only !== undefined)) return false;
+    for (const id of held) {
+      const settlement = sim.state.county(id)?.settlement;
+      if (!settlement) continue;
+      const target = nextTier(settlement.tier);
+      if (!target || (only !== undefined && target !== only) || sim.hasUpgradeInProgress(id)) continue;
+
+      const full = settlement.population >= TIERS[settlement.tier].populationCap * UPGRADE_FULLNESS;
+      if (full && gold >= upgradeCost(target, sim.state.settlementsAtLeast(this.playerId, target))) {
+        return sim.upgradeSettlement(this.playerId, id) === undefined;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Sends a settler to the nearest place a village may go — land of our own
+   * or open country nobody holds, with open land between it and every other
+   * settlement — and founds one there, training a settler first if there's
+   * none to send and somewhere worth sending it.
+   */
+  private settle(sim: RealmSimulation, held: number[], gold: number): boolean {
     const settlers = sim.settlers.of(this.playerId).filter((s) => s.role === ColonistRole.Settler);
 
-    const arrived = settlers.find((s) => s.marchingTo === undefined && empty.includes(s.countyId));
+    const arrived = settlers.find((s) => s.marchingTo === undefined && this.canSettle(sim, s.countyId));
     if (arrived) {
       sim.foundVillage(this.playerId, arrived.countyId);
       return true;
@@ -214,19 +297,51 @@ export class RealmAI {
     if (idle) {
       // An enemy host anywhere on the road stops colonists where it stands,
       // so only send them where the way is clear.
-      const reachable = empty.filter((id) => this.roadIsClear(sim, idle.countyId, id));
-      if (reachable.length === 0) return false;
-      sim.moveSettler(this.playerId, idle.id, reachable[this.rng.nextInt(0, reachable.length)]);
+      const site = this.settlingSites(sim, idle.countyId).find((id) => this.roadIsClear(sim, idle.countyId, id));
+      if (site === undefined) return false;
+      sim.moveSettler(this.playerId, idle.id, site);
       return true;
     }
 
-    const settled = held.find((id) => (sim.state.county(id)?.settlement?.population ?? 0) >= SETTLER_POPULATION_COST);
     const training = sim.settlerTraining.all().some((t) => t.ownerId === this.playerId && t.role === ColonistRole.Settler);
-    if (!training && settled !== undefined && gold >= SETTLER_GOLD_COST) {
-      sim.trainSettler(this.playerId, settled);
-      return true;
-    }
-    return false;
+    if (training || gold < SETTLER_GOLD_COST) return false;
+    // Train only where there's somewhere within reach to send them.
+    const home = held.find(
+      (id) =>
+        (sim.state.county(id)?.settlement?.population ?? 0) >= SETTLER_POPULATION_COST && this.settlingSites(sim, id).length > 0,
+    );
+    if (home === undefined) return false;
+    sim.trainSettler(this.playerId, home);
+    return true;
+  }
+
+  /** Whether a village of ours may go on this county right now. */
+  private canSettle(sim: RealmSimulation, countyId: number): boolean {
+    const county = sim.state.county(countyId);
+    const owner = sim.state.ownerOf(countyId);
+    if (!county || county.settlement) return false;
+    if (owner !== this.playerId && owner !== UNCLAIMED) return false;
+    if (sim.state.map.info(countyId)?.terrain === 'mountain') return false;
+    return sim.state.neighbouringSettlement(countyId) === undefined;
+  }
+
+  /**
+   * Places a village may go from `from`, nearest first: anywhere in our own
+   * lands, however far, and open country nobody holds within a few months'
+   * walk — near enough to stay ours, not a long trek into the wild.
+   */
+  private settlingSites(sim: RealmSimulation, from: number): number[] {
+    const travel = countyTravelTicks(sim.state.map, from, {
+      passable: (id) => this.canEnter(sim, id),
+      halts: (id) => this.hostileStrengthIn(sim, id) > 0,
+    });
+    return [...travel.entries()]
+      .filter(([id, ticks]) => {
+        if (!this.canSettle(sim, id)) return false;
+        return sim.state.ownerOf(id) === this.playerId || ticks <= SETTLING_REACH_TICKS;
+      })
+      .sort((a, b) => a[1] - b[1])
+      .map(([id]) => id);
   }
 
   /**
@@ -240,14 +355,19 @@ export class RealmAI {
   private improveSettlements(sim: RealmSimulation, held: number[], gold: number): boolean {
     const kingdom = sim.state.kingdoms.get(this.playerId);
     if (kingdom) {
-      const missing = buildingsAvailableIn(kingdom.era)
+      const missing = buildingsAvailableIn(SettlementTier.City)
         .filter((building) => gold >= building.goldCost)
         .sort((a, b) => a.goldCost - b.goldCost);
 
       for (const building of missing) {
         const candidates = held.filter((id) => {
           const county = sim.state.county(id);
-          return county?.settlement && !county.buildings?.has(building.id) && !sim.hasBuildingInProgress(id);
+          return (
+            county?.settlement &&
+            tierAtLeast(county.settlement.tier, building.tier) &&
+            !county.buildings?.has(building.id) &&
+            !sim.hasBuildingInProgress(id)
+          );
         });
         if (candidates.length === 0) continue;
         sim.buildBuilding(this.playerId, candidates[this.rng.nextInt(0, candidates.length)], building.id);
@@ -274,7 +394,8 @@ export class RealmAI {
       return true;
     }
 
-    const idle = workers.find((w) => w.marchingTo === undefined && !sim.isWorkerBusy(w.id));
+    // The Worker trained to raise walls stays put for that, not for a farm.
+    const idle = workers.find((w) => w.marchingTo === undefined && !sim.isWorkerBusy(w.id) && w.countyId !== this.wallSite);
     if (idle) {
       const reachable = unimproved.filter((id) => this.roadIsClear(sim, idle.countyId, id));
       if (reachable.length === 0) return false;
@@ -321,17 +442,38 @@ export class RealmAI {
         return owner !== this.playerId && owner !== UNCLAIMED && sim.diplomacy.atWar(this.playerId, owner);
       }),
     );
-    if (embattled.length > 0) {
-      sim.buildCastle(this.playerId, embattled[this.rng.nextInt(0, embattled.length)]);
-      return true;
-    }
+    if (embattled.length > 0) return this.raiseWalls(sim, embattled);
 
     if (this.rng.next() > this.personality.defensiveness) return false;
     const frontier = unwalled.filter((id) =>
       sim.state.map.connections(id).some((n) => sim.state.ownerOf(n) !== this.playerId),
     );
     if (frontier.length === 0) return false;
-    sim.buildCastle(this.playerId, frontier[this.rng.nextInt(0, frontier.length)]);
+    return this.raiseWalls(sim, frontier);
+  }
+
+  /**
+   * Walls need a Worker on the spot, the same rule the player plays by. Builds
+   * wherever one of ours already stands ready among the candidates;
+   * otherwise trains one in a candidate settlement and keeps it there (see
+   * `wallSite`) until the walls go up.
+   */
+  private raiseWalls(sim: RealmSimulation, candidates: number[]): boolean {
+    const ready = candidates.filter((id) => sim.idleWorkerIn(id, this.playerId));
+    if (ready.length > 0) {
+      const site = ready.includes(this.wallSite ?? -1) ? this.wallSite! : ready[this.rng.nextInt(0, ready.length)];
+      const built = sim.buildCastle(this.playerId, site) === undefined;
+      if (built) this.wallSite = undefined;
+      return built;
+    }
+
+    const trainingAt = (id: number) =>
+      sim.settlerTraining.all().some((t) => t.ownerId === this.playerId && t.role === ColonistRole.Worker && t.countyId === id);
+    if (this.wallSite !== undefined && candidates.includes(this.wallSite) && trainingAt(this.wallSite)) return false;
+
+    const site = candidates.find((id) => sim.state.county(id)?.settlement && !trainingAt(id));
+    if (site === undefined || sim.trainWorker(this.playerId, site) !== undefined) return false;
+    this.wallSite = site;
     return true;
   }
 
@@ -356,7 +498,27 @@ export class RealmAI {
       if (outmatched && this.rng.next() < 0.6) sim.suePeace(this.playerId, other.id);
     }
 
+    // A crown more than halfway to its coronation is everyone's war, near or
+    // far, treaty or no treaty, strong or weak — see `CORONATION_OPEN_WAR`.
+    for (const other of sim.state.kingdoms.values()) {
+      if (other.id === this.playerId || sim.diplomacy.atWar(this.playerId, other.id)) continue;
+      if (sim.crowningPastOpenWar(other.id)) sim.declareWar(this.playerId, other.id);
+    }
+
     if (mine < WAR_READY_MEN) return;
+
+    // A crown about to win the age by its coronation or its wonders is
+    // everyone's enemy: a ruler on its border joins in without waiting for
+    // the mood to take it, and without needing the usual edge, since it
+    // won't be fighting alone.
+    const frontRunner = this.frontRunnerOnBorder(sim);
+    if (frontRunner !== undefined) {
+      if (mine >= this.fieldStrength(sim, frontRunner) * STOP_THE_LEADER_MARGIN) {
+        sim.declareWar(this.playerId, frontRunner);
+      }
+      return;
+    }
+
     if (this.rng.next() > warChancePerTurn(this.personality.aggression)) return;
 
     const target = this.weakestNeighbour(sim);
@@ -369,6 +531,18 @@ export class RealmAI {
     sim.declareWar(this.playerId, target);
   }
 
+  /** A crown on our border, not yet at war with us, that is close to winning — see `nearingVictory`. */
+  private frontRunnerOnBorder(sim: RealmSimulation): PlayerId | undefined {
+    for (const countyId of sim.state.bordersOf(this.playerId)) {
+      const owner = sim.state.ownerOf(countyId);
+      if (owner === UNCLAIMED || owner === this.playerId) continue;
+      if (sim.diplomacy.atWar(this.playerId, owner)) continue;
+      if (sim.diplomacy.attackBlockedReason(this.playerId, owner)) continue;
+      if (sim.nearingVictory(owner)) return owner;
+    }
+    return undefined;
+  }
+
   /**
    * Whether this crown accepts terms someone has put to it. A ruler that is
    * winning has little reason to stop, one that is losing has every reason,
@@ -376,6 +550,8 @@ export class RealmAI {
    * actually be refused.
    */
   considerPeace(sim: RealmSimulation, fromId: PlayerId): boolean {
+    // No peace for a crown about to win the age: that's what the war is for.
+    if (sim.nearingVictory(fromId)) return false;
     const mine = this.fieldStrength(sim, this.playerId);
     const theirs = this.fieldStrength(sim, fromId);
 
@@ -414,15 +590,22 @@ export class RealmAI {
   private muster(sim: RealmSimulation, gold: number): void {
     const inField = this.fieldStrength(sim, this.playerId) + sim.musteringMen(this.playerId);
 
-    // A deep treasury buys more men rather than sitting idle — otherwise a
-    // large realm simply hoards and gold stops meaning anything to it. The
-    // ceiling has to keep climbing well past what a small kingdom can afford,
-    // or a rich crown that has run out of things to build just sits on it.
-    const ceiling = WAR_READY_MEN * (1 + Math.min(12, gold / 1000));
+    // As many men as the realm can keep: up to a share of its taxes in
+    // upkeep, plus whatever its treasury would pay out over a couple of
+    // years. Upkeep climbs with the size of the host (see `armyUpkeep`), so
+    // a richer realm fields more men, but ever fewer per gold — and a deep
+    // treasury turns into men rather than sitting idle.
+    const taxes = assessRealm(sim.state, this.playerId).taxes;
+    const ceiling = Math.max(WAR_READY_MEN, sustainableMen(taxes * UPKEEP_SHARE + gold / TREASURY_DRAW_TICKS));
     // Topping a host up by a score of men at a time is the same invisible
     // growth by another route, so a muster is only worth calling at all when
     // there is a band's worth of room for it.
     if (ceiling - inField < WARBAND) return;
+
+    // Saving for a first Town or City, or for its coronation, a ruler only
+    // calls men up to meet a threat.
+    const saving = this.savingForFirstTier(sim, gold) || this.savingForCoronation(sim, gold);
+    if (saving && this.threats(sim).length === 0) return;
 
     // Wait until the realm can furnish a band worth calling up. Raising the
     // twenty men it can spare every few seconds grows a host invisibly, which
@@ -431,21 +614,25 @@ export class RealmAI {
     if (this.rng.next() > 0.5 + this.personality.aggression * 0.4) return;
 
     const focus = this.threats(sim)[0]?.countyId ?? this.frontierFocus(sim);
-    const where = this.musterCounty(sim, focus);
+    // Where a Town (or better) is nearly as close, the levy forms up there
+    // instead, so it can take horse — and Catapults, if it can raise those.
+    const canMuster = (type: UnitType) => (id: number) => {
+      const county = sim.state.county(id);
+      return unitAvailableAt(type, county?.settlement?.tier, county?.buildings);
+    };
+    const where = this.musterCounty(sim, focus, canMuster(UnitType.Cavalry));
     if (where === undefined) return;
 
     const men = ceiling - inField;
-    // Once a type is worth having, a ruler puts some of every fresh levy
-    // into it rather than raising Infantry forever — the whole point of
-    // researching a unit type is fielding it. Archers need no Iron at all,
-    // so they're always worth mixing in; Cavalry and Siege Engines do, so
-    // the richest combined-arms levy is tried first and eased back a type
-    // at a time if the treasury's Iron can't actually cover it — a plain
-    // levy is still better than raising nobody at all.
-    const kingdom = sim.state.kingdoms.get(this.playerId);
-    const techs = kingdom?.researchedTechs ?? new Set<string>();
-    const cavalryUnlocked = unitUnlocked(techs, UnitType.Cavalry);
-    const siegeUnlocked = unitUnlocked(techs, UnitType.Siege);
+    // Where the settlement can muster a strong type at all, a ruler puts
+    // some of every fresh levy into it rather than raising Infantry forever.
+    // Archers cost no more than Infantry, so they're always worth mixing in;
+    // Cavalry and Catapults cost dear in gold and Iron, so the richest
+    // combined-arms levy is tried first and eased back a type at a time if
+    // the treasury can't cover it — a plain levy is still better than
+    // raising nobody at all.
+    const cavalryUnlocked = canMuster(UnitType.Cavalry)(where);
+    const siegeUnlocked = canMuster(UnitType.Siege)(where);
 
     const attempts: Partial<Composition>[] = [];
     if (cavalryUnlocked && siegeUnlocked) {
@@ -462,8 +649,12 @@ export class RealmAI {
     sim.raiseArmy(this.playerId, where, men);
   }
 
-  /** A settled county near the action with no enemy standing in it — a muster needs a settlement to form up in. */
-  private musterCounty(sim: RealmSimulation, focus: number | undefined): number | undefined {
+  /**
+   * A settled county near the action with no enemy standing in it — a
+   * muster needs a settlement to form up in. One that passes `prefer` wins
+   * if it's within `MUSTER_DETOUR_TICKS` of the nearest.
+   */
+  private musterCounty(sim: RealmSimulation, focus: number | undefined, prefer?: (id: number) => boolean): number | undefined {
     const settled = [...sim.state.countiesOf(this.playerId)].filter((id) => sim.state.county(id)?.settlement);
     if (settled.length === 0) return undefined;
 
@@ -478,16 +669,25 @@ export class RealmAI {
       passable: (id) => this.canEnter(sim, id),
       halts: (id) => this.hostileStrengthIn(sim, id) > 0,
     });
-    let best = pool[0];
-    let bestDistance = Infinity;
-    for (const id of pool) {
-      const distance = distances.get(id) ?? Infinity;
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = id;
+    const nearest = (ids: number[]) => {
+      let best = ids[0];
+      let bestDistance = Infinity;
+      for (const id of ids) {
+        const distance = distances.get(id) ?? Infinity;
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = id;
+        }
       }
+      return { best, bestDistance };
+    };
+    const any = nearest(pool);
+    const preferred = prefer ? pool.filter(prefer) : [];
+    if (preferred.length > 0) {
+      const better = nearest(preferred);
+      if (better.bestDistance <= any.bestDistance + MUSTER_DETOUR_TICKS) return better.best;
     }
-    return best;
+    return any.best;
   }
 
   // --- War --------------------------------------------------------------
@@ -505,6 +705,18 @@ export class RealmAI {
     // precisely when an army turns round. Fresh conquests are only handed to
     // hosts standing still, so nothing dithers between two objectives.
     const committed = new Set<number>();
+
+    // A host in the middle of a fight sees it through — breaking off costs
+    // men (see the pursuit rule) and wins nothing. Only one plainly losing
+    // pulls back, to the nearest settlement of its own.
+    for (const army of all) {
+      if (army.marchingTo !== undefined) continue;
+      const enemy = this.hostileStrengthIn(sim, army.countyId);
+      if (enemy <= 0) continue;
+      committed.add(army.id);
+      if (army.men < enemy * RETREAT_BELOW) this.fallBack(sim, army);
+    }
+
     this.defend(sim, all, committed);
 
     for (const army of all) {
@@ -515,11 +727,44 @@ export class RealmAI {
       if (army.men < WARBAND && this.rally(sim, army)) continue;
 
       const target = this.objectiveFor(sim, army);
-      if (target !== undefined && this.march(sim, army, target)) continue;
+      if (target !== undefined) {
+        this.sendOnlyWhatItNeeds(sim, army, target);
+        if (this.march(sim, army, target)) continue;
+      }
 
       // Nothing it can take alone — go and make a bigger host of it.
       this.rally(sim, army);
     }
+  }
+
+  /**
+   * Before a host sets out for `target`, splits off the men it doesn't need
+   * there: enough to win with room to spare, and no more than the ground can
+   * feed. The rest stays behind as a host of its own for the next objective,
+   * which is what puts a big realm on several fronts rather than marching
+   * one enormous, starving stack about the map.
+   */
+  private sendOnlyWhatItNeeds(sim: RealmSimulation, army: Army, target: number): void {
+    const needed = Math.max(WARBAND * 2, this.defenceOf(sim, target) * ATTACK_MARGIN * 1.5);
+    const keep = Math.max(needed, Math.min(army.men, supplyLimit(sim.state, target, this.playerId)));
+    const surplus = Math.floor(army.men - keep);
+    if (surplus < WARBAND) return;
+    sim.splitArmy(this.playerId, army.id, surplus);
+  }
+
+  /** Pulls a beaten host back toward the nearest settlement of its own. */
+  private fallBack(sim: RealmSimulation, army: Army): void {
+    const travel = countyTravelTicks(sim.state.map, army.countyId, { passable: (id) => this.canEnter(sim, id) });
+    let best: number | undefined;
+    let bestTicks = Infinity;
+    for (const [countyId, ticks] of travel) {
+      if (countyId === army.countyId || ticks >= bestTicks) continue;
+      const county = sim.state.county(countyId);
+      if (county?.owner !== this.playerId || !county.settlement) continue;
+      best = countyId;
+      bestTicks = ticks;
+    }
+    if (best !== undefined) this.march(sim, army, best);
   }
 
   /**
@@ -607,12 +852,26 @@ export class RealmAI {
     let best: number | undefined;
     let bestScore = -Infinity;
 
-    for (const countyId of sim.state.bordersOf(this.playerId)) {
+    // Borders, plus the coronation city of any crown we're at war with that
+    // is about to win — however deep in its land, if a host can get there.
+    const candidates = new Set(sim.state.bordersOf(this.playerId));
+    for (const kingdom of sim.state.kingdoms.values()) {
+      const seat = sim.coronationSeatOf(kingdom.id);
+      if (seat !== undefined && sim.nearingVictory(kingdom.id) && sim.diplomacy.atWar(this.playerId, kingdom.id)) {
+        candidates.add(seat);
+      }
+    }
+
+    for (const countyId of candidates) {
       const owner = sim.state.ownerOf(countyId);
+      if (owner === this.playerId) continue;
       if (owner !== UNCLAIMED && !sim.diplomacy.atWar(this.playerId, owner)) continue;
 
       const turns = this.turnsFor(army, travel.get(countyId));
-      if (turns > REACH_TURNS) continue;
+      // A coronation city being prepared is worth any march: an army merely
+      // standing in it stops the clock, and taking it burns half the work.
+      const coronationSeat = owner !== UNCLAIMED && sim.nearingVictory(owner) && sim.coronationSeatOf(owner) === countyId;
+      if (turns > REACH_TURNS && !(coronationSeat && Number.isFinite(turns))) continue;
 
       const defence = this.defenceOf(sim, countyId);
       if (defence > 0 && army.men < defence * ATTACK_MARGIN) continue;
@@ -622,6 +881,9 @@ export class RealmAI {
       let score = owner === UNCLAIMED ? 10 : 7;
       score -= turns * 1.6;
       score -= defence / 150;
+      // The city where a crown about to win is preparing its coronation
+      // outweighs everything: taking it burns half the work.
+      if (coronationSeat) score += CORONATION_TARGET_BONUS;
 
       if (score > bestScore) {
         bestScore = score;
@@ -645,7 +907,9 @@ export class RealmAI {
     }
     if (!rallyPoint) return false;
 
+    // Joining up is only worth it while the combined host can still be fed.
     const destination = rallyPoint.marchingTo ?? rallyPoint.countyId;
+    if (army.men + rallyPoint.men > supplyLimit(sim.state, destination, this.playerId)) return false;
     return this.march(sim, army, destination);
   }
 
@@ -658,8 +922,13 @@ export class RealmAI {
    * only be stopped on.
    */
   private march(sim: RealmSimulation, army: Army, target: number): boolean {
-    const route = sim.routeFor(this.playerId, army.marchingTo ?? army.countyId, target);
-    if (!route || route.length === 0) return false;
+    // Already there (or bound there): staying put *is* the order — a host
+    // pressing a siege must keep pressing it, not wander off to rally.
+    const origin = army.marchingTo ?? army.countyId;
+    if (origin === target) return sim.moveArmy(this.playerId, army.id, target) === undefined;
+
+    const route = sim.routeFor(this.playerId, origin, target);
+    if (!route) return false;
 
     let destination = target;
     const blockedAt = route.findIndex((id, i) => i < route.length - 1 && this.hostileStrengthIn(sim, id) > 0);

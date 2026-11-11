@@ -1,5 +1,6 @@
 import type { PlayerId } from '../Game';
 import { normalizeComposition, totalOf, type Composition } from './UnitTypes';
+import { wholeTurns } from './Turns';
 
 /**
  * Work to call up a levy at all, before its size is counted. Turned into
@@ -33,7 +34,7 @@ export function musterWork(men: number): number {
  * training time is no longer a plain function of the levy's size alone.
  */
 export function musterTicks(men: number, productionPerTick: number): number {
-  return Math.max(MIN_MUSTER_TICKS, Math.round(musterWork(men) / Math.max(0.01, productionPerTick)));
+  return wholeTurns(Math.max(MIN_MUSTER_TICKS, musterWork(men) / Math.max(0.01, productionPerTick)));
 }
 
 /** Men on their way to the muster field, not yet an army. */
@@ -107,9 +108,11 @@ export class Musters {
   }
 
   /** Advances every muster; returns the ones that finished this tick. */
-  step(): Muster[] {
+  /** Advances every muster a tick — except those `paused` holds back (a county under siege), which wait where they are. */
+  step(paused: (countyId: number) => boolean = () => false): Muster[] {
     const ready: Muster[] = [];
     for (const muster of this.all()) {
+      if (paused(muster.countyId)) continue;
       muster.ticksRemaining -= 1;
       if (muster.ticksRemaining > 0) continue;
       this.musters.delete(muster.id);

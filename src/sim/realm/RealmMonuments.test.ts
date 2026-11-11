@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CountyMap, type CountyInfo } from './CountyMap';
 import { MONUMENTS, MonumentId } from './Monuments';
 import { RealmSimulation } from './RealmSimulation';
-import { Era } from './Technology';
+import { SettlementTier } from './Realm';
 
 function chainMap(count = 3): CountyMap {
   const counties: CountyInfo[] = [];
@@ -28,34 +28,29 @@ describe('raising a wonder', () => {
     const sim = new RealmSimulation(chainMap(), 1);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     sim.state.kingdoms.get(1)!.gold = 100_000;
-    sim.state.kingdoms.get(1)!.resources.research = 10_000;
     sim.state.setOwner(1, 1);
 
     expect(sim.buildMonument(1, 1, ZIGGURAT.id)).toContain('settlement');
   });
 
-  it('refuses a wonder whose era has not been reached yet', () => {
+  it('refuses a wonder in a settlement too small for it', () => {
     const sim = new RealmSimulation(chainMap(), 2);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 100_000;
-    kingdom.resources.research = 10_000;
 
-    expect(sim.buildMonument(1, 0, MonumentId.Colossus)).toContain('Classical');
+    expect(sim.buildMonument(1, 0, MonumentId.Colossus)).toContain('Town');
   });
 
-  it('spends gold and research up front, the moment construction begins', () => {
+  it('spends its gold up front, the moment construction begins', () => {
     const sim = new RealmSimulation(chainMap(), 3);
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 100_000;
-    kingdom.resources.research = 10_000;
 
     const goldBefore = kingdom.gold;
-    const researchBefore = kingdom.resources.research;
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
     expect(kingdom.gold).toBe(goldBefore - ZIGGURAT.goldCost);
-    expect(kingdom.resources.research).toBe(researchBefore - ZIGGURAT.researchCost);
   });
 
   it('refuses to start a second wonder on top of one already rising in the same county', () => {
@@ -63,8 +58,7 @@ describe('raising a wonder', () => {
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 100_000;
-    kingdom.resources.research = 10_000;
-    kingdom.era = Era.Classical;
+    sim.state.county(0)!.settlement!.tier = SettlementTier.Town;
 
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
     expect(sim.buildMonument(1, 0, MonumentId.Colossus)).toContain('already being raised');
@@ -75,7 +69,6 @@ describe('raising a wonder', () => {
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 100_000;
-    kingdom.resources.research = 10_000;
 
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
     run(sim, ZIGGURAT.buildTicks - 1);
@@ -95,7 +88,6 @@ describe('raising a wonder', () => {
     for (const id of [1, 2]) {
       const kingdom = sim.state.kingdoms.get(id)!;
       kingdom.gold = 100_000;
-      kingdom.resources.research = 10_000;
     }
 
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
@@ -112,7 +104,6 @@ describe('raising a wonder', () => {
     for (const id of [1, 2]) {
       const kingdom = sim.state.kingdoms.get(id)!;
       kingdom.gold = 100_000;
-      kingdom.resources.research = 10_000;
     }
 
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
@@ -132,7 +123,6 @@ describe('raising a wonder', () => {
     sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
     const kingdom = sim.state.kingdoms.get(1)!;
     kingdom.gold = 100_000;
-    kingdom.resources.research = 10_000;
 
     expect(sim.buildMonument(1, 0, ZIGGURAT.id)).toBeUndefined();
     sim.state.setOwner(0, 2); // conquered out from under the project

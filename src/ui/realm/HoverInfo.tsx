@@ -1,5 +1,5 @@
 import { PLAYER_ID } from '../../render/RealmSession';
-import { TIERS, UNCLAIMED } from '../../sim/realm/Realm';
+import { IMPROVEMENT_NAME, TIERS, UNCLAIMED } from '../../sim/realm/Realm';
 import { useRealmStore } from '../state/realmStore';
 
 /** How far clear of the cursor the card sits, and roughly how big it is — used to keep it on-screen. */
@@ -51,7 +51,7 @@ export function HoverInfo() {
         </div>
       ) : (
         <div className="hover-info__row">
-          <span>{view.improved ? (view.improvementKind === 'farm' ? 'Farmed land' : 'Mined land') : 'No settlement'}</span>
+          <span>{view.improved && view.improvementKind ? IMPROVEMENT_NAME[view.improvementKind] : 'No settlement'}</span>
         </div>
       )}
       {view.garrison ? (
@@ -63,7 +63,7 @@ export function HoverInfo() {
       {view.siege && view.siege.progress > 0 && view.siege.progress < 1 ? (
         <div className="hover-info__row hover-info__row--warn">
           <span>{view.siege.kind === 'siege' ? 'Under siege' : 'Being occupied'}</span>
-          <span>{Math.round(view.siege.progress * 100)}%</span>
+          <span>{Math.floor((1 - view.siege.ticksRemaining / Math.max(1, view.siege.totalTicks)) * 100)}%</span>
         </div>
       ) : null}
     </div>

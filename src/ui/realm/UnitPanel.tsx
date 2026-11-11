@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PLAYER_ID } from '../../render/RealmSession';
 import { MIN_HOST } from '../../sim/realm/Armies';
+import { monthlyAttrition, supplyLimitFor } from '../../sim/realm/Supply';
 import { UNIT_STATS, UnitType } from '../../sim/realm/UnitTypes';
 import { useRealmStore } from '../state/realmStore';
 
@@ -21,10 +22,7 @@ export function UnitPanel() {
   const improvements = useRealmStore((s) => s.improvements);
   const counties = useRealmStore((s) => s.counties);
   const kingdoms = useRealmStore((s) => s.kingdoms);
-  const waitingArmies = useRealmStore((s) => s.waitingArmies);
-  const waitingSettlers = useRealmStore((s) => s.waitingSettlers);
-  const markArmyWaiting = useRealmStore((s) => s.markArmyWaiting);
-  const markSettlerWaiting = useRealmStore((s) => s.markSettlerWaiting);
+  const countyState = useRealmStore((s) => s.countyState);
   const selectArmy = useRealmStore((s) => s.selectArmy);
   const selectSettler = useRealmStore((s) => s.selectSettler);
   const order = useRealmStore((s) => s.order);
@@ -39,8 +37,23 @@ export function UnitPanel() {
     const own = army.ownerId === PLAYER_ID;
     const marching = army.route.length > 0;
     const men = Math.round(army.men);
-    const waiting = waitingArmies.has(army.id);
     const divisible = own && !marching && men >= MIN_HOST * 2;
+
+    // Supply where the host stands: every one of your hosts in the county eats
+    // from the same land (Supply.ts) — anything over the limit goes hungry.
+    const land = countyState[army.countyId];
+    const limit = supplyLimitFor(counties[army.countyId]?.terrain, land?.tier, land?.owner === PLAYER_ID);
+    const fedHere = Object.values(armies)
+      .filter((other) => other.ownerId === PLAYER_ID && other.countyId === army.countyId)
+      .reduce((sum, other) => sum + other.men, 0);
+    const hungerPerMonth = Math.round(monthlyAttrition(fedHere, limit));
+    const supplyLine = (
+      <p className={`unit-panel__supply${hungerPerMonth > 0 ? ' unit-panel__supply--hungry' : ''}`}>
+        {hungerPerMonth > 0
+          ? `${Math.round(fedHere).toLocaleString()} men here, but the land feeds ${limit.toLocaleString()}: about ${hungerPerMonth} lost to hunger each month. Split the host or move to friendlier ground.`
+          : `Supplied: the land here feeds up to ${limit.toLocaleString()} of your men.`}
+      </p>
+    );
     const detached = Math.min(men - MIN_HOST, Math.max(MIN_HOST, Math.round(men * share)));
 
     const breakdown = army.composition
@@ -71,6 +84,7 @@ export function UnitPanel() {
               ? `Marching to ${countyName(army.route[army.route.length - 1])}`
               : `Standing in ${countyName(army.countyId)} — right-click a county to march`}
         </p>
+        {own ? supplyLine : null}
 
         {own ? (
           <div className="unit-panel__orders">
@@ -102,26 +116,16 @@ export function UnitPanel() {
               >
                 Halt the march
               </button>
-            ) : (
-              <button
-                type="button"
-                className={`order-button order-button--quiet${waiting ? ' order-button--active' : ''}`}
-                onClick={() => markArmyWaiting(army.id)}
-              >
-                {waiting ? 'Waiting this turn ✓' : 'Wait'}
-              </button>
-            )}
+            ) : null}
 
-            <button
-              type="button"
-              className="order-button order-button--war"
-              onClick={() => {
+            <ConfirmDisband
+              key={army.id}
+              what={`${men.toLocaleString()} men`}
+              onConfirm={() => {
                 order({ order: 'disband-army', playerId: PLAYER_ID, armyId: army.id });
                 selectArmy(null);
               }}
-            >
-              Disband
-            </button>
+            />
           </div>
         ) : null}
       </div>
@@ -133,7 +137,6 @@ export function UnitPanel() {
     if (!settler) return null;
     const own = settler.ownerId === PLAYER_ID;
     const marching = settler.route.length > 0;
-    const waiting = waitingSettlers.has(settler.id);
     const busy = settler.role === 'worker' && Boolean(improvements[settler.countyId]) && !marching;
     const label = settler.role === 'worker' ? 'Worker' : 'Settlers';
 
@@ -165,27 +168,17 @@ export function UnitPanel() {
               >
                 Halt the march
               </button>
-            ) : busy ? null : (
-              <button
-                type="button"
-                className={`order-button order-button--quiet${waiting ? ' order-button--active' : ''}`}
-                onClick={() => markSettlerWaiting(settler.id)}
-              >
-                {waiting ? 'Waiting this turn ✓' : 'Wait'}
-              </button>
-            )}
+            ) : null}
 
             {!busy ? (
-              <button
-                type="button"
-                className="order-button order-button--war"
-                onClick={() => {
+              <ConfirmDisband
+                key={settler.id}
+                what={settler.role === 'worker' ? 'this worker' : 'these settlers'}
+                onConfirm={() => {
                   order({ order: 'disband-settler', playerId: PLAYER_ID, settlerId: settler.id });
                   selectSettler(null);
                 }}
-              >
-                Disband
-              </button>
+              />
             ) : null}
           </div>
         ) : null}
@@ -194,4 +187,34 @@ export function UnitPanel() {
   }
 
   return null;
+}
+
+/**
+ * Disbanding is the one order that can't be taken back, so it asks twice:
+ * the first click only asks, and only the second — on a button that says
+ * exactly what goes — carries it out. Keyed by unit, so picking another
+ * unit never inherits a half-made decision.
+ */
+function ConfirmDisband({ what, onConfirm }: { what: string; onConfirm: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) {
+    return (
+      <button type="button" className="order-button order-button--war" onClick={() => setAsking(true)}>
+        Disband
+      </button>
+    );
+  }
+  return (
+    <div className="confirm-disband" role="alertdialog" aria-label="Confirm disbanding">
+      <p className="confirm-disband__question">Disband {what}? This can't be undone.</p>
+      <div className="confirm-disband__choices">
+        <button type="button" className="order-button order-button--war" onClick={onConfirm}>
+          Disband {what}
+        </button>
+        <button type="button" className="order-button" onClick={() => setAsking(false)}>
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
 }
