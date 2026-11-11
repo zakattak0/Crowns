@@ -360,3 +360,7 @@ resource treatment Europe (Small) has.
 Naval movement (armies march overland only), alliances and trade between
 crowns, and era-flavored art (every settlement and army uses the same sprites
 regardless of era).
+
+## Credits
+
+- UI polish guidance uses [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A copy lives in `.claude/skills/unslop`.

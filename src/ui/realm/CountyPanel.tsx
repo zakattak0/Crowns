@@ -183,6 +183,11 @@ export function CountyPanel() {
     (improving?.ownerId === PLAYER_ID ? 1 : 0);
   const raisingBuilding = allBuildings[selected];
   const builtHere = new Set(view.buildings ?? []);
+  // Wonders this settlement could start now; ones it must grow into first;
+  // and ones somebody has already raised — the last two as one quiet line each.
+  const raisedWonders = MONUMENTS.filter((m) => worldMonuments[m.id] !== undefined);
+  const openWonders = MONUMENTS.filter((m) => worldMonuments[m.id] === undefined && tierAtLeast(view.tier, m.tier));
+  const lockedWonders = MONUMENTS.filter((m) => worldMonuments[m.id] === undefined && !tierAtLeast(view.tier, m.tier));
   // What this settlement is big enough for — the simulation's own tier rules.
   const availableBuildings = buildingsAvailableIn(view.tier).filter((building) => !builtHere.has(building.id));
 
@@ -308,7 +313,7 @@ export function CountyPanel() {
                   setRenaming(true);
                 }}
               >
-                ✎
+                Rename
               </button>
             ) : null}
           </h2>
@@ -506,6 +511,7 @@ export function CountyPanel() {
 
           {view.tier && !raisingBuilding && availableBuildings.length > 0 ? (
             <div className="monument-list">
+              <span className="county-panel__group">Buildings</span>
               {availableBuildings.map((building) => {
                 const affordable = stats.gold >= building.goldCost;
                 return (
@@ -563,41 +569,33 @@ export function CountyPanel() {
             </p>
           ) : view.tier ? (
             <div className="monument-list">
-              {MONUMENTS.map((monument) => {
-                const claimedBy = worldMonuments[monument.id];
-                const taken = claimedBy !== undefined;
-                const bigEnough = tierAtLeast(view.tier, monument.tier);
-                const affordable = stats.gold >= monument.goldCost;
-                return (
-                  <button
-                    key={monument.id}
-                    type="button"
-                    className="order-button order-button--quiet"
-                    disabled={taken || !affordable || !bigEnough}
-                    title={
-                      taken
-                        ? claimedBy === PLAYER_ID
-                          ? `You have already raised ${monument.name}.`
-                          : `${kingdomName(claimedBy)} has already raised ${monument.name}.`
-                        : bigEnough
-                          ? monument.description
-                          : `${monument.description} Needs a ${TIERS[monument.tier].displayName} or bigger.`
-                    }
-                    onClick={() =>
-                      order({ order: 'build-monument', playerId: PLAYER_ID, countyId: selected, monumentId: monument.id })
-                    }
-                  >
-                    {monument.name}{' '}
-                    <span>
-                      {taken
-                        ? 'Already raised'
-                        : bigEnough
-                          ? `${monument.goldCost}g · ${durationLabel(monument.buildTicks)}`
-                          : `Needs a ${TIERS[monument.tier].displayName}`}
-                    </span>
-                  </button>
-                );
-              })}
+              <span className="county-panel__group">Wonders</span>
+              {openWonders.map((monument) => (
+                <button
+                  key={monument.id}
+                  type="button"
+                  className="order-button order-button--quiet"
+                  disabled={stats.gold < monument.goldCost}
+                  title={monument.description}
+                  onClick={() =>
+                    order({ order: 'build-monument', playerId: PLAYER_ID, countyId: selected, monumentId: monument.id })
+                  }
+                >
+                  {monument.name} <span>{`${monument.goldCost}g · ${durationLabel(monument.buildTicks)}`}</span>
+                </button>
+              ))}
+              {lockedWonders.length > 0 ? (
+                <p className="county-panel__note">
+                  Later: {lockedWonders.map((m) => `${m.name} (${TIERS[m.tier].displayName})`).join(', ')}
+                </p>
+              ) : null}
+              {raisedWonders.length > 0 ? (
+                <p className="county-panel__note">
+                  Raised: {raisedWonders
+                    .map((m) => `${m.name}, by ${worldMonuments[m.id] === PLAYER_ID ? 'you' : kingdomName(worldMonuments[m.id])}`)
+                    .join('; ')}
+                </p>
+              ) : null}
             </div>
           ) : null}
 
