@@ -11,6 +11,8 @@
  *
  * Options: --seeds 99,7,1234  --ticks 9000  --map europe-m  --rivals 5
  *          --seating fair|spread (fair, the default, is the game's own rule)
+ *          --player ai|idle (who sits in the player's seat: a ruler like the
+ *            rest, the default, or a crown that never acts)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadCompiledCounties } from '../sim/realm/loadCompiledCounties';
@@ -23,7 +25,8 @@ type Metrics = Record<string, number>;
 
 const DEFAULT_SEEDS = [99, 7, 1234, 42, 2026, 555];
 const DEFAULT_TICKS = 9000;
-const IDLE_KINGDOM = 1;
+/** The crown in the player's seat. */
+const PLAYER_SEAT = 1;
 
 /** What each metric means, in the order the table prints them. */
 const METRICS: Array<[key: string, label: string]> = [
@@ -64,6 +67,7 @@ const METRICS: Array<[key: string, label: string]> = [
   ['dominationWins', 'Games won by domination'],
   ['lastStandingWins', 'Games won as the last crown standing'],
   ['undecided', 'Games nobody had won by the last month'],
+  ['winnerSeat', 'Seat that won (1 is the player\'s seat; averaged, so read the per-game lines)'],
 ];
 
 function argValue(name: string): string | undefined {
@@ -74,6 +78,14 @@ function argValue(name: string): string | undefined {
 const mapId = argValue('map') ?? 'europe-m';
 const rivalCount = Number(argValue('rivals') ?? 5);
 const seating = argValue('seating') ?? 'fair';
+/**
+ * Who plays the player's seat. A crown that never acts hands the land it
+ * never claims to whoever sits beside it, which decided most games and made
+ * one seat look far stronger than it is — so by default a ruler plays it.
+ */
+const playerSeat = argValue('player') ?? 'ai';
+/** The crown left out of the per-AI figures: the idle one, when there is one. */
+const IDLE_KINGDOM = playerSeat === 'idle' ? PLAYER_SEAT : -1;
 
 function playGame(seed: number, ticks: number): Metrics {
   const map = loadCompiledCounties(mapId);
@@ -81,11 +93,11 @@ function playGame(seed: number, ticks: number): Metrics {
   const kingdoms = rivalCount + 1;
   const spread = [...map.counties].filter((c) => c.terrain !== 'mountain').sort((a, b) => a.seatTile - b.seatTile);
   const spaced = Array.from({ length: kingdoms }, (_, i) => spread[Math.floor((spread.length * (i + 0.5)) / kingdoms)].id);
-  // The idle crown takes the player's place; the AI are seated around it
+  // The first crown takes the player's place; the rest are seated around it
   // the way the game seats rivals around the player.
   const homes = seating === 'spread' ? spaced : [spaced[0], ...seatRivals(map, spaced[0], rivalCount)];
-  // One passive crown that never acts, standing in for the player's seat.
-  sim.foundKingdom({ id: IDLE_KINGDOM, name: 'Idle', color: 1, homeCounty: homes[0] });
+  if (playerSeat === 'idle') sim.foundKingdom({ id: PLAYER_SEAT, name: 'Idle', color: 1, homeCounty: homes[0] });
+  else sim.foundAIKingdom({ id: PLAYER_SEAT, name: 'AI0', color: 0, homeCounty: homes[0], seed: seed * 31 });
   for (let i = 1; i < kingdoms; i++) {
     sim.foundAIKingdom({ id: i + 1, name: `AI${i}`, color: i, homeCounty: homes[i], seed: seed * 31 + i * 733 });
   }
@@ -101,7 +113,7 @@ function playGame(seed: number, ticks: number): Metrics {
   let openAt100 = 0;
   const goldAt: Record<number, number> = {};
   const incomeAt: Record<number, number> = {};
-  let outcome: { tick: number; reason: string } | undefined;
+  let outcome: { tick: number; reason: string; winner: number } | undefined;
   let firstCity: number | undefined;
   const wondersDone: number[] = [];
 
@@ -132,7 +144,7 @@ function playGame(seed: number, ticks: number): Metrics {
       }
       if (update.type === 'county-owner-changed') countyChanges++;
       if (update.type === 'monument-finished') wondersDone.push(t / 36);
-      if (update.type === 'game-over' && !outcome) outcome = { tick: t, reason: update.reason };
+      if (update.type === 'game-over' && !outcome) outcome = { tick: t, reason: update.reason, winner: update.winnerId };
       if (update.type === 'notice' && update.message.includes('has risen against your rule')) revolts++;
       if (update.type === 'coronation-changed' && update.active && update.progress === 0) started++;
       if (update.type === 'coronation-changed' && !update.active) stopped++;
@@ -182,6 +194,7 @@ function playGame(seed: number, ticks: number): Metrics {
     dominationWins: outcome?.reason === 'domination' ? 1 : 0,
     lastStandingWins: outcome?.reason === 'elimination' ? 1 : 0,
     undecided: outcome ? 0 : 1,
+    winnerSeat: outcome?.winner ?? NaN,
     // Past a game's end there is nothing to report: NaN, left out of the mean.
     gold50: goldAt[50] ?? NaN,
     gold100: goldAt[100] ?? NaN,
@@ -207,7 +220,7 @@ const mean: Metrics = Object.fromEntries(
   }),
 );
 
-console.log(`${mapId}, ${rivalCount} AI crowns, ${seating} seating, ${seeds.length} games, ${ticks} ticks each, seeds ${seeds.join(', ')}`);
+console.log(`${mapId}, ${rivalCount} AI crowns, ${seating} seating, ${playerSeat === 'idle' ? 'an idle crown' : 'a ruler'} in the player's seat, ${seeds.length} games, ${ticks} ticks each, seeds ${seeds.join(', ')}`);
 for (let i = 0; i < rows.length; i++) {
   console.log(`  seed ${seeds[i]}: ${METRICS.map(([key]) => `${key}=${fmt(rows[i][key])}`).join(' ')}`);
 }
@@ -226,6 +239,12 @@ if (compareFile) {
   console.log(`\nAverages:`);
   for (const [key, label] of METRICS) console.log(`  ${label}: ${fmt(mean[key])}`);
 }
+
+// A fair board gives no seat a standing advantage: one seat winning most
+// games means the seating (or the probe) is deciding them, not the play.
+const tally = new Map<number, number>();
+for (const row of rows) if (Number.isFinite(row.winnerSeat)) tally.set(row.winnerSeat, (tally.get(row.winnerSeat) ?? 0) + 1);
+console.log(`\nWins by seat: ${[...tally.entries()].sort((a, b) => a[0] - b[0]).map(([seat, wins]) => `seat ${seat}: ${wins}`).join(', ') || 'none'}`);
 
 const saveFile = argValue('save');
 if (saveFile) {
