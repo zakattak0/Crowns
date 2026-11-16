@@ -7,6 +7,7 @@ import {
   realmSprite,
   RealmSprite,
 } from '../art/realmSprites';
+import { formationOffsets } from '../formation';
 
 const ICON_SCREEN_SIZE = 30;
 const MIN_WORLD = 5;
@@ -80,7 +81,23 @@ interface Marker {
   animFromX?: number;
   animFromY?: number;
   animElapsedMS?: number;
+  /**
+   * Where it stands within its county's formation, in icon widths from the
+   * seat (see `formationOffsets`) — the target, and where it's drawn now as
+   * it slides there. Zero for anything alone or on the march.
+   */
+  slotX?: number;
+  slotY?: number;
+  drawSlotX?: number;
+  drawSlotY?: number;
+  /** The formation offset, in world units, last added to the drawn position. */
+  lastSlotPxX?: number;
+  lastSlotPxY?: number;
 }
+
+/** How long a marker takes to slide into a new place in its formation. */
+const FORMATION_SLIDE_MS = 140;
+
 
 /**
  * The shortest a marker takes to glide to a newly reported position. At the
@@ -462,8 +479,9 @@ export class RealmMarkerLayer {
       return;
     }
 
-    marker.animFromX = marker.group.position.x;
-    marker.animFromY = marker.group.position.y;
+    // The glide runs between plain positions; any formation offset is added on top.
+    marker.animFromX = marker.group.position.x - (marker.lastSlotPxX ?? 0);
+    marker.animFromY = marker.group.position.y - (marker.lastSlotPxY ?? 0);
     marker.animElapsedMS = 0;
     marker.x = x;
     marker.y = y;
@@ -506,8 +524,8 @@ export class RealmMarkerLayer {
     const hits: Array<{ id: number; distance: number }> = [];
     for (const [id, marker] of store) {
       if (only && !only.has(id)) continue;
-      const dx = worldX - marker.x;
-      const dy = worldY - marker.y;
+      const dx = worldX - (marker.x + (marker.slotX ?? 0) * this.size);
+      const dy = worldY - (marker.y + (marker.slotY ?? 0) * this.size);
       if (Math.abs(dx) > halfWidth || dy < -top || dy > bottom) continue;
       hits.push({ id, distance: dx * dx + dy * dy });
     }
@@ -749,6 +767,33 @@ export class RealmMarkerLayer {
     this.glideMS = Math.max(MOVE_GLIDE_MS, Math.min(ms, 1000));
   }
 
+  /**
+   * Lays out the hosts and colonists standing together in a county: each
+   * group (armies first, then colonists, in a stable order) takes the places
+   * `formationOffsets` gives it. Anything not in a group — alone, or on the
+   * march — stands on its own position.
+   */
+  setFormations(groups: Array<Array<{ kind: 'army' | 'settler'; id: number }>>): void {
+    const placed = new Set<Marker>();
+    for (const group of groups) {
+      const offsets = formationOffsets(group.length);
+      group.forEach((member, i) => {
+        const marker = (member.kind === 'army' ? this.armies : this.settlers).get(member.id);
+        if (!marker) return;
+        marker.slotX = offsets[i].x;
+        marker.slotY = offsets[i].y;
+        placed.add(marker);
+      });
+    }
+    for (const store of [this.armies, this.settlers]) {
+      for (const marker of store.values()) {
+        if (placed.has(marker)) continue;
+        marker.slotX = 0;
+        marker.slotY = 0;
+      }
+    }
+  }
+
   /** Keeps every marker a stable on-screen size and drives their animations. */
   update(viewportScale: number, deltaMS = 16): void {
     this.scale = viewportScale;
@@ -756,6 +801,7 @@ export class RealmMarkerLayer {
 
     for (const store of [this.settlements, this.castles, this.armies, this.settlers]) {
       for (const marker of store.values()) {
+        const gliding = marker.animFromX !== undefined && marker.animFromY !== undefined;
         if (marker.animFromX !== undefined && marker.animFromY !== undefined) {
           marker.animElapsedMS = (marker.animElapsedMS ?? 0) + deltaMS;
           const t = Math.min(1, marker.animElapsedMS / this.glideMS);
@@ -770,6 +816,20 @@ export class RealmMarkerLayer {
             marker.animFromX = undefined;
             marker.animFromY = undefined;
           }
+        }
+
+        // Its place in a formation, slid into rather than jumped to.
+        if (marker.slotX !== undefined || marker.drawSlotX !== undefined) {
+          const ease = Math.min(1, deltaMS / FORMATION_SLIDE_MS);
+          marker.drawSlotX = (marker.drawSlotX ?? 0) + ((marker.slotX ?? 0) - (marker.drawSlotX ?? 0)) * ease;
+          marker.drawSlotY = (marker.drawSlotY ?? 0) + ((marker.slotY ?? 0) - (marker.drawSlotY ?? 0)) * ease;
+          // A glide has just drawn its own place (without the formation's);
+          // otherwise the marker stands where it is.
+          const baseX = gliding ? marker.group.position.x : marker.x;
+          const baseY = gliding ? marker.group.position.y : marker.y;
+          marker.lastSlotPxX = marker.drawSlotX * this.size;
+          marker.lastSlotPxY = marker.drawSlotY * this.size;
+          marker.group.position.set(baseX + marker.lastSlotPxX, baseY + marker.lastSlotPxY);
         }
 
         marker.icon.width = this.size;

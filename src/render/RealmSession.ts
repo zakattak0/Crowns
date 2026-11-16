@@ -648,6 +648,8 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       }
     }
 
+    arrangeFormations();
+
     // A batch carries a 'tick' update only when the clock advanced the world,
     // never from an order's own immediate feedback — so this is exactly the
     // signal that a stretch of time just played out.
@@ -678,6 +680,26 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
 
     if (ranTicks) batchInFlight = false;
   });
+
+  /**
+   * Spreads out the hosts and colonists standing in the same county, so
+   * every one can be seen and clicked instead of one sprite hiding the rest
+   * (see `formationOffsets`). Anything on the march keeps to its road.
+   */
+  function arrangeFormations(): void {
+    const s = store();
+    const byCounty = new Map<number, Array<{ kind: 'army' | 'settler'; id: number }>>();
+    const add = (countyId: number, member: { kind: 'army' | 'settler'; id: number }) => {
+      const group = byCounty.get(countyId) ?? [];
+      group.push(member);
+      byCounty.set(countyId, group);
+    };
+    const standing = <T extends { id: number; marchingTo?: number }>(list: T[]) =>
+      list.filter((unit) => unit.marchingTo === undefined).sort((a, b) => a.id - b.id);
+    for (const army of standing(Object.values(s.armies))) add(army.countyId, { kind: 'army', id: army.id });
+    for (const settler of standing(Object.values(s.settlers))) add(settler.countyId, { kind: 'settler', id: settler.id });
+    markers.setFormations([...byCounty.values()].filter((group) => group.length > 1));
+  }
 
   const armyPositions = new Map<number, { x: number; y: number }>();
   const settlerPositions = new Map<number, { x: number; y: number }>();
@@ -843,14 +865,14 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
    * county your men are in and you get them, rather than having to hit a
    * marker that may be a few pixels wide.
    */
-  function ownArmiesAtPointer(event: PointerEvent, county: number | undefined): number[] {
+  function ownArmiesAtPointer(event: PointerEvent, county: number | undefined, directOnly = false): number[] {
     const s = store();
     const mine = Object.values(s.armies).filter((army) => army.ownerId === PLAYER_ID);
     if (mine.length === 0) return [];
 
     const world = worldAtPointer(event);
     const under = markers.armiesAt(world.x, world.y, new Set(mine.map((army) => army.id)));
-    if (under.length > 0) return under;
+    if (under.length > 0 || directOnly) return under;
 
     return mine
       .filter((army) => army.countyId === county && army.marchingTo === undefined)
@@ -858,14 +880,14 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   }
 
   /** Same idea as `ownArmiesAtPointer`, for the player's own settlers. */
-  function ownSettlersAtPointer(event: PointerEvent, county: number | undefined): number[] {
+  function ownSettlersAtPointer(event: PointerEvent, county: number | undefined, directOnly = false): number[] {
     const s = store();
     const mine = Object.values(s.settlers).filter((settler) => settler.ownerId === PLAYER_ID);
     if (mine.length === 0) return [];
 
     const world = worldAtPointer(event);
     const under = markers.settlersAt(world.x, world.y, new Set(mine.map((settler) => settler.id)));
-    if (under.length > 0) return under;
+    if (under.length > 0 || directOnly) return under;
 
     return mine
       .filter((settler) => settler.countyId === county && settler.marchingTo === undefined)
@@ -930,7 +952,12 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     // Clicking the host itself is how you pick it up. Repeated clicks on a
     // stack of them cycle through, so a county holding several is workable
     // without going near the panel.
-    const under = ownArmiesAtPointer(event, county);
+    // A sprite actually under the cursor wins — a host or a colonist alike,
+    // now that a county's units stand side by side. Only a click that hits
+    // none of them falls back to whatever stands in the county, hosts first.
+    const directArmies = ownArmiesAtPointer(event, county, true);
+    const directSettlers = directArmies.length > 0 ? [] : ownSettlersAtPointer(event, county, true);
+    const under = directSettlers.length > 0 ? [] : directArmies.length > 0 ? directArmies : ownArmiesAtPointer(event, county);
     if (under.length > 0) {
       const current = store().selectedArmy;
       const at = current === null ? -1 : under.indexOf(current);
@@ -941,7 +968,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     }
 
     // No army under the cursor — a settler is worth picking up the same way.
-    const underSettlers = ownSettlersAtPointer(event, county);
+    const underSettlers = directSettlers.length > 0 ? directSettlers : ownSettlersAtPointer(event, county);
     if (underSettlers.length > 0) {
       const current = store().selectedSettler;
       const at = current === null ? -1 : underSettlers.indexOf(current);
