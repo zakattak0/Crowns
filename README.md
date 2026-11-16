@@ -55,8 +55,10 @@ of war and adds gold and iron grants to the pause menu, for testing.
 ### Time
 
 Play is real time with pause. **Space** pauses and resumes; **1**, **2** and
-**3** set the speed. At 1× a game month takes 3 seconds; 2× and 3× are that
-much faster. Orders take effect the instant you give them, paused or not.
+**3** set the speed: 1×, 2× and 5×. At 1× a game month takes 15 seconds, so a
+march leg or a battle can be watched and answered; 5× (a month in 3 seconds)
+is for the quiet stretches. A 150-month match runs about 35–40 minutes at 1×.
+Orders take effect the instant you give them, paused or not.
 A month is 36 simulation ticks — about how long one march leg takes. Rival
 crowns decide their orders once a month, at the month's end.
 

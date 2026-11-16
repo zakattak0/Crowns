@@ -7,14 +7,22 @@ import { TICKS_PER_TURN } from '../sim/realm/Turns';
  */
 export const TICKS_PER_MONTH = TICKS_PER_TURN;
 
-/** At 1× a month takes this many real seconds; 2× and 3× are that much faster. */
-const SECONDS_PER_MONTH_AT_1X = 3;
+/**
+ * At 1× a month takes this many real seconds. Slow enough to watch: a march
+ * leg is a quarter of a minute and a typical battle several seconds, so the
+ * map can be followed and answered without pausing, and a 150-month match
+ * runs about 35–40 minutes.
+ */
+const SECONDS_PER_MONTH_AT_1X = 15;
 
-/** The game speeds, slowest first — keys 1, 2 and 3 pick them. */
+/**
+ * The game speeds, slowest first — keys 1, 2 and 3 pick them. The fastest
+ * (a month in 3 seconds) is for the quiet stretches.
+ */
 export const GAME_SPEEDS = [
   { label: '1×', multiplier: 1 },
   { label: '2×', multiplier: 2 },
-  { label: '3×', multiplier: 3 },
+  { label: '5×', multiplier: 5 },
 ] as const;
 export type GameSpeed = 0 | 1 | 2;
 

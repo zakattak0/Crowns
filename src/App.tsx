@@ -126,7 +126,7 @@ function GameOver() {
  * checkbox keeps focus after it's touched, and treating those as typing
  * left every hotkey dead until the player happened to click elsewhere.
  */
-/** Keys for 1×, 2× and 3× — the number row, the numpad, or the character itself. */
+/** Keys for 1×, 2× and 5× — the number row, the numpad, or the character itself. */
 const SPEED_KEYS = [
   ['Digit1', 'Numpad1', '1'],
   ['Digit2', 'Numpad2', '2'],

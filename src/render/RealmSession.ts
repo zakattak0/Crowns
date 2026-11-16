@@ -185,6 +185,8 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       tickBank = 0;
       return;
     }
+    // Reports arrive a tick apart at the slow speeds, a batch apart at the fast.
+    markers.setReportInterval(Math.max(MIN_BATCH_INTERVAL_MS, 1000 / ticksPerSecond(s.speed)));
     tickBank = Math.min(tickBank + (ticker.deltaMS / 1000) * ticksPerSecond(s.speed), MAX_BATCH_TICKS * 2);
     sinceLastBatchMS += ticker.deltaMS;
     if (batchInFlight || sinceLastBatchMS < MIN_BATCH_INTERVAL_MS) return;

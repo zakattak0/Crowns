@@ -83,10 +83,11 @@ interface Marker {
 }
 
 /**
- * How long a marker takes to glide to a new position once one is reported.
- * Positions arrive several times a second as the clock runs, so this is
- * just long enough to bridge one report to the next — moving men read as
- * walking, not hopping, and never trail far behind where they really are.
+ * The shortest a marker takes to glide to a newly reported position. At the
+ * faster speeds positions arrive several times a second and this bridges
+ * one report to the next; at the slowest they arrive further apart, and the
+ * glide stretches to fill the gap (see `setReportInterval`) so moving men
+ * read as walking, not stepping.
  */
 const MOVE_GLIDE_MS = 160;
 
@@ -175,6 +176,7 @@ export class RealmMarkerLayer {
   battleIcon?: Texture;
   private readonly casualties: Casualty[] = [];
   private size = ICON_SCREEN_SIZE;
+  private glideMS = MOVE_GLIDE_MS;
   private scale = 1;
 
   setSettlement(countyId: number, x: number, y: number, kind: RealmSprite, name: string, style: ArtStyle, ownerColor?: number): void {
@@ -739,6 +741,14 @@ export class RealmMarkerLayer {
     store.delete(countyId);
   }
 
+  /**
+   * Tells the layer how far apart position reports arrive at the current
+   * game speed, so a glide lasts exactly from one to the next.
+   */
+  setReportInterval(ms: number): void {
+    this.glideMS = Math.max(MOVE_GLIDE_MS, Math.min(ms, 1000));
+  }
+
   /** Keeps every marker a stable on-screen size and drives their animations. */
   update(viewportScale: number, deltaMS = 16): void {
     this.scale = viewportScale;
@@ -748,8 +758,10 @@ export class RealmMarkerLayer {
       for (const marker of store.values()) {
         if (marker.animFromX !== undefined && marker.animFromY !== undefined) {
           marker.animElapsedMS = (marker.animElapsedMS ?? 0) + deltaMS;
-          const t = Math.min(1, marker.animElapsedMS / MOVE_GLIDE_MS);
-          const eased = easeOutQuad(t);
+          const t = Math.min(1, marker.animElapsedMS / this.glideMS);
+          // A glide that spans the whole gap between reports runs at an even
+          // pace, so one leads straight into the next; a short one eases out.
+          const eased = this.glideMS > MOVE_GLIDE_MS ? t : easeOutQuad(t);
           marker.group.position.set(
             marker.animFromX + (marker.x - marker.animFromX) * eased,
             marker.animFromY + (marker.y - marker.animFromY) * eased,

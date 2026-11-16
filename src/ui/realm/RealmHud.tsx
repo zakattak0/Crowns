@@ -172,7 +172,7 @@ export function NotificationCenter() {
 
 /**
  * The clock: today's date over one row of controls — pause on the far left,
- * then 1×, 2× and 3×. Exactly one is lit: the pause button while the world
+ * then 1×, 2× and 5×. Exactly one is lit: the pause button while the world
  * is stopped, otherwise the speed it's running at. Orders can be given at
  * any moment, paused or not; picking a speed also gets the clock going.
  */
