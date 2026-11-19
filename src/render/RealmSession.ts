@@ -50,6 +50,12 @@ const HOUSE_NAMES = [
   'Wexmoor', 'Halbrecht', 'Saltmere', 'Ivelle',
 ];
 
+/** On the map of Japan the rival crowns are clans, named for the great houses of the warring-states age. */
+const CLAN_NAMES = [
+  'Oda', 'Takeda', 'Uesugi', 'Mori', 'Shimazu', 'Date', 'Hojo', 'Imagawa', 'Chosokabe', 'Otomo',
+  'Asakura', 'Azai', 'Mogami', 'Satake', 'Ryuzoji', 'Amago', 'Ouchi', 'Hosokawa', 'Miyoshi', 'Tokugawa',
+];
+
 export interface RealmSessionHandle {
   /**
    * Takes ownership of the order channel. Deliberately separate from starting
@@ -1020,13 +1026,14 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     const rivals: RivalSetup[] = [];
 
     // Fair seats, far apart: see seatRivals.
+    const rivalNames = setup.mapId.startsWith('japan') ? CLAN_NAMES : HOUSE_NAMES;
     seatRivals(countyMap, homeCounty, setup.rivalCount).forEach((seat, i) => {
       const id = i + 2;
       const color = RIVAL_COLORS[i % RIVAL_COLORS.length];
       colors.set(id, color);
       rivals.push({
         id,
-        name: HOUSE_NAMES[i % HOUSE_NAMES.length],
+        name: rivalNames[i % rivalNames.length],
         color,
         homeCounty: seat,
         seed: id * 7919 + homeCounty,

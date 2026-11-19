@@ -1,0 +1,7457 @@
+{
+  "id": "japan-l",
+  "displayName": "Japan (Large)",
+  "description": "The home islands, Kyushu to Hokkaido. Narrow straits, mountain spines, crowded plains.",
+  "format": "wcg-map-v2",
+  "width": 595,
+  "height": 510,
+  "bbox": {
+    "minLon": 128.5,
+    "maxLon": 146,
+    "minLat": 30.8,
+    "maxLat": 45.8
+  },
+  "projection": "equirectangular",
+  "totalTileCount": 303450,
+  "landTileCount": 79891,
+  "terrainCounts": {
+    "plains": 53526,
+    "highland": 19174,
+    "mountain": 7191
+  },
+  "mip": {
+    "scale": 4,
+    "width": 149,
+    "height": 128
+  },
+  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector",
+  "countryNames": [
+    "China",
+    "Japan",
+    "North Korea",
+    "Russia",
+    "South Korea"
+  ],
+  "counties": [
+    {
+      "id": 0,
+      "name": "Takayama",
+      "seatTile": 238099,
+      "tileCount": 84,
+      "neighbours": [
+        210,
+        245,
+        361,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [
+        199,
+        224
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 1,
+      "name": "Narayama",
+      "seatTile": 41024,
+      "tileCount": 98,
+      "neighbours": [
+        186,
+        226,
+        243,
+        297,
+        314,
+        319
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 2,
+      "name": "Ichikawa",
+      "seatTile": 200916,
+      "tileCount": 118,
+      "neighbours": [
+        150,
+        155,
+        175,
+        212,
+        322,
+        400
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 3,
+      "name": "Otahara",
+      "seatTile": 82503,
+      "tileCount": 98,
+      "neighbours": [
+        249,
+        327,
+        398
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 4,
+      "name": "Nobehara",
+      "seatTile": 214448,
+      "tileCount": 120,
+      "neighbours": [
+        205,
+        235,
+        344,
+        372,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 5,
+      "name": "Kirishima",
+      "seatTile": 20683,
+      "tileCount": 117,
+      "neighbours": [
+        193,
+        234,
+        248,
+        301
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 6,
+      "name": "Wadazaki",
+      "seatTile": 140257,
+      "tileCount": 120,
+      "neighbours": [
+        194,
+        272,
+        329,
+        338,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 7,
+      "name": "Kuraoka",
+      "seatTile": 71890,
+      "tileCount": 112,
+      "neighbours": [
+        161,
+        266,
+        285
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 8,
+      "name": "Inuoka",
+      "seatTile": 183581,
+      "tileCount": 113,
+      "neighbours": [
+        195,
+        222,
+        367,
+        371,
+        377,
+        394
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 9,
+      "name": "Tamamura",
+      "seatTile": 288638,
+      "tileCount": 103,
+      "neighbours": [
+        258,
+        336,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 10,
+      "name": "Tsurusaka",
+      "seatTile": 211387,
+      "tileCount": 144,
+      "neighbours": [
+        171,
+        172,
+        185,
+        250,
+        313
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 11,
+      "name": "Fujisawa",
+      "seatTile": 247124,
+      "tileCount": 100,
+      "neighbours": [
+        173,
+        206,
+        253,
+        378,
+        392
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 12,
+      "name": "Tsuchisawa",
+      "seatTile": 224038,
+      "tileCount": 102,
+      "neighbours": [
+        174,
+        259,
+        373
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 13,
+      "name": "Sakuura",
+      "seatTile": 155074,
+      "tileCount": 97,
+      "neighbours": [
+        237,
+        290,
+        374,
+        433
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 14,
+      "name": "Kurotani",
+      "seatTile": 52790,
+      "tileCount": 153,
+      "neighbours": [
+        192,
+        204,
+        209,
+        227,
+        365
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 15,
+      "name": "Higashimori",
+      "seatTile": 103971,
+      "tileCount": 110,
+      "neighbours": [
+        142,
+        274,
+        328,
+        347,
+        422
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 16,
+      "name": "Tomimori",
+      "seatTile": 260760,
+      "tileCount": 98,
+      "neighbours": [
+        211,
+        368,
+        440
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 17,
+      "name": "Amahashi",
+      "seatTile": 258271,
+      "tileCount": 91,
+      "neighbours": [
+        159,
+        294,
+        331,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 18,
+      "name": "Hanata",
+      "seatTile": 39180,
+      "tileCount": 134,
+      "neighbours": [
+        128,
+        129,
+        160,
+        164,
+        256,
+        287,
+        390
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 19,
+      "name": "Minamino",
+      "seatTile": 242421,
+      "tileCount": 91,
+      "neighbours": [
+        261,
+        348,
+        370,
+        388
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 20,
+      "name": "Hayano",
+      "seatTile": 113443,
+      "tileCount": 108,
+      "neighbours": [
+        257,
+        288,
+        295,
+        439
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 21,
+      "name": "Sugiishi",
+      "seatTile": 188881,
+      "tileCount": 95,
+      "neighbours": [
+        139,
+        163,
+        296,
+        421
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 22,
+      "name": "Akimine",
+      "seatTile": 269042,
+      "tileCount": 145,
+      "neighbours": [
+        131,
+        201,
+        229,
+        251,
+        395
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 23,
+      "name": "Nagabuchi",
+      "seatTile": 171184,
+      "tileCount": 97,
+      "neighbours": [
+        188,
+        345,
+        407,
+        442
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 24,
+      "name": "Yasubuchi",
+      "seatTile": 205030,
+      "tileCount": 155,
+      "neighbours": [
+        145,
+        183,
+        230,
+        335,
+        401
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 25,
+      "name": "Mizukubo",
+      "seatTile": 207861,
+      "tileCount": 158,
+      "neighbours": [
+        148,
+        180,
+        275,
+        315,
+        381
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 26,
+      "name": "Toyose",
+      "seatTile": 183041,
+      "tileCount": 137,
+      "neighbours": [
+        83,
+        197,
+        220,
+        244,
+        310,
+        350,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 27,
+      "name": "Umese",
+      "seatTile": 229802,
+      "tileCount": 99,
+      "neighbours": [
+        184,
+        217,
+        330,
+        362,
+        423,
+        432
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 28,
+      "name": "Kawayama",
+      "seatTile": 206755,
+      "tileCount": 145,
+      "neighbours": [
+        223,
+        225,
+        228,
+        262,
+        352,
+        399
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 29,
+      "name": "Hosokawa",
+      "seatTile": 54612,
+      "tileCount": 142,
+      "neighbours": [
+        146,
+        178,
+        215,
+        232,
+        267,
+        326,
+        340
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 30,
+      "name": "Morihara",
+      "seatTile": 78966,
+      "tileCount": 106,
+      "neighbours": [
+        124,
+        238,
+        278,
+        346,
+        427
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 31,
+      "name": "Kanehara",
+      "seatTile": 139627,
+      "tileCount": 107,
+      "neighbours": [
+        153,
+        157,
+        268,
+        279,
+        379,
+        417
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 32,
+      "name": "Hinoshima",
+      "seatTile": 60490,
+      "tileCount": 102,
+      "neighbours": [
+        207,
+        333,
+        343,
+        376
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 33,
+      "name": "Uchizaki",
+      "seatTile": 52894,
+      "tileCount": 122,
+      "neighbours": [
+        143,
+        254,
+        286,
+        323
+      ],
+      "coastal": true,
+      "seaLinks": [
+        138
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 34,
+      "name": "Ishioka",
+      "seatTile": 225185,
+      "tileCount": 139,
+      "neighbours": [
+        134,
+        179,
+        196,
+        198,
+        293,
+        316
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 35,
+      "name": "Hiraoka",
+      "seatTile": 258896,
+      "tileCount": 134,
+      "neighbours": [
+        177,
+        214,
+        218,
+        264,
+        298,
+        302,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 36,
+      "name": "Tachimura",
+      "seatTile": 227470,
+      "tileCount": 116,
+      "neighbours": [
+        151,
+        213,
+        216,
+        277
+      ],
+      "coastal": true,
+      "seaLinks": [
+        95,
+        233,
+        366
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 37,
+      "name": "Shirasaka",
+      "seatTile": 218740,
+      "tileCount": 106,
+      "neighbours": [
+        165,
+        191,
+        337,
+        354
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 38,
+      "name": "Hirosawa",
+      "seatTile": 24882,
+      "tileCount": 113,
+      "neighbours": [
+        247,
+        260,
+        305
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 39,
+      "name": "Kumosawa",
+      "seatTile": 121806,
+      "tileCount": 143,
+      "neighbours": [
+        132,
+        144,
+        176,
+        236,
+        239,
+        309,
+        341
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 40,
+      "name": "Okaura",
+      "seatTile": 234659,
+      "tileCount": 120,
+      "neighbours": [
+        167,
+        189,
+        221,
+        281
+      ],
+      "coastal": true,
+      "seaLinks": [
+        265
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 41,
+      "name": "Kamitani",
+      "seatTile": 170519,
+      "tileCount": 95,
+      "neighbours": [
+        255,
+        283,
+        349,
+        358,
+        402,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 42,
+      "name": "Nishimori",
+      "seatTile": 240534,
+      "tileCount": 130,
+      "neighbours": [
+        125,
+        202,
+        351
+      ],
+      "coastal": true,
+      "seaLinks": [
+        154,
+        184,
+        362
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 43,
+      "name": "Sakomori",
+      "seatTile": 36176,
+      "tileCount": 122,
+      "neighbours": [
+        133,
+        247,
+        317,
+        339,
+        382,
+        429
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 44,
+      "name": "Kagahashi",
+      "seatTile": 57028,
+      "tileCount": 112,
+      "neighbours": [
+        138,
+        160,
+        241,
+        359,
+        363,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 45,
+      "name": "Asata",
+      "seatTile": 287479,
+      "tileCount": 77,
+      "neighbours": [
+        147,
+        304,
+        419
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 46,
+      "name": "Kitano",
+      "seatTile": 96801,
+      "tileCount": 111,
+      "neighbours": [
+        162,
+        240,
+        312,
+        320
+      ],
+      "coastal": true,
+      "seaLinks": [
+        124
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 47,
+      "name": "Miyano",
+      "seatTile": 38021,
+      "tileCount": 115,
+      "neighbours": [
+        164,
+        186,
+        385,
+        424
+      ],
+      "coastal": true,
+      "seaLinks": [
+        226
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 48,
+      "name": "Matsuishi",
+      "seatTile": 180576,
+      "tileCount": 115,
+      "neighbours": [
+        140,
+        156,
+        203,
+        280,
+        386
+      ],
+      "coastal": true,
+      "seaLinks": [
+        367
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 49,
+      "name": "Yoshimine",
+      "seatTile": 154513,
+      "tileCount": 109,
+      "neighbours": [
+        137,
+        168,
+        303,
+        380,
+        384,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 50,
+      "name": "Takabuchi",
+      "seatTile": 207382,
+      "tileCount": 125,
+      "neighbours": [
+        123,
+        242,
+        318,
+        321,
+        324,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 51,
+      "name": "Narabuchi",
+      "seatTile": 39715,
+      "tileCount": 106,
+      "neighbours": [
+        227,
+        263,
+        355,
+        438
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 52,
+      "name": "Ichikubo",
+      "seatTile": 123615,
+      "tileCount": 106,
+      "neighbours": [
+        105,
+        176,
+        252,
+        269,
+        391
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 53,
+      "name": "Otase",
+      "seatTile": 221092,
+      "tileCount": 150,
+      "neighbours": [
+        165,
+        169,
+        174,
+        183,
+        383
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 54,
+      "name": "Nobese",
+      "seatTile": 171752,
+      "tileCount": 130,
+      "neighbours": [
+        158,
+        220,
+        231,
+        270,
+        291,
+        364
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 55,
+      "name": "Kiriyama",
+      "seatTile": 187240,
+      "tileCount": 115,
+      "neighbours": [
+        155,
+        300,
+        322,
+        416
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 56,
+      "name": "Wadakawa",
+      "seatTile": 189553,
+      "tileCount": 130,
+      "neighbours": [
+        181,
+        222,
+        284,
+        332,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 57,
+      "name": "Kurahara",
+      "seatTile": 273778,
+      "tileCount": 121,
+      "neighbours": [
+        152,
+        229,
+        302,
+        306,
+        357,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 58,
+      "name": "Inuhara",
+      "seatTile": 223927,
+      "tileCount": 139,
+      "neighbours": [
+        151,
+        180,
+        265,
+        282,
+        381
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 59,
+      "name": "Tamashima",
+      "seatTile": 228733,
+      "tileCount": 143,
+      "neighbours": [
+        134,
+        167,
+        196,
+        205,
+        261,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 60,
+      "name": "Tsuruzaki",
+      "seatTile": 254766,
+      "tileCount": 128,
+      "neighbours": [
+        201,
+        224,
+        251,
+        311,
+        342
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 61,
+      "name": "Fujioka",
+      "seatTile": 242835,
+      "tileCount": 108,
+      "neighbours": [
+        199,
+        246,
+        404,
+        435
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 62,
+      "name": "Tsuchioka",
+      "seatTile": 198508,
+      "tileCount": 118,
+      "neighbours": [
+        197,
+        230,
+        334,
+        350,
+        410,
+        418,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 63,
+      "name": "Sakumura",
+      "seatTile": 61727,
+      "tileCount": 130,
+      "neighbours": [
+        178,
+        192,
+        209,
+        289,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 64,
+      "name": "Kurosaka",
+      "seatTile": 250037,
+      "tileCount": 116,
+      "neighbours": [
+        149,
+        202,
+        211
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 65,
+      "name": "Higashisawa",
+      "seatTile": 194866,
+      "tileCount": 116,
+      "neighbours": [
+        107,
+        170,
+        223,
+        412,
+        420
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 66,
+      "name": "Tomisawa",
+      "seatTile": 200783,
+      "tileCount": 123,
+      "neighbours": [
+        116,
+        163,
+        225,
+        296,
+        325,
+        396
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 67,
+      "name": "Amaura",
+      "seatTile": 70620,
+      "tileCount": 143,
+      "neighbours": [
+        207,
+        238,
+        249,
+        276,
+        376,
+        427
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 68,
+      "name": "Hanatani",
+      "seatTile": 214340,
+      "tileCount": 137,
+      "neighbours": [
+        182,
+        185,
+        250,
+        307
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 69,
+      "name": "Minamimori",
+      "seatTile": 227994,
+      "tileCount": 111,
+      "neighbours": [
+        120,
+        210,
+        217,
+        245,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 70,
+      "name": "Hayamori",
+      "seatTile": 244723,
+      "tileCount": 115,
+      "neighbours": [
+        173,
+        219,
+        233,
+        253,
+        273
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 71,
+      "name": "Sugihashi",
+      "seatTile": 213791,
+      "tileCount": 134,
+      "neighbours": [
+        148,
+        172,
+        213,
+        275,
+        282,
+        313,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 72,
+      "name": "Akita",
+      "seatTile": 130716,
+      "tileCount": 131,
+      "neighbours": [
+        194,
+        236,
+        279,
+        299,
+        309,
+        379
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 73,
+      "name": "Nagano",
+      "seatTile": 9979,
+      "tileCount": 89,
+      "neighbours": [
+        234,
+        292
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 74,
+      "name": "Yasuno",
+      "seatTile": 220448,
+      "tileCount": 94,
+      "neighbours": [
+        228,
+        259,
+        369,
+        414,
+        437
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 75,
+      "name": "Mizuishi",
+      "seatTile": 213406,
+      "tileCount": 109,
+      "neighbours": [
+        191,
+        212,
+        308
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 76,
+      "name": "Toyomine",
+      "seatTile": 221570,
+      "tileCount": 146,
+      "neighbours": [
+        166,
+        189,
+        208,
+        221,
+        265,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 77,
+      "name": "Umemine",
+      "seatTile": 267807,
+      "tileCount": 102,
+      "neighbours": [
+        159,
+        214,
+        264,
+        357
+      ],
+      "coastal": true,
+      "seaLinks": [
+        152
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 78,
+      "name": "Kawabuchi",
+      "seatTile": 223283,
+      "tileCount": 144,
+      "neighbours": [
+        154,
+        171,
+        182,
+        185,
+        216,
+        277
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 79,
+      "name": "Hosokubo",
+      "seatTile": 67112,
+      "tileCount": 124,
+      "neighbours": [
+        232,
+        266,
+        289,
+        340
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 80,
+      "name": "Morise",
+      "seatTile": 51725,
+      "tileCount": 90,
+      "neighbours": [
+        243,
+        314,
+        323,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 81,
+      "name": "Kanese",
+      "seatTile": 250550,
+      "tileCount": 112,
+      "neighbours": [
+        177,
+        218,
+        294,
+        331,
+        435
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 82,
+      "name": "Hinoyama",
+      "seatTile": 48088,
+      "tileCount": 141,
+      "neighbours": [
+        160,
+        215,
+        241,
+        256,
+        267,
+        339
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 83,
+      "name": "Uchikawa",
+      "seatTile": 185434,
+      "tileCount": 144,
+      "neighbours": [
+        26,
+        197,
+        220,
+        231,
+        300,
+        413
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 84,
+      "name": "Ishihara",
+      "seatTile": 213878,
+      "tileCount": 130,
+      "neighbours": [
+        187,
+        198,
+        316,
+        325,
+        344,
+        399
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 85,
+      "name": "Hirahara",
+      "seatTile": 109298,
+      "tileCount": 120,
+      "neighbours": [
+        239,
+        240,
+        288,
+        312,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 86,
+      "name": "Tachishima",
+      "seatTile": 173475,
+      "tileCount": 112,
+      "neighbours": [
+        190,
+        195,
+        283,
+        371,
+        402
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 87,
+      "name": "Shirazaki",
+      "seatTile": 92657,
+      "tileCount": 107,
+      "neighbours": [
+        162,
+        328,
+        356
+      ],
+      "coastal": true,
+      "seaLinks": [
+        278
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 88,
+      "name": "Hirooka",
+      "seatTile": 48712,
+      "tileCount": 119,
+      "neighbours": [
+        160,
+        164,
+        254,
+        286,
+        363,
+        390
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 89,
+      "name": "Kumooka",
+      "seatTile": 170539,
+      "tileCount": 126,
+      "neighbours": [
+        200,
+        244,
+        255,
+        271,
+        291,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 90,
+      "name": "Okamura",
+      "seatTile": 234701,
+      "tileCount": 102,
+      "neighbours": [
+        196,
+        293,
+        388
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 91,
+      "name": "Kamisaka",
+      "seatTile": 294603,
+      "tileCount": 93,
+      "neighbours": [
+        258,
+        304,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 92,
+      "name": "Nishisawa",
+      "seatTile": 238118,
+      "tileCount": 89,
+      "neighbours": [
+        330,
+        361,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 93,
+      "name": "Sakosawa",
+      "seatTile": 67743,
+      "tileCount": 94,
+      "neighbours": [
+        138,
+        161,
+        285,
+        359
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 94,
+      "name": "Kagaura",
+      "seatTile": 252964,
+      "tileCount": 119,
+      "neighbours": [
+        199,
+        224,
+        246,
+        298,
+        311,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 95,
+      "name": "Asatani",
+      "seatTile": 237600,
+      "tileCount": 94,
+      "neighbours": [
+        253,
+        353,
+        366,
+        378
+      ],
+      "coastal": true,
+      "seaLinks": [
+        36,
+        151
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 96,
+      "name": "Kitamori",
+      "seatTile": 70601,
+      "tileCount": 103,
+      "neighbours": [
+        207,
+        249,
+        333,
+        398
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 97,
+      "name": "Miyamori",
+      "seatTile": 125941,
+      "tileCount": 98,
+      "neighbours": [
+        257,
+        279,
+        299
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 98,
+      "name": "Matsuhashi",
+      "seatTile": 209808,
+      "tileCount": 124,
+      "neighbours": [
+        127,
+        169,
+        335,
+        337,
+        354,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 99,
+      "name": "Yoshita",
+      "seatTile": 49363,
+      "tileCount": 95,
+      "neighbours": [
+        243,
+        319
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 100,
+      "name": "Takano",
+      "seatTile": 209073,
+      "tileCount": 112,
+      "neighbours": [
+        166,
+        208,
+        235,
+        315
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 101,
+      "name": "Narano",
+      "seatTile": 51025,
+      "tileCount": 123,
+      "neighbours": [
+        146,
+        178,
+        209,
+        227,
+        326,
+        355
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 102,
+      "name": "Ichiishi",
+      "seatTile": 60508,
+      "tileCount": 113,
+      "neighbours": [
+        192,
+        276,
+        343,
+        365,
+        376,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 103,
+      "name": "Otamine",
+      "seatTile": 52169,
+      "tileCount": 69,
+      "neighbours": [
+        343,
+        436
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 104,
+      "name": "Nobemine",
+      "seatTile": 149769,
+      "tileCount": 106,
+      "neighbours": [
+        137,
+        272,
+        338,
+        430
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 105,
+      "name": "Kiribuchi",
+      "seatTile": 117063,
+      "tileCount": 102,
+      "neighbours": [
+        52,
+        176,
+        252,
+        274,
+        341,
+        422
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 106,
+      "name": "Wadakubo",
+      "seatTile": 195487,
+      "tileCount": 122,
+      "neighbours": [
+        145,
+        222,
+        284,
+        321,
+        324,
+        394
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 107,
+      "name": "Kurase",
+      "seatTile": 200228,
+      "tileCount": 127,
+      "neighbours": [
+        65,
+        170,
+        223,
+        262,
+        321,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 108,
+      "name": "Inuse",
+      "seatTile": 242404,
+      "tileCount": 116,
+      "neighbours": [
+        167,
+        281,
+        348,
+        370
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 109,
+      "name": "Tamayama",
+      "seatTile": 69446,
+      "tileCount": 122,
+      "neighbours": [
+        192,
+        238,
+        276,
+        346,
+        411
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 110,
+      "name": "Tsurukawa",
+      "seatTile": 160448,
+      "tileCount": 121,
+      "neighbours": [
+        270,
+        290,
+        364,
+        380,
+        384,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 111,
+      "name": "Fujihara",
+      "seatTile": 31993,
+      "tileCount": 119,
+      "neighbours": [
+        133,
+        193,
+        263,
+        301,
+        317,
+        438
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 112,
+      "name": "Tsuchihara",
+      "seatTile": 32698,
+      "tileCount": 88,
+      "neighbours": [
+        226,
+        297
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 113,
+      "name": "Sakushima",
+      "seatTile": 61175,
+      "tileCount": 143,
+      "neighbours": [
+        161,
+        215,
+        241,
+        266,
+        340,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 114,
+      "name": "Kurozaki",
+      "seatTile": 134323,
+      "tileCount": 94,
+      "neighbours": [
+        269,
+        329,
+        391,
+        403
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 115,
+      "name": "Higashioka",
+      "seatTile": 101547,
+      "tileCount": 98,
+      "neighbours": [
+        240,
+        295,
+        320,
+        439
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 116,
+      "name": "Tomioka",
+      "seatTile": 194250,
+      "tileCount": 124,
+      "neighbours": [
+        66,
+        156,
+        225,
+        296,
+        352,
+        420,
+        421
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 117,
+      "name": "Amamura",
+      "seatTile": 190760,
+      "tileCount": 115,
+      "neighbours": [
+        181,
+        310,
+        332,
+        350,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 118,
+      "name": "Hanasaka",
+      "seatTile": 162198,
+      "tileCount": 97,
+      "neighbours": [
+        255,
+        271,
+        358,
+        374
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 119,
+      "name": "Minamisawa",
+      "seatTile": 233923,
+      "tileCount": 84,
+      "neighbours": [
+        210,
+        389,
+        404
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 120,
+      "name": "Hayasawa",
+      "seatTile": 222652,
+      "tileCount": 101,
+      "neighbours": [
+        69,
+        217,
+        307,
+        432
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 121,
+      "name": "Sugiura",
+      "seatTile": 118811,
+      "tileCount": 123,
+      "neighbours": [
+        239,
+        257,
+        288,
+        299,
+        309
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 122,
+      "name": "Akitani",
+      "seatTile": 16538,
+      "tileCount": 87,
+      "neighbours": [
+        248,
+        292,
+        305
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 123,
+      "name": "Nagamori",
+      "seatTile": 215719,
+      "tileCount": 131,
+      "neighbours": [
+        50,
+        174,
+        183,
+        242,
+        318,
+        373,
+        383
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 124,
+      "name": "Yasumori",
+      "seatTile": 82522,
+      "tileCount": 100,
+      "neighbours": [
+        30,
+        278,
+        327,
+        427
+      ],
+      "coastal": true,
+      "seaLinks": [
+        46
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 125,
+      "name": "Mizuhashi",
+      "seatTile": 250057,
+      "tileCount": 143,
+      "neighbours": [
+        42,
+        202,
+        211,
+        219,
+        351,
+        440
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 126,
+      "name": "Toyota",
+      "seatTile": 149141,
+      "tileCount": 118,
+      "neighbours": [
+        153,
+        237,
+        268,
+        290,
+        384
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 127,
+      "name": "Umeta",
+      "seatTile": 208037,
+      "tileCount": 128,
+      "neighbours": [
+        98,
+        191,
+        308,
+        334,
+        337,
+        400,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 128,
+      "name": "Kawano",
+      "seatTile": 32623,
+      "tileCount": 114,
+      "neighbours": [
+        18,
+        247,
+        256,
+        260,
+        287,
+        382
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 129,
+      "name": "Hosoishi",
+      "seatTile": 34429,
+      "tileCount": 138,
+      "neighbours": [
+        18,
+        164,
+        287,
+        385
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 130,
+      "name": "Morimine",
+      "seatTile": 180044,
+      "tileCount": 113,
+      "neighbours": [
+        244,
+        310,
+        332,
+        349,
+        426,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 131,
+      "name": "Kanemine",
+      "seatTile": 263676,
+      "tileCount": 125,
+      "neighbours": [
+        22,
+        229,
+        251,
+        298,
+        302,
+        311,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 132,
+      "name": "Hinobuchi",
+      "seatTile": 112883,
+      "tileCount": 112,
+      "neighbours": [
+        39,
+        239,
+        341,
+        347,
+        422,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 133,
+      "name": "Uchikubo",
+      "seatTile": 27841,
+      "tileCount": 153,
+      "neighbours": [
+        43,
+        111,
+        247,
+        248,
+        301,
+        305,
+        317
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 134,
+      "name": "Ishise",
+      "seatTile": 222791,
+      "tileCount": 137,
+      "neighbours": [
+        34,
+        59,
+        196,
+        205,
+        316,
+        344
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 135,
+      "name": "Hirase",
+      "seatTile": 213318,
+      "tileCount": 109,
+      "neighbours": [
+        259,
+        262,
+        318,
+        393,
+        437
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 136,
+      "name": "Tachiyama",
+      "seatTile": 283894,
+      "tileCount": 121,
+      "neighbours": [
+        152,
+        304,
+        306,
+        336,
+        360,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 137,
+      "name": "Shirakawa",
+      "seatTile": 157498,
+      "tileCount": 126,
+      "neighbours": [
+        49,
+        104,
+        168,
+        345,
+        430
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 138,
+      "name": "Hirohara",
+      "seatTile": 60017,
+      "tileCount": 146,
+      "neighbours": [
+        44,
+        93,
+        286,
+        359,
+        363
+      ],
+      "coastal": true,
+      "seaLinks": [
+        33
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 139,
+      "name": "Kumohara",
+      "seatTile": 181155,
+      "tileCount": 106,
+      "neighbours": [
+        21,
+        156,
+        280,
+        386,
+        421
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 140,
+      "name": "Okashima",
+      "seatTile": 183561,
+      "tileCount": 106,
+      "neighbours": [
+        48,
+        203,
+        367,
+        377,
+        412
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 141,
+      "name": "Kamizaki",
+      "seatTile": 203146,
+      "tileCount": 80,
+      "neighbours": [
+        163,
+        372,
+        396
+      ],
+      "coastal": true,
+      "seaLinks": [
+        235
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 142,
+      "name": "Nishioka",
+      "seatTile": 101576,
+      "tileCount": 121,
+      "neighbours": [
+        15,
+        162,
+        312,
+        328,
+        347,
+        356,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 143,
+      "name": "Sakooka",
+      "seatTile": 47545,
+      "tileCount": 107,
+      "neighbours": [
+        33,
+        186,
+        254,
+        323,
+        424,
+        431
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 144,
+      "name": "Kagamura",
+      "seatTile": 128952,
+      "tileCount": 132,
+      "neighbours": [
+        39,
+        176,
+        194,
+        236,
+        269,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 145,
+      "name": "Asasaka",
+      "seatTile": 202636,
+      "tileCount": 133,
+      "neighbours": [
+        24,
+        106,
+        183,
+        242,
+        284,
+        324,
+        401
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 146,
+      "name": "Kitasawa",
+      "seatTile": 46277,
+      "tileCount": 136,
+      "neighbours": [
+        29,
+        101,
+        263,
+        267,
+        326,
+        355,
+        429
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 147,
+      "name": "Miyasawa",
+      "seatTile": 279747,
+      "tileCount": 106,
+      "neighbours": [
+        45,
+        229,
+        306,
+        395,
+        419
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 148,
+      "name": "Matsuura",
+      "seatTile": 207252,
+      "tileCount": 123,
+      "neighbours": [
+        25,
+        71,
+        172,
+        275
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 149,
+      "name": "Yoshitani",
+      "seatTile": 256580,
+      "tileCount": 101,
+      "neighbours": [
+        64,
+        211,
+        368
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 150,
+      "name": "Takamori",
+      "seatTile": 201521,
+      "tileCount": 100,
+      "neighbours": [
+        2,
+        212,
+        322
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 151,
+      "name": "Naramori",
+      "seatTile": 226295,
+      "tileCount": 113,
+      "neighbours": [
+        36,
+        58,
+        213,
+        282
+      ],
+      "coastal": true,
+      "seaLinks": [
+        95,
+        353,
+        366
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 152,
+      "name": "Ichihashi",
+      "seatTile": 278530,
+      "tileCount": 117,
+      "neighbours": [
+        57,
+        136,
+        306,
+        336,
+        357
+      ],
+      "coastal": true,
+      "seaLinks": [
+        77
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 153,
+      "name": "Otata",
+      "seatTile": 143186,
+      "tileCount": 129,
+      "neighbours": [
+        31,
+        126,
+        237,
+        268,
+        417
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 154,
+      "name": "Nobeta",
+      "seatTile": 229823,
+      "tileCount": 141,
+      "neighbours": [
+        78,
+        182,
+        216,
+        362,
+        423
+      ],
+      "coastal": true,
+      "seaLinks": [
+        42
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 155,
+      "name": "Kirino",
+      "seatTile": 192587,
+      "tileCount": 121,
+      "neighbours": [
+        2,
+        55,
+        175,
+        300,
+        322,
+        413
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 156,
+      "name": "Wadaishi",
+      "seatTile": 186518,
+      "tileCount": 112,
+      "neighbours": [
+        48,
+        116,
+        139,
+        203,
+        386,
+        420,
+        421
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 157,
+      "name": "Kuramine",
+      "seatTile": 141425,
+      "tileCount": 131,
+      "neighbours": [
+        31,
+        194,
+        268,
+        303,
+        338,
+        379
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 158,
+      "name": "Inumine",
+      "seatTile": 175333,
+      "tileCount": 123,
+      "neighbours": [
+        54,
+        231,
+        270,
+        300,
+        407,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 159,
+      "name": "Tamabuchi",
+      "seatTile": 263633,
+      "tileCount": 125,
+      "neighbours": [
+        17,
+        77,
+        264,
+        331
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 160,
+      "name": "Tsurukubo",
+      "seatTile": 48101,
+      "tileCount": 153,
+      "neighbours": [
+        18,
+        44,
+        82,
+        88,
+        241,
+        256,
+        363,
+        390
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 161,
+      "name": "Fujise",
+      "seatTile": 67136,
+      "tileCount": 118,
+      "neighbours": [
+        7,
+        93,
+        113,
+        266,
+        285,
+        359,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 162,
+      "name": "Tsuchise",
+      "seatTile": 94430,
+      "tileCount": 114,
+      "neighbours": [
+        46,
+        87,
+        142,
+        312,
+        356
+      ],
+      "coastal": true,
+      "seaLinks": [
+        278
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 163,
+      "name": "Sakuyama",
+      "seatTile": 196610,
+      "tileCount": 121,
+      "neighbours": [
+        21,
+        66,
+        141,
+        296,
+        396
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 164,
+      "name": "Kurokawa",
+      "seatTile": 40980,
+      "tileCount": 130,
+      "neighbours": [
+        18,
+        47,
+        88,
+        129,
+        254,
+        385,
+        390,
+        424
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 165,
+      "name": "Higashihara",
+      "seatTile": 222293,
+      "tileCount": 114,
+      "neighbours": [
+        37,
+        53,
+        169,
+        354
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 166,
+      "name": "Tomihara",
+      "seatTile": 215016,
+      "tileCount": 145,
+      "neighbours": [
+        76,
+        100,
+        208,
+        265,
+        315,
+        381
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 167,
+      "name": "Amashima",
+      "seatTile": 234672,
+      "tileCount": 136,
+      "neighbours": [
+        40,
+        59,
+        108,
+        189,
+        261,
+        281,
+        370,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 168,
+      "name": "Hanazaki",
+      "seatTile": 162250,
+      "tileCount": 108,
+      "neighbours": [
+        49,
+        137,
+        270,
+        345,
+        380,
+        442
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 169,
+      "name": "Minamioka",
+      "seatTile": 215150,
+      "tileCount": 134,
+      "neighbours": [
+        53,
+        98,
+        165,
+        183,
+        335,
+        354
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 170,
+      "name": "Hayaoka",
+      "seatTile": 193092,
+      "tileCount": 117,
+      "neighbours": [
+        65,
+        107,
+        321,
+        377,
+        394,
+        412
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 171,
+      "name": "Sugimura",
+      "seatTile": 217936,
+      "tileCount": 121,
+      "neighbours": [
+        10,
+        78,
+        185,
+        277,
+        313,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 172,
+      "name": "Akisaka",
+      "seatTile": 208427,
+      "tileCount": 117,
+      "neighbours": [
+        10,
+        71,
+        148,
+        313
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 173,
+      "name": "Nagasawa",
+      "seatTile": 248302,
+      "tileCount": 96,
+      "neighbours": [
+        11,
+        70,
+        253,
+        392
+      ],
+      "coastal": true,
+      "seaLinks": [
+        219
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 174,
+      "name": "Yasusawa",
+      "seatTile": 223458,
+      "tileCount": 112,
+      "neighbours": [
+        12,
+        53,
+        123,
+        373,
+        383
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 175,
+      "name": "Mizuura",
+      "seatTile": 197931,
+      "tileCount": 116,
+      "neighbours": [
+        2,
+        155,
+        334,
+        400,
+        413,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 176,
+      "name": "Toyotani",
+      "seatTile": 123008,
+      "tileCount": 109,
+      "neighbours": [
+        39,
+        52,
+        105,
+        144,
+        269,
+        341
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 177,
+      "name": "Umetani",
+      "seatTile": 251751,
+      "tileCount": 113,
+      "neighbours": [
+        35,
+        81,
+        218,
+        246,
+        406,
+        435
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 178,
+      "name": "Kawamori",
+      "seatTile": 58764,
+      "tileCount": 143,
+      "neighbours": [
+        29,
+        63,
+        101,
+        209,
+        232,
+        289,
+        326
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 179,
+      "name": "Hosohashi",
+      "seatTile": 227577,
+      "tileCount": 96,
+      "neighbours": [
+        34,
+        293,
+        369,
+        414
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 180,
+      "name": "Morita",
+      "seatTile": 215594,
+      "tileCount": 131,
+      "neighbours": [
+        25,
+        58,
+        275,
+        282,
+        381
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 181,
+      "name": "Kaneta",
+      "seatTile": 194916,
+      "tileCount": 134,
+      "neighbours": [
+        56,
+        117,
+        230,
+        284,
+        332,
+        401,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 182,
+      "name": "Hinono",
+      "seatTile": 222079,
+      "tileCount": 141,
+      "neighbours": [
+        68,
+        78,
+        154,
+        185,
+        307,
+        423,
+        432
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 183,
+      "name": "Uchiishi",
+      "seatTile": 212163,
+      "tileCount": 158,
+      "neighbours": [
+        24,
+        53,
+        123,
+        145,
+        169,
+        242,
+        335,
+        383
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 184,
+      "name": "Ishimine",
+      "seatTile": 235755,
+      "tileCount": 90,
+      "neighbours": [
+        27,
+        330,
+        362
+      ],
+      "coastal": true,
+      "seaLinks": [
+        42,
+        202
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 185,
+      "name": "Hiramine",
+      "seatTile": 217328,
+      "tileCount": 133,
+      "neighbours": [
+        10,
+        68,
+        78,
+        171,
+        182,
+        250
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 186,
+      "name": "Tachibuchi",
+      "seatTile": 40414,
+      "tileCount": 131,
+      "neighbours": [
+        1,
+        47,
+        143,
+        226,
+        314,
+        424,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 187,
+      "name": "Shirakubo",
+      "seatTile": 210297,
+      "tileCount": 123,
+      "neighbours": [
+        84,
+        325,
+        344,
+        372,
+        396
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 188,
+      "name": "Hirose",
+      "seatTile": 177133,
+      "tileCount": 90,
+      "neighbours": [
+        23,
+        407,
+        416
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 189,
+      "name": "Kumose",
+      "seatTile": 228716,
+      "tileCount": 112,
+      "neighbours": [
+        40,
+        76,
+        167,
+        221,
+        408,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 190,
+      "name": "Okayama",
+      "seatTile": 180026,
+      "tileCount": 105,
+      "neighbours": [
+        86,
+        222,
+        349,
+        371,
+        402,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 191,
+      "name": "Kamikawa",
+      "seatTile": 215180,
+      "tileCount": 119,
+      "neighbours": [
+        37,
+        75,
+        127,
+        308,
+        337
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 192,
+      "name": "Nishihara",
+      "seatTile": 61714,
+      "tileCount": 148,
+      "neighbours": [
+        14,
+        63,
+        102,
+        109,
+        209,
+        276,
+        365,
+        411
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 193,
+      "name": "Sakohara",
+      "seatTile": 27820,
+      "tileCount": 116,
+      "neighbours": [
+        5,
+        111,
+        301,
+        438
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 194,
+      "name": "Kagashima",
+      "seatTile": 135487,
+      "tileCount": 145,
+      "neighbours": [
+        6,
+        72,
+        144,
+        157,
+        236,
+        338,
+        379,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 195,
+      "name": "Asazaki",
+      "seatTile": 177035,
+      "tileCount": 89,
+      "neighbours": [
+        8,
+        86,
+        367,
+        371
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 196,
+      "name": "Kitaoka",
+      "seatTile": 229935,
+      "tileCount": 119,
+      "neighbours": [
+        34,
+        59,
+        90,
+        134,
+        261,
+        293,
+        388
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 197,
+      "name": "Miyaoka",
+      "seatTile": 190185,
+      "tileCount": 113,
+      "neighbours": [
+        26,
+        62,
+        83,
+        350,
+        413,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 198,
+      "name": "Matsumura",
+      "seatTile": 219242,
+      "tileCount": 129,
+      "neighbours": [
+        34,
+        84,
+        228,
+        316,
+        399,
+        414
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 199,
+      "name": "Yoshisaka",
+      "seatTile": 245227,
+      "tileCount": 111,
+      "neighbours": [
+        61,
+        94,
+        224,
+        246,
+        404
+      ],
+      "coastal": true,
+      "seaLinks": [
+        0,
+        389
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 200,
+      "name": "Takasawa",
+      "seatTile": 165789,
+      "tileCount": 122,
+      "neighbours": [
+        89,
+        271,
+        291,
+        364,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 201,
+      "name": "Narasawa",
+      "seatTile": 263100,
+      "tileCount": 92,
+      "neighbours": [
+        22,
+        60,
+        251,
+        342
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 202,
+      "name": "Ichiura",
+      "seatTile": 245286,
+      "tileCount": 141,
+      "neighbours": [
+        42,
+        64,
+        125,
+        211
+      ],
+      "coastal": true,
+      "seaLinks": [
+        184,
+        362
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 203,
+      "name": "Otatani",
+      "seatTile": 187718,
+      "tileCount": 98,
+      "neighbours": [
+        48,
+        140,
+        156,
+        412,
+        420
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 204,
+      "name": "Nobetani",
+      "seatTile": 51587,
+      "tileCount": 94,
+      "neighbours": [
+        14,
+        365,
+        436
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 205,
+      "name": "Kirimori",
+      "seatTile": 221587,
+      "tileCount": 129,
+      "neighbours": [
+        4,
+        59,
+        134,
+        344,
+        408,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 206,
+      "name": "Wadahashi",
+      "seatTile": 241778,
+      "tileCount": 78,
+      "neighbours": [
+        11,
+        353,
+        378
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 207,
+      "name": "Kurata",
+      "seatTile": 67635,
+      "tileCount": 107,
+      "neighbours": [
+        32,
+        67,
+        96,
+        249,
+        333,
+        376
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 208,
+      "name": "Inuta",
+      "seatTile": 214432,
+      "tileCount": 98,
+      "neighbours": [
+        76,
+        100,
+        166,
+        235,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 209,
+      "name": "Tamano",
+      "seatTile": 55776,
+      "tileCount": 130,
+      "neighbours": [
+        14,
+        63,
+        101,
+        178,
+        192,
+        227
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 210,
+      "name": "Tsuruishi",
+      "seatTile": 231552,
+      "tileCount": 95,
+      "neighbours": [
+        0,
+        69,
+        119,
+        245
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 211,
+      "name": "Fujimine",
+      "seatTile": 253616,
+      "tileCount": 112,
+      "neighbours": [
+        16,
+        64,
+        125,
+        149,
+        202,
+        368,
+        440
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 212,
+      "name": "Tsuchimine",
+      "seatTile": 207464,
+      "tileCount": 109,
+      "neighbours": [
+        2,
+        75,
+        150,
+        308,
+        400
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 213,
+      "name": "Sakubuchi",
+      "seatTile": 222121,
+      "tileCount": 119,
+      "neighbours": [
+        36,
+        71,
+        151,
+        277,
+        282,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 214,
+      "name": "Kurokubo",
+      "seatTile": 266628,
+      "tileCount": 109,
+      "neighbours": [
+        35,
+        77,
+        264,
+        302,
+        357
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 215,
+      "name": "Higashise",
+      "seatTile": 54031,
+      "tileCount": 135,
+      "neighbours": [
+        29,
+        82,
+        113,
+        241,
+        267,
+        340
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 216,
+      "name": "Tomise",
+      "seatTile": 228051,
+      "tileCount": 115,
+      "neighbours": [
+        36,
+        78,
+        154,
+        277
+      ],
+      "coastal": true,
+      "seaLinks": [
+        233
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 217,
+      "name": "Amayama",
+      "seatTile": 228005,
+      "tileCount": 119,
+      "neighbours": [
+        27,
+        69,
+        120,
+        330,
+        409,
+        432
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 218,
+      "name": "Hanakawa",
+      "seatTile": 256504,
+      "tileCount": 96,
+      "neighbours": [
+        35,
+        81,
+        177,
+        264,
+        331
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 219,
+      "name": "Minamihara",
+      "seatTile": 248284,
+      "tileCount": 101,
+      "neighbours": [
+        70,
+        125,
+        273,
+        351
+      ],
+      "coastal": true,
+      "seaLinks": [
+        173,
+        440
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 220,
+      "name": "Hayahara",
+      "seatTile": 178289,
+      "tileCount": 127,
+      "neighbours": [
+        26,
+        54,
+        83,
+        231,
+        291,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 221,
+      "name": "Sugishima",
+      "seatTile": 228112,
+      "tileCount": 86,
+      "neighbours": [
+        40,
+        76,
+        189,
+        265
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 222,
+      "name": "Akizaki",
+      "seatTile": 187161,
+      "tileCount": 134,
+      "neighbours": [
+        8,
+        56,
+        106,
+        190,
+        284,
+        371,
+        394,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 223,
+      "name": "Nagaoka",
+      "seatTile": 200811,
+      "tileCount": 118,
+      "neighbours": [
+        28,
+        65,
+        107,
+        262,
+        352,
+        420
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 224,
+      "name": "Yasuoka",
+      "seatTile": 249402,
+      "tileCount": 103,
+      "neighbours": [
+        60,
+        94,
+        199,
+        311
+      ],
+      "coastal": true,
+      "seaLinks": [
+        0,
+        389
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 225,
+      "name": "Mizumura",
+      "seatTile": 202579,
+      "tileCount": 114,
+      "neighbours": [
+        28,
+        66,
+        116,
+        325,
+        352,
+        399
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 226,
+      "name": "Toyosaka",
+      "seatTile": 36259,
+      "tileCount": 103,
+      "neighbours": [
+        1,
+        112,
+        186,
+        297
+      ],
+      "coastal": true,
+      "seaLinks": [
+        47
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 227,
+      "name": "Umesaka",
+      "seatTile": 48041,
+      "tileCount": 104,
+      "neighbours": [
+        14,
+        51,
+        101,
+        209,
+        355
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 228,
+      "name": "Kawasawa",
+      "seatTile": 214491,
+      "tileCount": 131,
+      "neighbours": [
+        28,
+        74,
+        198,
+        399,
+        414,
+        437
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 229,
+      "name": "Hosoura",
+      "seatTile": 273197,
+      "tileCount": 123,
+      "neighbours": [
+        22,
+        57,
+        131,
+        147,
+        306,
+        395,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 230,
+      "name": "Moritani",
+      "seatTile": 200280,
+      "tileCount": 139,
+      "neighbours": [
+        24,
+        62,
+        181,
+        335,
+        401,
+        410,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 231,
+      "name": "Kanetani",
+      "seatTile": 178895,
+      "tileCount": 106,
+      "neighbours": [
+        54,
+        83,
+        158,
+        220,
+        300
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 232,
+      "name": "Hinomori",
+      "seatTile": 62345,
+      "tileCount": 113,
+      "neighbours": [
+        29,
+        79,
+        178,
+        289,
+        340
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 233,
+      "name": "Uchihashi",
+      "seatTile": 237585,
+      "tileCount": 115,
+      "neighbours": [
+        70,
+        253,
+        273,
+        366
+      ],
+      "coastal": true,
+      "seaLinks": [
+        36,
+        216
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 234,
+      "name": "Ishita",
+      "seatTile": 15332,
+      "tileCount": 103,
+      "neighbours": [
+        5,
+        73,
+        248,
+        292
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 235,
+      "name": "Hirata",
+      "seatTile": 209680,
+      "tileCount": 105,
+      "neighbours": [
+        4,
+        100,
+        208,
+        372,
+        415
+      ],
+      "coastal": true,
+      "seaLinks": [
+        141
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 236,
+      "name": "Tachino",
+      "seatTile": 128942,
+      "tileCount": 106,
+      "neighbours": [
+        39,
+        72,
+        144,
+        194,
+        309
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 237,
+      "name": "Shiraishi",
+      "seatTile": 149725,
+      "tileCount": 118,
+      "neighbours": [
+        13,
+        126,
+        153,
+        290
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 238,
+      "name": "Hiromine",
+      "seatTile": 74794,
+      "tileCount": 106,
+      "neighbours": [
+        30,
+        67,
+        109,
+        346,
+        427
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 239,
+      "name": "Kumomine",
+      "seatTile": 115848,
+      "tileCount": 135,
+      "neighbours": [
+        39,
+        85,
+        121,
+        132,
+        288,
+        309,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 240,
+      "name": "Okabuchi",
+      "seatTile": 103936,
+      "tileCount": 112,
+      "neighbours": [
+        46,
+        85,
+        115,
+        312,
+        320,
+        439
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 241,
+      "name": "Kamikubo",
+      "seatTile": 54043,
+      "tileCount": 125,
+      "neighbours": [
+        44,
+        82,
+        113,
+        160,
+        215,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 242,
+      "name": "Nishise",
+      "seatTile": 209178,
+      "tileCount": 120,
+      "neighbours": [
+        50,
+        123,
+        145,
+        183,
+        324
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 243,
+      "name": "Sakose",
+      "seatTile": 49354,
+      "tileCount": 105,
+      "neighbours": [
+        1,
+        80,
+        99,
+        314,
+        319
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 244,
+      "name": "Kagayama",
+      "seatTile": 177674,
+      "tileCount": 113,
+      "neighbours": [
+        26,
+        89,
+        130,
+        310,
+        387,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 245,
+      "name": "Asakawa",
+      "seatTile": 233940,
+      "tileCount": 79,
+      "neighbours": [
+        0,
+        69,
+        210,
+        361,
+        409
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 246,
+      "name": "Kitahara",
+      "seatTile": 248789,
+      "tileCount": 100,
+      "neighbours": [
+        61,
+        94,
+        177,
+        199,
+        406,
+        435
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 247,
+      "name": "Miyahara",
+      "seatTile": 29637,
+      "tileCount": 113,
+      "neighbours": [
+        38,
+        43,
+        128,
+        133,
+        305,
+        382
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 248,
+      "name": "Matsushima",
+      "seatTile": 20695,
+      "tileCount": 111,
+      "neighbours": [
+        5,
+        122,
+        133,
+        234,
+        292,
+        301,
+        305
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 249,
+      "name": "Yoshizaki",
+      "seatTile": 75964,
+      "tileCount": 121,
+      "neighbours": [
+        3,
+        67,
+        96,
+        207,
+        327,
+        398,
+        427
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 250,
+      "name": "Takaoka",
+      "seatTile": 211374,
+      "tileCount": 105,
+      "neighbours": [
+        10,
+        68,
+        185
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 251,
+      "name": "Naraoka",
+      "seatTile": 262497,
+      "tileCount": 103,
+      "neighbours": [
+        22,
+        60,
+        131,
+        201,
+        311
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 252,
+      "name": "Ichimura",
+      "seatTile": 117071,
+      "tileCount": 95,
+      "neighbours": [
+        52,
+        105,
+        274
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 253,
+      "name": "Otasaka",
+      "seatTile": 242354,
+      "tileCount": 103,
+      "neighbours": [
+        11,
+        70,
+        95,
+        173,
+        233,
+        366,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 254,
+      "name": "Nobesaka",
+      "seatTile": 46343,
+      "tileCount": 131,
+      "neighbours": [
+        33,
+        88,
+        143,
+        164,
+        286,
+        424
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 255,
+      "name": "Kirisawa",
+      "seatTile": 168150,
+      "tileCount": 107,
+      "neighbours": [
+        41,
+        89,
+        118,
+        271,
+        358,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 256,
+      "name": "Wadaura",
+      "seatTile": 40954,
+      "tileCount": 139,
+      "neighbours": [
+        18,
+        82,
+        128,
+        160,
+        339,
+        382
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 257,
+      "name": "Kuratani",
+      "seatTile": 119395,
+      "tileCount": 97,
+      "neighbours": [
+        20,
+        97,
+        121,
+        299
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 258,
+      "name": "Inutani",
+      "seatTile": 293404,
+      "tileCount": 80,
+      "neighbours": [
+        9,
+        91,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 259,
+      "name": "Tamamori",
+      "seatTile": 220460,
+      "tileCount": 110,
+      "neighbours": [
+        12,
+        74,
+        135,
+        318,
+        369,
+        373,
+        437
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 260,
+      "name": "Tsuruhashi",
+      "seatTile": 28463,
+      "tileCount": 87,
+      "neighbours": [
+        38,
+        128,
+        287
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 261,
+      "name": "Fujita",
+      "seatTile": 234685,
+      "tileCount": 112,
+      "neighbours": [
+        19,
+        59,
+        167,
+        196,
+        370,
+        388
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 262,
+      "name": "Tsuchita",
+      "seatTile": 206767,
+      "tileCount": 124,
+      "neighbours": [
+        28,
+        107,
+        135,
+        223,
+        393,
+        437
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 263,
+      "name": "Sakuno",
+      "seatTile": 39727,
+      "tileCount": 127,
+      "neighbours": [
+        51,
+        111,
+        146,
+        317,
+        355,
+        429,
+        438
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 264,
+      "name": "Kuroishi",
+      "seatTile": 262455,
+      "tileCount": 106,
+      "neighbours": [
+        35,
+        77,
+        159,
+        214,
+        218,
+        331
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 265,
+      "name": "Higashimine",
+      "seatTile": 223343,
+      "tileCount": 121,
+      "neighbours": [
+        58,
+        76,
+        166,
+        221,
+        381
+      ],
+      "coastal": true,
+      "seaLinks": [
+        40
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 266,
+      "name": "Tomimine",
+      "seatTile": 68312,
+      "tileCount": 116,
+      "neighbours": [
+        7,
+        79,
+        113,
+        161,
+        340
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 267,
+      "name": "Amabuchi",
+      "seatTile": 48074,
+      "tileCount": 137,
+      "neighbours": [
+        29,
+        82,
+        146,
+        215,
+        339,
+        429
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 268,
+      "name": "Hanakubo",
+      "seatTile": 144984,
+      "tileCount": 107,
+      "neighbours": [
+        31,
+        126,
+        153,
+        157,
+        303,
+        384
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 269,
+      "name": "Minamise",
+      "seatTile": 129558,
+      "tileCount": 103,
+      "neighbours": [
+        52,
+        114,
+        144,
+        176,
+        391,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 270,
+      "name": "Hayase",
+      "seatTile": 167000,
+      "tileCount": 127,
+      "neighbours": [
+        54,
+        110,
+        158,
+        168,
+        364,
+        380,
+        442
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 271,
+      "name": "Sugiyama",
+      "seatTile": 163399,
+      "tileCount": 99,
+      "neighbours": [
+        89,
+        118,
+        200,
+        255,
+        374,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 272,
+      "name": "Akikawa",
+      "seatTile": 145611,
+      "tileCount": 88,
+      "neighbours": [
+        6,
+        104,
+        329,
+        338
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 273,
+      "name": "Nagahara",
+      "seatTile": 241144,
+      "tileCount": 94,
+      "neighbours": [
+        70,
+        219,
+        233,
+        351
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 274,
+      "name": "Yasuhara",
+      "seatTile": 109927,
+      "tileCount": 91,
+      "neighbours": [
+        15,
+        105,
+        252,
+        422
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 275,
+      "name": "Mizushima",
+      "seatTile": 212610,
+      "tileCount": 102,
+      "neighbours": [
+        25,
+        71,
+        148,
+        180,
+        282
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 276,
+      "name": "Toyozaki",
+      "seatTile": 65868,
+      "tileCount": 106,
+      "neighbours": [
+        67,
+        102,
+        109,
+        192
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 277,
+      "name": "Umezaki",
+      "seatTile": 223297,
+      "tileCount": 110,
+      "neighbours": [
+        36,
+        78,
+        171,
+        213,
+        216,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 278,
+      "name": "Kawaoka",
+      "seatTile": 83127,
+      "tileCount": 84,
+      "neighbours": [
+        30,
+        124
+      ],
+      "coastal": true,
+      "seaLinks": [
+        87,
+        162
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 279,
+      "name": "Hosomura",
+      "seatTile": 131893,
+      "tileCount": 123,
+      "neighbours": [
+        31,
+        72,
+        97,
+        299,
+        379,
+        417
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 280,
+      "name": "Morisaka",
+      "seatTile": 175806,
+      "tileCount": 84,
+      "neighbours": [
+        48,
+        139,
+        386
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 281,
+      "name": "Kanesaka",
+      "seatTile": 240611,
+      "tileCount": 99,
+      "neighbours": [
+        40,
+        108,
+        167
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 282,
+      "name": "Hinosawa",
+      "seatTile": 220346,
+      "tileCount": 115,
+      "neighbours": [
+        58,
+        71,
+        151,
+        180,
+        213,
+        275
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 283,
+      "name": "Uchiura",
+      "seatTile": 168130,
+      "tileCount": 75,
+      "neighbours": [
+        41,
+        86,
+        358,
+        402
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 284,
+      "name": "Ishitani",
+      "seatTile": 194902,
+      "tileCount": 121,
+      "neighbours": [
+        56,
+        106,
+        145,
+        181,
+        222,
+        401
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 285,
+      "name": "Hiratani",
+      "seatTile": 73090,
+      "tileCount": 96,
+      "neighbours": [
+        7,
+        93,
+        161
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 286,
+      "name": "Tachimori",
+      "seatTile": 54073,
+      "tileCount": 131,
+      "neighbours": [
+        33,
+        88,
+        138,
+        254,
+        363
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 287,
+      "name": "Shirahashi",
+      "seatTile": 33229,
+      "tileCount": 104,
+      "neighbours": [
+        18,
+        128,
+        129,
+        260
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 288,
+      "name": "Hirota",
+      "seatTile": 112860,
+      "tileCount": 107,
+      "neighbours": [
+        20,
+        85,
+        121,
+        239,
+        439
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 289,
+      "name": "Kumota",
+      "seatTile": 64122,
+      "tileCount": 85,
+      "neighbours": [
+        63,
+        79,
+        178,
+        232
+      ],
+      "coastal": true,
+      "seaLinks": [
+        411
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 290,
+      "name": "Okano",
+      "seatTile": 155681,
+      "tileCount": 114,
+      "neighbours": [
+        13,
+        110,
+        126,
+        237,
+        384,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 291,
+      "name": "Kamiishi",
+      "seatTile": 172335,
+      "tileCount": 103,
+      "neighbours": [
+        54,
+        89,
+        200,
+        220,
+        364,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 292,
+      "name": "Nishimine",
+      "seatTile": 13556,
+      "tileCount": 77,
+      "neighbours": [
+        73,
+        122,
+        234,
+        248
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 293,
+      "name": "Sakomine",
+      "seatTile": 231138,
+      "tileCount": 100,
+      "neighbours": [
+        34,
+        90,
+        179,
+        196
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 294,
+      "name": "Kagabuchi",
+      "seatTile": 252324,
+      "tileCount": 75,
+      "neighbours": [
+        17,
+        81,
+        331,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 295,
+      "name": "Asakubo",
+      "seatTile": 106896,
+      "tileCount": 92,
+      "neighbours": [
+        20,
+        115,
+        439
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 296,
+      "name": "Kitase",
+      "seatTile": 194240,
+      "tileCount": 98,
+      "neighbours": [
+        21,
+        66,
+        116,
+        163,
+        421
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 297,
+      "name": "Miyase",
+      "seatTile": 38056,
+      "tileCount": 68,
+      "neighbours": [
+        1,
+        112,
+        226,
+        319
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 298,
+      "name": "Matsuyama",
+      "seatTile": 258909,
+      "tileCount": 121,
+      "neighbours": [
+        35,
+        94,
+        131,
+        302,
+        311,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 299,
+      "name": "Yoshikawa",
+      "seatTile": 125354,
+      "tileCount": 107,
+      "neighbours": [
+        72,
+        97,
+        121,
+        257,
+        279,
+        309
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 300,
+      "name": "Takahara",
+      "seatTile": 184256,
+      "tileCount": 120,
+      "neighbours": [
+        55,
+        83,
+        155,
+        158,
+        231,
+        413,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 301,
+      "name": "Narahara",
+      "seatTile": 26046,
+      "tileCount": 105,
+      "neighbours": [
+        5,
+        111,
+        133,
+        193,
+        248
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 302,
+      "name": "Ichishima",
+      "seatTile": 264853,
+      "tileCount": 121,
+      "neighbours": [
+        35,
+        57,
+        131,
+        214,
+        298,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 303,
+      "name": "Otazaki",
+      "seatTile": 147373,
+      "tileCount": 111,
+      "neighbours": [
+        49,
+        157,
+        268,
+        338,
+        384,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 304,
+      "name": "Nobezaki",
+      "seatTile": 290446,
+      "tileCount": 108,
+      "neighbours": [
+        45,
+        91,
+        136,
+        360,
+        419
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 305,
+      "name": "Kirioka",
+      "seatTile": 21303,
+      "tileCount": 124,
+      "neighbours": [
+        38,
+        122,
+        133,
+        247,
+        248
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 306,
+      "name": "Wadamura",
+      "seatTile": 278545,
+      "tileCount": 106,
+      "neighbours": [
+        57,
+        136,
+        147,
+        152,
+        229,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 307,
+      "name": "Kurasaka",
+      "seatTile": 218497,
+      "tileCount": 128,
+      "neighbours": [
+        68,
+        120,
+        182,
+        432
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 308,
+      "name": "Inusaka",
+      "seatTile": 208643,
+      "tileCount": 95,
+      "neighbours": [
+        75,
+        127,
+        191,
+        212,
+        400
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 309,
+      "name": "Tamasawa",
+      "seatTile": 123580,
+      "tileCount": 111,
+      "neighbours": [
+        39,
+        72,
+        121,
+        236,
+        239,
+        299
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 310,
+      "name": "Tsuruura",
+      "seatTile": 184218,
+      "tileCount": 112,
+      "neighbours": [
+        26,
+        117,
+        130,
+        244,
+        332,
+        350
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 311,
+      "name": "Fujitani",
+      "seatTile": 257137,
+      "tileCount": 105,
+      "neighbours": [
+        60,
+        94,
+        131,
+        224,
+        251,
+        298
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 312,
+      "name": "Tsuchitani",
+      "seatTile": 102756,
+      "tileCount": 96,
+      "neighbours": [
+        46,
+        85,
+        142,
+        162,
+        240,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 313,
+      "name": "Sakumori",
+      "seatTile": 213182,
+      "tileCount": 94,
+      "neighbours": [
+        10,
+        71,
+        171,
+        172,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 314,
+      "name": "Kurohashi",
+      "seatTile": 45181,
+      "tileCount": 102,
+      "neighbours": [
+        1,
+        80,
+        186,
+        243,
+        431
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 315,
+      "name": "Higashita",
+      "seatTile": 207872,
+      "tileCount": 129,
+      "neighbours": [
+        25,
+        100,
+        166,
+        381
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 316,
+      "name": "Tomita",
+      "seatTile": 219230,
+      "tileCount": 108,
+      "neighbours": [
+        34,
+        84,
+        134,
+        198,
+        344
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 317,
+      "name": "Amano",
+      "seatTile": 35571,
+      "tileCount": 106,
+      "neighbours": [
+        43,
+        111,
+        133,
+        263,
+        429
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 318,
+      "name": "Hanaishi",
+      "seatTile": 213923,
+      "tileCount": 119,
+      "neighbours": [
+        50,
+        123,
+        135,
+        259,
+        373,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 319,
+      "name": "Minamimine",
+      "seatTile": 44007,
+      "tileCount": 85,
+      "neighbours": [
+        1,
+        99,
+        243,
+        297
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 320,
+      "name": "Hayamine",
+      "seatTile": 96198,
+      "tileCount": 92,
+      "neighbours": [
+        46,
+        115,
+        240
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 321,
+      "name": "Sugibuchi",
+      "seatTile": 199048,
+      "tileCount": 110,
+      "neighbours": [
+        50,
+        106,
+        107,
+        170,
+        324,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 322,
+      "name": "Akikubo",
+      "seatTile": 196164,
+      "tileCount": 91,
+      "neighbours": [
+        2,
+        55,
+        150,
+        155
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 323,
+      "name": "Nagase",
+      "seatTile": 52904,
+      "tileCount": 85,
+      "neighbours": [
+        33,
+        80,
+        143,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 324,
+      "name": "Yasuse",
+      "seatTile": 202031,
+      "tileCount": 99,
+      "neighbours": [
+        50,
+        106,
+        145,
+        242,
+        321
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 325,
+      "name": "Mizuyama",
+      "seatTile": 207332,
+      "tileCount": 112,
+      "neighbours": [
+        66,
+        84,
+        187,
+        225,
+        396,
+        399
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 326,
+      "name": "Toyokawa",
+      "seatTile": 52224,
+      "tileCount": 94,
+      "neighbours": [
+        29,
+        101,
+        146,
+        178
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 327,
+      "name": "Umekawa",
+      "seatTile": 82512,
+      "tileCount": 93,
+      "neighbours": [
+        3,
+        124,
+        249,
+        427
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 328,
+      "name": "Kawahara",
+      "seatTile": 98613,
+      "tileCount": 100,
+      "neighbours": [
+        15,
+        87,
+        142,
+        356
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 329,
+      "name": "Hososhima",
+      "seatTile": 139077,
+      "tileCount": 80,
+      "neighbours": [
+        6,
+        114,
+        272,
+        403
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 330,
+      "name": "Morizaki",
+      "seatTile": 235151,
+      "tileCount": 109,
+      "neighbours": [
+        27,
+        92,
+        184,
+        217,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 331,
+      "name": "Kanezaki",
+      "seatTile": 256495,
+      "tileCount": 90,
+      "neighbours": [
+        17,
+        81,
+        159,
+        218,
+        264,
+        294
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 332,
+      "name": "Hinooka",
+      "seatTile": 186587,
+      "tileCount": 104,
+      "neighbours": [
+        56,
+        117,
+        130,
+        181,
+        310,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 333,
+      "name": "Uchimura",
+      "seatTile": 65244,
+      "tileCount": 84,
+      "neighbours": [
+        32,
+        96,
+        207
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 334,
+      "name": "Ishisaka",
+      "seatTile": 202086,
+      "tileCount": 102,
+      "neighbours": [
+        62,
+        127,
+        175,
+        400,
+        418,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 335,
+      "name": "Hirasaka",
+      "seatTile": 209202,
+      "tileCount": 104,
+      "neighbours": [
+        24,
+        98,
+        169,
+        183,
+        230,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 336,
+      "name": "Tachisawa",
+      "seatTile": 283287,
+      "tileCount": 105,
+      "neighbours": [
+        9,
+        136,
+        152,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 337,
+      "name": "Shiraura",
+      "seatTile": 213384,
+      "tileCount": 86,
+      "neighbours": [
+        37,
+        98,
+        127,
+        191,
+        354
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 338,
+      "name": "Hirotani",
+      "seatTile": 142626,
+      "tileCount": 127,
+      "neighbours": [
+        6,
+        104,
+        157,
+        194,
+        272,
+        303,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 339,
+      "name": "Kumotani",
+      "seatTile": 42132,
+      "tileCount": 114,
+      "neighbours": [
+        43,
+        82,
+        256,
+        267,
+        382,
+        429
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 340,
+      "name": "Okamori",
+      "seatTile": 59975,
+      "tileCount": 112,
+      "neighbours": [
+        29,
+        79,
+        113,
+        215,
+        232,
+        266
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 341,
+      "name": "Kamihashi",
+      "seatTile": 117648,
+      "tileCount": 89,
+      "neighbours": [
+        39,
+        105,
+        132,
+        176,
+        422
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 342,
+      "name": "Nishita",
+      "seatTile": 257154,
+      "tileCount": 70,
+      "neighbours": [
+        60,
+        201
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 343,
+      "name": "Sakota",
+      "seatTile": 56926,
+      "tileCount": 89,
+      "neighbours": [
+        32,
+        102,
+        103,
+        376,
+        436
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 344,
+      "name": "Kagano",
+      "seatTile": 216243,
+      "tileCount": 120,
+      "neighbours": [
+        4,
+        84,
+        134,
+        187,
+        205,
+        316,
+        372
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 345,
+      "name": "Asaishi",
+      "seatTile": 164640,
+      "tileCount": 87,
+      "neighbours": [
+        23,
+        137,
+        168,
+        442
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 346,
+      "name": "Kitamine",
+      "seatTile": 74212,
+      "tileCount": 85,
+      "neighbours": [
+        30,
+        109,
+        238,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 347,
+      "name": "Miyamine",
+      "seatTile": 106938,
+      "tileCount": 99,
+      "neighbours": [
+        15,
+        132,
+        142,
+        422,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 348,
+      "name": "Matsubuchi",
+      "seatTile": 245982,
+      "tileCount": 97,
+      "neighbours": [
+        19,
+        108,
+        370
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 349,
+      "name": "Yoshikubo",
+      "seatTile": 176465,
+      "tileCount": 100,
+      "neighbours": [
+        41,
+        130,
+        190,
+        402,
+        426,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 350,
+      "name": "Takase",
+      "seatTile": 188986,
+      "tileCount": 109,
+      "neighbours": [
+        26,
+        62,
+        117,
+        197,
+        310,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 351,
+      "name": "Narase",
+      "seatTile": 244707,
+      "tileCount": 97,
+      "neighbours": [
+        42,
+        125,
+        219,
+        273
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 352,
+      "name": "Ichiyama",
+      "seatTile": 199016,
+      "tileCount": 96,
+      "neighbours": [
+        28,
+        116,
+        223,
+        225,
+        420
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 353,
+      "name": "Otakawa",
+      "seatTile": 237013,
+      "tileCount": 78,
+      "neighbours": [
+        95,
+        206,
+        378
+      ],
+      "coastal": true,
+      "seaLinks": [
+        151
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 354,
+      "name": "Nobekawa",
+      "seatTile": 217540,
+      "tileCount": 109,
+      "neighbours": [
+        37,
+        98,
+        165,
+        169,
+        337
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 355,
+      "name": "Kirihara",
+      "seatTile": 44480,
+      "tileCount": 90,
+      "neighbours": [
+        51,
+        101,
+        146,
+        227,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 356,
+      "name": "Wadashima",
+      "seatTile": 96818,
+      "tileCount": 70,
+      "neighbours": [
+        87,
+        142,
+        162,
+        328
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 357,
+      "name": "Kurazaki",
+      "seatTile": 271984,
+      "tileCount": 88,
+      "neighbours": [
+        57,
+        77,
+        152,
+        214
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 358,
+      "name": "Inuzaki",
+      "seatTile": 165165,
+      "tileCount": 85,
+      "neighbours": [
+        41,
+        118,
+        255,
+        283
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 359,
+      "name": "Tamaoka",
+      "seatTile": 62982,
+      "tileCount": 107,
+      "neighbours": [
+        44,
+        93,
+        138,
+        161,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 360,
+      "name": "Tsurumura",
+      "seatTile": 288649,
+      "tileCount": 94,
+      "neighbours": [
+        9,
+        91,
+        136,
+        258,
+        304,
+        336
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 361,
+      "name": "Fujisaka",
+      "seatTile": 238704,
+      "tileCount": 69,
+      "neighbours": [
+        0,
+        92,
+        245,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 362,
+      "name": "Tsuchisaka",
+      "seatTile": 232789,
+      "tileCount": 92,
+      "neighbours": [
+        27,
+        154,
+        184,
+        423
+      ],
+      "coastal": true,
+      "seaLinks": [
+        42,
+        202
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 363,
+      "name": "Sakusawa",
+      "seatTile": 53465,
+      "tileCount": 116,
+      "neighbours": [
+        44,
+        88,
+        138,
+        160,
+        286
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 364,
+      "name": "Kuroura",
+      "seatTile": 165799,
+      "tileCount": 104,
+      "neighbours": [
+        54,
+        110,
+        200,
+        270,
+        291,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 365,
+      "name": "Higashitani",
+      "seatTile": 56946,
+      "tileCount": 101,
+      "neighbours": [
+        14,
+        102,
+        192,
+        204,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 366,
+      "name": "Tomitani",
+      "seatTile": 234617,
+      "tileCount": 91,
+      "neighbours": [
+        95,
+        233,
+        253
+      ],
+      "coastal": true,
+      "seaLinks": [
+        36,
+        151
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 367,
+      "name": "Amamori",
+      "seatTile": 180597,
+      "tileCount": 89,
+      "neighbours": [
+        8,
+        140,
+        195,
+        377
+      ],
+      "coastal": true,
+      "seaLinks": [
+        48
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 368,
+      "name": "Hanahashi",
+      "seatTile": 259562,
+      "tileCount": 63,
+      "neighbours": [
+        16,
+        149,
+        211
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 369,
+      "name": "Minamita",
+      "seatTile": 224617,
+      "tileCount": 85,
+      "neighbours": [
+        74,
+        179,
+        259,
+        414
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 370,
+      "name": "Hayata",
+      "seatTile": 239438,
+      "tileCount": 83,
+      "neighbours": [
+        19,
+        108,
+        167,
+        261,
+        348
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 371,
+      "name": "Sugino",
+      "seatTile": 179423,
+      "tileCount": 75,
+      "neighbours": [
+        8,
+        86,
+        190,
+        195,
+        222
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 372,
+      "name": "Akiishi",
+      "seatTile": 208502,
+      "tileCount": 95,
+      "neighbours": [
+        4,
+        141,
+        187,
+        235,
+        344,
+        396
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 373,
+      "name": "Nagamine",
+      "seatTile": 219877,
+      "tileCount": 92,
+      "neighbours": [
+        12,
+        123,
+        174,
+        259,
+        318
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 374,
+      "name": "Yasumine",
+      "seatTile": 158636,
+      "tileCount": 81,
+      "neighbours": [
+        13,
+        118,
+        271,
+        433
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 375,
+      "name": "Mizubuchi",
+      "seatTile": 254101,
+      "tileCount": 62,
+      "neighbours": [
+        17,
+        294
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 376,
+      "name": "Toyokubo",
+      "seatTile": 62880,
+      "tileCount": 91,
+      "neighbours": [
+        32,
+        67,
+        102,
+        207,
+        343
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 377,
+      "name": "Umekubo",
+      "seatTile": 186547,
+      "tileCount": 95,
+      "neighbours": [
+        8,
+        140,
+        170,
+        367,
+        394,
+        412
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 378,
+      "name": "Kawase",
+      "seatTile": 242365,
+      "tileCount": 74,
+      "neighbours": [
+        11,
+        95,
+        206,
+        253,
+        353
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 379,
+      "name": "Hosoyama",
+      "seatTile": 136067,
+      "tileCount": 102,
+      "neighbours": [
+        31,
+        72,
+        157,
+        194,
+        279
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 380,
+      "name": "Morikawa",
+      "seatTile": 159268,
+      "tileCount": 85,
+      "neighbours": [
+        49,
+        110,
+        168,
+        270,
+        384
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 381,
+      "name": "Kanekawa",
+      "seatTile": 217982,
+      "tileCount": 105,
+      "neighbours": [
+        25,
+        58,
+        166,
+        180,
+        265,
+        315
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 382,
+      "name": "Hinohara",
+      "seatTile": 36186,
+      "tileCount": 92,
+      "neighbours": [
+        43,
+        128,
+        247,
+        256,
+        339
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 383,
+      "name": "Uchishima",
+      "seatTile": 218703,
+      "tileCount": 99,
+      "neighbours": [
+        53,
+        123,
+        174,
+        183
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 384,
+      "name": "Ishizaki",
+      "seatTile": 153313,
+      "tileCount": 107,
+      "neighbours": [
+        49,
+        110,
+        126,
+        268,
+        290,
+        303,
+        380
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 385,
+      "name": "Hirazaki",
+      "seatTile": 36225,
+      "tileCount": 97,
+      "neighbours": [
+        47,
+        129,
+        164
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 386,
+      "name": "Tachioka",
+      "seatTile": 180568,
+      "tileCount": 69,
+      "neighbours": [
+        48,
+        139,
+        156,
+        280
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 387,
+      "name": "Shiramura",
+      "seatTile": 176493,
+      "tileCount": 89,
+      "neighbours": [
+        26,
+        89,
+        220,
+        244,
+        291
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 388,
+      "name": "Hirosaka",
+      "seatTile": 238263,
+      "tileCount": 92,
+      "neighbours": [
+        19,
+        90,
+        196,
+        261
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 389,
+      "name": "Kumosaka",
+      "seatTile": 238090,
+      "tileCount": 77,
+      "neighbours": [
+        0,
+        119,
+        404
+      ],
+      "coastal": true,
+      "seaLinks": [
+        199,
+        224
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 390,
+      "name": "Okasawa",
+      "seatTile": 44540,
+      "tileCount": 100,
+      "neighbours": [
+        18,
+        88,
+        160,
+        164
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 391,
+      "name": "Kamiura",
+      "seatTile": 128972,
+      "tileCount": 67,
+      "neighbours": [
+        52,
+        114,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 392,
+      "name": "Nishitani",
+      "seatTile": 251284,
+      "tileCount": 66,
+      "neighbours": [
+        11,
+        173
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 393,
+      "name": "Sakotani",
+      "seatTile": 207372,
+      "tileCount": 103,
+      "neighbours": [
+        50,
+        107,
+        135,
+        262,
+        318,
+        321
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 394,
+      "name": "Kagamori",
+      "seatTile": 190126,
+      "tileCount": 105,
+      "neighbours": [
+        8,
+        106,
+        170,
+        222,
+        377
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 395,
+      "name": "Asahashi",
+      "seatTile": 274992,
+      "tileCount": 79,
+      "neighbours": [
+        22,
+        147,
+        229
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 396,
+      "name": "Kitata",
+      "seatTile": 203749,
+      "tileCount": 95,
+      "neighbours": [
+        66,
+        141,
+        163,
+        187,
+        325,
+        372
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 397,
+      "name": "Miyata",
+      "seatTile": 61185,
+      "tileCount": 100,
+      "neighbours": [
+        44,
+        113,
+        161,
+        241,
+        359
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 398,
+      "name": "Matsuno",
+      "seatTile": 76550,
+      "tileCount": 74,
+      "neighbours": [
+        3,
+        96,
+        249
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 399,
+      "name": "Yoshiishi",
+      "seatTile": 210317,
+      "tileCount": 107,
+      "neighbours": [
+        28,
+        84,
+        198,
+        225,
+        228,
+        325
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 400,
+      "name": "Takamine",
+      "seatTile": 203881,
+      "tileCount": 88,
+      "neighbours": [
+        2,
+        127,
+        175,
+        212,
+        308,
+        334
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 401,
+      "name": "Naramine",
+      "seatTile": 199670,
+      "tileCount": 94,
+      "neighbours": [
+        24,
+        145,
+        181,
+        230,
+        284
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 402,
+      "name": "Ichibuchi",
+      "seatTile": 172889,
+      "tileCount": 71,
+      "neighbours": [
+        41,
+        86,
+        190,
+        283,
+        349
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 403,
+      "name": "Otakubo",
+      "seatTile": 134906,
+      "tileCount": 99,
+      "neighbours": [
+        6,
+        114,
+        144,
+        194,
+        269,
+        329
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 404,
+      "name": "Nobekubo",
+      "seatTile": 238675,
+      "tileCount": 92,
+      "neighbours": [
+        61,
+        119,
+        199,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 405,
+      "name": "Kirise",
+      "seatTile": 217353,
+      "tileCount": 97,
+      "neighbours": [
+        71,
+        171,
+        213,
+        277,
+        313
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 406,
+      "name": "Wadayama",
+      "seatTile": 254142,
+      "tileCount": 96,
+      "neighbours": [
+        35,
+        94,
+        177,
+        246,
+        298
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 407,
+      "name": "Kurakawa",
+      "seatTile": 173555,
+      "tileCount": 80,
+      "neighbours": [
+        23,
+        158,
+        188,
+        416,
+        442
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 408,
+      "name": "Inukawa",
+      "seatTile": 226939,
+      "tileCount": 92,
+      "neighbours": [
+        59,
+        167,
+        189,
+        205,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 409,
+      "name": "Tamahara",
+      "seatTile": 232759,
+      "tileCount": 88,
+      "neighbours": [
+        69,
+        92,
+        217,
+        245,
+        330,
+        361
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 410,
+      "name": "Tsurushima",
+      "seatTile": 194930,
+      "tileCount": 85,
+      "neighbours": [
+        62,
+        117,
+        181,
+        230,
+        350
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 411,
+      "name": "Fujizaki",
+      "seatTile": 67671,
+      "tileCount": 115,
+      "neighbours": [
+        63,
+        109,
+        192,
+        346
+      ],
+      "coastal": true,
+      "seaLinks": [
+        289
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 412,
+      "name": "Tsuchizaki",
+      "seatTile": 189513,
+      "tileCount": 86,
+      "neighbours": [
+        65,
+        140,
+        170,
+        203,
+        377
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 413,
+      "name": "Sakuoka",
+      "seatTile": 191982,
+      "tileCount": 113,
+      "neighbours": [
+        83,
+        155,
+        175,
+        197,
+        300,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 414,
+      "name": "Kuromura",
+      "seatTile": 222820,
+      "tileCount": 90,
+      "neighbours": [
+        74,
+        179,
+        198,
+        228,
+        369
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 415,
+      "name": "Higashisaka",
+      "seatTile": 218009,
+      "tileCount": 104,
+      "neighbours": [
+        4,
+        76,
+        189,
+        205,
+        208,
+        235,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 416,
+      "name": "Tomisaka",
+      "seatTile": 180696,
+      "tileCount": 113,
+      "neighbours": [
+        55,
+        158,
+        188,
+        300,
+        407
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 417,
+      "name": "Amasawa",
+      "seatTile": 136645,
+      "tileCount": 89,
+      "neighbours": [
+        31,
+        153,
+        279
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 418,
+      "name": "Hanaura",
+      "seatTile": 204454,
+      "tileCount": 108,
+      "neighbours": [
+        62,
+        98,
+        127,
+        230,
+        334,
+        335
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 419,
+      "name": "Minamitani",
+      "seatTile": 283310,
+      "tileCount": 82,
+      "neighbours": [
+        45,
+        136,
+        147,
+        304,
+        306
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 420,
+      "name": "Hayatani",
+      "seatTile": 193665,
+      "tileCount": 108,
+      "neighbours": [
+        65,
+        116,
+        156,
+        203,
+        223,
+        352
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 421,
+      "name": "Sugimori",
+      "seatTile": 187699,
+      "tileCount": 92,
+      "neighbours": [
+        21,
+        116,
+        139,
+        156,
+        296
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 422,
+      "name": "Akihashi",
+      "seatTile": 111703,
+      "tileCount": 87,
+      "neighbours": [
+        15,
+        105,
+        132,
+        274,
+        341,
+        347
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 423,
+      "name": "Nagata",
+      "seatTile": 227431,
+      "tileCount": 91,
+      "neighbours": [
+        27,
+        154,
+        182,
+        362,
+        432
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 424,
+      "name": "Yasuta",
+      "seatTile": 42781,
+      "tileCount": 88,
+      "neighbours": [
+        47,
+        143,
+        164,
+        186,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 425,
+      "name": "Mizuno",
+      "seatTile": 269025,
+      "tileCount": 97,
+      "neighbours": [
+        57,
+        131,
+        229,
+        302
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 426,
+      "name": "Toyoishi",
+      "seatTile": 183009,
+      "tileCount": 94,
+      "neighbours": [
+        56,
+        130,
+        190,
+        222,
+        332,
+        349
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 427,
+      "name": "Umeishi",
+      "seatTile": 77759,
+      "tileCount": 103,
+      "neighbours": [
+        30,
+        67,
+        124,
+        238,
+        249,
+        327
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 428,
+      "name": "Kawamine",
+      "seatTile": 108117,
+      "tileCount": 97,
+      "neighbours": [
+        85,
+        132,
+        142,
+        239,
+        312,
+        347
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 429,
+      "name": "Hosobuchi",
+      "seatTile": 41525,
+      "tileCount": 107,
+      "neighbours": [
+        43,
+        146,
+        263,
+        267,
+        317,
+        339
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 430,
+      "name": "Morikubo",
+      "seatTile": 150951,
+      "tileCount": 89,
+      "neighbours": [
+        49,
+        104,
+        137,
+        303,
+        338
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 431,
+      "name": "Kanekubo",
+      "seatTile": 48149,
+      "tileCount": 73,
+      "neighbours": [
+        80,
+        143,
+        186,
+        314,
+        323
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 432,
+      "name": "Hinose",
+      "seatTile": 224447,
+      "tileCount": 89,
+      "neighbours": [
+        27,
+        120,
+        182,
+        217,
+        307,
+        423
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 433,
+      "name": "Uchiyama",
+      "seatTile": 159839,
+      "tileCount": 96,
+      "neighbours": [
+        13,
+        110,
+        200,
+        271,
+        290,
+        364,
+        374
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 434,
+      "name": "Ishikawa",
+      "seatTile": 174096,
+      "tileCount": 88,
+      "neighbours": [
+        41,
+        130,
+        244,
+        255,
+        349
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 435,
+      "name": "Hirakawa",
+      "seatTile": 246398,
+      "tileCount": 92,
+      "neighbours": [
+        61,
+        81,
+        177,
+        246
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 436,
+      "name": "Tachihara",
+      "seatTile": 55150,
+      "tileCount": 76,
+      "neighbours": [
+        102,
+        103,
+        204,
+        343,
+        365
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 437,
+      "name": "Shirashima",
+      "seatTile": 215095,
+      "tileCount": 94,
+      "neighbours": [
+        74,
+        135,
+        228,
+        259,
+        262
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 438,
+      "name": "Hirozaki",
+      "seatTile": 34363,
+      "tileCount": 100,
+      "neighbours": [
+        51,
+        111,
+        193,
+        263
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 439,
+      "name": "Kumozaki",
+      "seatTile": 108094,
+      "tileCount": 81,
+      "neighbours": [
+        20,
+        115,
+        240,
+        288,
+        295
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 440,
+      "name": "Okaoka",
+      "seatTile": 256005,
+      "tileCount": 86,
+      "neighbours": [
+        16,
+        125,
+        211
+      ],
+      "coastal": true,
+      "seaLinks": [
+        219
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 441,
+      "name": "Kamimura",
+      "seatTile": 195541,
+      "tileCount": 92,
+      "neighbours": [
+        62,
+        175,
+        197,
+        334,
+        413
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 442,
+      "name": "Nishisaka",
+      "seatTile": 167606,
+      "tileCount": 82,
+      "neighbours": [
+        23,
+        168,
+        270,
+        345,
+        407
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    }
+  ],
+  "seaCrossings": [
+    {
+      "a": 199,
+      "b": 389,
+      "fromTile": 241655,
+      "toTile": 240466
+    },
+    {
+      "a": 36,
+      "b": 366,
+      "fromTile": 229258,
+      "toTile": 231638
+    },
+    {
+      "a": 36,
+      "b": 233,
+      "fromTile": 229849,
+      "toTile": 232826
+    },
+    {
+      "a": 42,
+      "b": 362,
+      "fromTile": 237555,
+      "toTile": 234578
+    },
+    {
+      "a": 141,
+      "b": 235,
+      "fromTile": 205521,
+      "toTile": 207897
+    },
+    {
+      "a": 219,
+      "b": 440,
+      "fromTile": 251850,
+      "toTile": 254226
+    },
+    {
+      "a": 151,
+      "b": 366,
+      "fromTile": 228669,
+      "toTile": 232239
+    },
+    {
+      "a": 42,
+      "b": 154,
+      "fromTile": 237556,
+      "toTile": 233986
+    },
+    {
+      "a": 48,
+      "b": 367,
+      "fromTile": 179988,
+      "toTile": 180590
+    },
+    {
+      "a": 0,
+      "b": 199,
+      "fromTile": 240475,
+      "toTile": 243445
+    },
+    {
+      "a": 173,
+      "b": 219,
+      "fromTile": 248891,
+      "toTile": 249479
+    },
+    {
+      "a": 33,
+      "b": 138,
+      "fromTile": 56461,
+      "toTile": 59430
+    },
+    {
+      "a": 42,
+      "b": 184,
+      "fromTile": 238743,
+      "toTile": 235762
+    },
+    {
+      "a": 95,
+      "b": 151,
+      "fromTile": 233434,
+      "toTile": 228674
+    },
+    {
+      "a": 47,
+      "b": 226,
+      "fromTile": 36838,
+      "toTile": 36251
+    },
+    {
+      "a": 289,
+      "b": 411,
+      "fromTile": 64114,
+      "toTile": 67082
+    },
+    {
+      "a": 0,
+      "b": 224,
+      "fromTile": 240475,
+      "toTile": 245830
+    },
+    {
+      "a": 224,
+      "b": 389,
+      "fromTile": 245830,
+      "toTile": 240474
+    },
+    {
+      "a": 216,
+      "b": 233,
+      "fromTile": 229843,
+      "toTile": 233420
+    },
+    {
+      "a": 184,
+      "b": 202,
+      "fromTile": 236355,
+      "toTile": 241120
+    },
+    {
+      "a": 77,
+      "b": 152,
+      "fromTile": 270785,
+      "toTile": 275550
+    },
+    {
+      "a": 87,
+      "b": 278,
+      "fromTile": 90276,
+      "toTile": 84917
+    },
+    {
+      "a": 36,
+      "b": 95,
+      "fromTile": 229262,
+      "toTile": 233434
+    },
+    {
+      "a": 151,
+      "b": 353,
+      "fromTile": 228084,
+      "toTile": 234034
+    },
+    {
+      "a": 202,
+      "b": 362,
+      "fromTile": 241714,
+      "toTile": 235763
+    },
+    {
+      "a": 40,
+      "b": 265,
+      "fromTile": 232274,
+      "toTile": 226913
+    },
+    {
+      "a": 162,
+      "b": 278,
+      "fromTile": 91454,
+      "toTile": 84909
+    },
+    {
+      "a": 46,
+      "b": 124,
+      "fromTile": 92043,
+      "toTile": 85498
+    }
+  ],
+  "mountainPasses": [],
+  "generatedAt": "2026-11-19T22:23:09.308Z"
+}

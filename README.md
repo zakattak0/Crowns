@@ -24,7 +24,7 @@ npm run dev
 
 ## Playing
 
-1. **Choose a map and your realm.** Europe or the United States, in three
+1. **Choose a map and your realm.** Europe, the United States or Japan, in three
    sizes, then your realm's name, banner colour and how many rival crowns.
 2. **Choose your seat.** Click any county (mountains excepted — see
    [Terrain](#terrain)). It becomes yours, with a **village** of 500 people
@@ -303,8 +303,10 @@ npm run balance-probe -- --seeds 99,7,1234,42,2026,555,11,23,314,808,1999,4242 -
 
 ## Maps
 
-Europe and the United States, each in three sizes (`europe-s/-m/-l`,
-`usa-s/-m/-l`): 167, 276 and 460 counties on Europe. The `europe`, `world`
+Europe, the United States and Japan, each in three sizes (`europe-s/-m/-l`,
+`usa-s/-m/-l`, `japan-s/-m/-l`): 167, 276 and 460 counties on Europe, 161,
+266 and 443 on Japan. On Japan the counties carry Japanese place names and
+the rival crowns are clans. The `europe`, `world`
 and `australia` tile maps are left over from an earlier version of the game
 and are not playable.
 

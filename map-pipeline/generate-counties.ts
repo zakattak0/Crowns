@@ -377,6 +377,12 @@ const WHEAT_REGIONS: WheatRegion[] = [
   { name: 'Central Valley', lon: -120.6, lat: 37.3, radius: 1.3 },
   { name: 'Mississippi Delta', lon: -90.8, lat: 33.4, radius: 1.4 },
   { name: 'Palouse', lon: -117.4, lat: 46.9, radius: 0.9 },
+  // Japan's rice plains — the same farmland rule, a different grain.
+  { name: 'Kanto Plain', lon: 139.7, lat: 36.0, radius: 0.8 },
+  { name: 'Echigo Plain', lon: 139.0, lat: 37.8, radius: 0.6 },
+  { name: 'Nobi Plain', lon: 136.8, lat: 35.25, radius: 0.45 },
+  { name: 'Kinai', lon: 135.6, lat: 34.7, radius: 0.45 },
+  { name: 'Ishikari Plain', lon: 141.6, lat: 43.2, radius: 0.5 },
 ];
 
 function wheatRegionAt(lon: number, lat: number): boolean {

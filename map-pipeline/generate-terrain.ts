@@ -93,6 +93,17 @@ const MOUNTAIN_RANGES: MountainRange[] = [
   { name: 'Karakoram / Hindu Kush', lon: 72, lat: 36, radius: 2, strength: 0.9 },
   { name: 'Zagros Mountains', lon: 47.5, lat: 33, radius: 2.4, strength: 0.7 },
   { name: 'Japanese Alps', lon: 137.8, lat: 36.2, radius: 1.3, strength: 0.8 },
+  // The rest of Japan's spine, and its plains pulled low so the rice
+  // country isn't buried: Kanto round Edo, Nobi round Nagoya, and the Kinai
+  // round Osaka and Kyoto.
+  { name: 'Ou Mountains', lon: 140.9, lat: 39.4, radius: 1.1, strength: 0.6 },
+  { name: 'Hokkaido (Daisetsu)', lon: 142.8, lat: 43.6, radius: 0.9, strength: 0.7 },
+  { name: 'Chugoku Mountains', lon: 133.0, lat: 35.0, radius: 0.9, strength: 0.45 },
+  { name: 'Shikoku Mountains', lon: 133.4, lat: 33.75, radius: 0.6, strength: 0.55 },
+  { name: 'Kyushu Mountains', lon: 131.2, lat: 32.6, radius: 0.7, strength: 0.55 },
+  { name: 'Kanto Plain', lon: 139.7, lat: 36.0, radius: 0.9, strength: -0.9 },
+  { name: 'Nobi Plain', lon: 136.8, lat: 35.25, radius: 0.5, strength: -0.8 },
+  { name: 'Kinai', lon: 135.6, lat: 34.7, radius: 0.5, strength: -0.7 },
   { name: 'Great Dividing Range (north)', lon: 145.5, lat: -17, radius: 2, strength: 0.6 },
   { name: 'Great Dividing Range (south)', lon: 148.5, lat: -36, radius: 2.2, strength: 0.65 },
   { name: 'Southern Alps (NZ)', lon: 170.5, lat: -43.5, radius: 1.6, strength: 0.9 },

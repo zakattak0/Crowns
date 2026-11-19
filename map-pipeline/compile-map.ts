@@ -8,7 +8,7 @@ import {
   type MultiPolygonCoords,
   type NaturalEarthFeature,
 } from './fetch-natural-earth.js';
-import { countyName } from './county-names.js';
+import { countyName, japaneseCountyName } from './county-names.js';
 import { generateCounties } from './generate-counties.js';
 import { generateTerrain } from './generate-terrain.js';
 import { rasterizeMultiPolygons, type GeoBBox } from './rasterize.js';
@@ -41,6 +41,8 @@ interface MapSpec {
   mainlandOnly?: boolean;
   /** Cut Natural Earth's lakes out of the land, so the Great Lakes are water rather than a plain. */
   subtractLakes?: boolean;
+  /** What the counties are called: English-medieval names, or romanized Japanese ones. */
+  names?: 'english' | 'japanese';
 }
 
 /**
@@ -111,6 +113,20 @@ const MAP_SPECS: MapSpec[] = [
     playableCountries: ['USA'],
     mainlandOnly: true,
     subtractLakes: true,
+  }),
+  ...inThreeSizes({
+    id: 'japan',
+    displayName: 'Japan',
+    description: 'The home islands, Kyushu to Hokkaido. Narrow straits, mountain spines, crowded plains.',
+    // Kyushu up to Hokkaido, with the tip of Korea and the south of
+    // Sakhalin round the edges for context. The southern islands are left
+    // off: they would stretch the map for a handful of counties.
+    bbox: { minLon: 128.5, maxLon: 146, minLat: 30.8, maxLat: 45.8 },
+    pixelsPerDegree: 34,
+    seed: 1603,
+    tilesPerCounty: 180,
+    playableCountries: ['JPN'],
+    names: 'japanese',
   }),
   {
     id: 'australia',
@@ -325,7 +341,7 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
     counties: countyGrid
       ? countyGrid.counties.map((county, index) => ({
           id: county.id,
-          name: countyName(index),
+          name: spec.names === 'japanese' ? japaneseCountyName(index) : countyName(index),
           seatTile: county.seatTile,
           tileCount: county.tileCount,
           neighbours: county.neighbours,
