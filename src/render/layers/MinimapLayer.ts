@@ -138,7 +138,13 @@ export class MinimapLayer {
     this.ctx.putImageData(this.image, 0, 0);
     if (!this.viewportRect) return;
 
-    const { x, y, width, height } = this.viewportRect;
+    // The camera can look out over the paper round the map; the box shows
+    // only the part of it that is map.
+    const x = Math.max(0, this.viewportRect.x);
+    const y = Math.max(0, this.viewportRect.y);
+    const width = Math.min(this.map.width, this.viewportRect.x + this.viewportRect.width) - x;
+    const height = Math.min(this.map.height, this.viewportRect.y + this.viewportRect.height) - y;
+    if (width <= 0 || height <= 0) return;
     const left = (x / this.map.width) * MINIMAP_WIDTH;
     const top = (y / this.map.height) * MINIMAP_HEIGHT;
     const w = (width / this.map.width) * MINIMAP_WIDTH;
