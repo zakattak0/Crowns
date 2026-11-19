@@ -548,7 +548,12 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           break;
         }
         case 'battle-fought': {
-          const seat = seatOf(update.countyId);
+          // A fight in a county is drawn on its seat; one on a road between
+          // two marching hosts, midway between them, where they met.
+          const roadA = update.armies ? armyPositions.get(update.armies[0]) : undefined;
+          const roadB = update.armies ? armyPositions.get(update.armies[1]) : undefined;
+          const seat =
+            roadA && roadB ? { x: (roadA.x + roadB.x) / 2, y: (roadA.y + roadB.y) / 2 } : seatOf(update.countyId);
           // A battle of yours is news, not an emergency: it's posted, and the
           // clock keeps running.
           const newBattle = !markers.battlingCounties().includes(update.countyId);

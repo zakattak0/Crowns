@@ -164,6 +164,12 @@ export const BattleFoughtSchema = z.object({
   /** Men each side had when the blow landed, so the map can show the balance. */
   attackerStrength: z.number().default(0),
   defenderStrength: z.number().default(0),
+  /**
+   * For a fight on a road between two marching hosts, the two hosts — the
+   * fight is drawn where they met, between them, not on `countyId`'s seat
+   * (which is only the county it is reported against).
+   */
+  armies: z.tuple([z.number(), z.number()]).optional(),
 });
 
 export const SiegeProgressSchema = z.object({

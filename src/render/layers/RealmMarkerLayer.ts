@@ -601,6 +601,11 @@ export class RealmMarkerLayer {
       this.battles.set(countyId, marker);
     }
 
+    // A fight on a road follows the two hosts as they hold their ground there.
+    marker.x = x;
+    marker.y = y;
+    marker.group.position.set(x, y);
+
     const total = attackerStrength + defenderStrength;
     marker.share = total > 0 ? attackerStrength / total : 0.5;
     marker.attackerColor = attackerColor;

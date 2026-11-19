@@ -87,6 +87,31 @@ describe('zone of control', () => {
 });
 
 describe('interception on the road', () => {
+  it('reports a fight on the road with the two hosts in it, so it can be drawn where they met', () => {
+    const sim = chain();
+    sim.declareWar(1, 2);
+    const west = sim.armies.raise(1, 2, 400);
+    const east = sim.armies.raise(2, 3, 400);
+    sim.moveArmy(1, west.id, 3);
+    sim.moveArmy(2, east.id, 2);
+
+    const fights = run(sim, MARCH_TICKS / 2 + 3).filter((u) => u.type === 'battle-fought');
+    expect(fights.length).toBeGreaterThan(0);
+    for (const fight of fights) {
+      expect(fight.type === 'battle-fought' && [...(fight.armies ?? [])].sort()).toEqual([west.id, east.id].sort());
+    }
+  });
+
+  it('reports a fight in a county without any hosts named — it is drawn on the seat', () => {
+    const sim = chain();
+    sim.declareWar(1, 2);
+    sim.armies.raise(1, 3, 400);
+    sim.armies.raise(2, 3, 400);
+    const fights = run(sim, 2).filter((u) => u.type === 'battle-fought');
+    expect(fights.length).toBeGreaterThan(0);
+    expect(fights.every((u) => u.type === 'battle-fought' && u.armies === undefined)).toBe(true);
+  });
+
   it('meets head-on hosts halfway and holds them there on the road to fight — neither is pulled back', () => {
     const sim = chain();
     sim.declareWar(1, 2);

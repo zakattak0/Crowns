@@ -1097,7 +1097,7 @@ export class RealmSimulation {
         this.roadClashes.delete(clash.enemy);
         continue;
       }
-      updates.push({ type: 'battle-fought', ...fightRoadBattle(this.state, clash.at, a, b, this.random) });
+      updates.push({ type: 'battle-fought', ...fightRoadBattle(this.state, clash.at, a, b, this.random), armies: [a.id, b.id] });
     }
   }
 
