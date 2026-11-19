@@ -939,6 +939,113 @@
   color: var(--accent);
 }
 
+/* ---------- end of the reign ---------- */
+
+.results {
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.results__summary {
+  margin: 0 auto 20px;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.results__scroll {
+  overflow: auto;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.results__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.results__table th {
+  position: sticky;
+  top: 0;
+  padding: 8px;
+  background: var(--panel-solid);
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-dim);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.results__table td {
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.results__table .results__name {
+  text-align: left;
+}
+
+.results__rank {
+  width: 24px;
+  color: var(--text-dim);
+}
+
+.results__swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.results__you,
+.results__aside {
+  color: var(--text-dim);
+}
+
+.results__row--you td {
+  background: var(--or-soft);
+}
+
+.results__row--fallen td {
+  color: var(--text-dim);
+}
+
+/* Tucked away so the finished map can be looked over. */
+.results-bar {
+  position: absolute;
+  z-index: 5;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--or);
+  border-radius: var(--radius-control);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.results-bar .secondary-button {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
 .modal__subtitle {
   margin: 0 0 20px;
   font-size: 14px;

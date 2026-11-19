@@ -78,7 +78,18 @@ import {
   unitRequirement,
   type Composition,
 } from './UnitTypes';
-import { CLAIM_CASUALTY_RATE, fightRoadBattle, resolveWarfare } from './Warfare';
+import { CLAIM_CASUALTY_RATE, fightRoadBattle, resolveWarfare, type BattleOutcome } from './Warfare';
+import type { Standing } from './RealmEvents';
+
+/** One crown's record over the whole reign — see `RealmSimulation.chronicleOf`. */
+interface Chronicle {
+  conquered: number;
+  lost: number;
+  menLost: number;
+  menKilled: number;
+  peakCounties: number;
+  fellAt?: number;
+}
 
 /**
  * Ticks a war must run before either side may sue for peace. Without it a
@@ -227,6 +238,8 @@ export class RealmSimulation {
   private readonly suspendedMarches = new Map<number, number>();
   private tick = 0;
   private gameOverAnnounced = false;
+  /** Each crown's record over the whole reign, for the end screen — see `chronicleOf`. */
+  private readonly chronicle = new Map<PlayerId, Chronicle>();
   /** Hosts fighting on a road: each to the host it's fighting, and the county the fight is reported at — see `fightOnTheRoad`. */
   private readonly roadClashes = new Map<number, { enemy: number; at: number }>();
   /** Counties anyone could ever hold — the measure of domination (see `DOMINATION_SHARE`). */
@@ -1023,6 +1036,62 @@ export class RealmSimulation {
     }
   }
 
+  /** A crown's record over the reign, started empty the first time it's asked for. */
+  private chronicleOf(playerId: PlayerId): Chronicle {
+    let record = this.chronicle.get(playerId);
+    if (!record) {
+      record = { conquered: 0, lost: 0, menLost: 0, menKilled: 0, peakCounties: 0 };
+      this.chronicle.set(playerId, record);
+    }
+    return record;
+  }
+
+  /** What one tick of a battle cost each side. */
+  private recordBattle(battle: BattleOutcome): void {
+    const attacker = this.chronicleOf(battle.attacker);
+    const defender = this.chronicleOf(battle.defender);
+    attacker.menLost += battle.attackerLosses;
+    attacker.menKilled += battle.defenderLosses;
+    defender.menLost += battle.defenderLosses;
+    defender.menKilled += battle.attackerLosses;
+  }
+
+  /** Counties passing from one crown to another by force — land taken from nobody isn't conquest. */
+  private recordConquest(from: PlayerId, to: PlayerId, counties: number): void {
+    if (from === UNCLAIMED || from === to) return;
+    this.chronicleOf(to).conquered += counties;
+    this.chronicleOf(from).lost += counties;
+  }
+
+  /** Every crown's standing right now, the fallen included — the end screen's table. */
+  standings(): Standing[] {
+    return [...this.state.kingdoms.values()].map((kingdom) => {
+      const record = this.chronicleOf(kingdom.id);
+      const tiers = { village: 0, town: 0, city: 0 };
+      for (const countyId of this.state.countiesOf(kingdom.id)) {
+        const tier = this.state.county(countyId)?.settlement?.tier;
+        if (tier) tiers[tier]++;
+      }
+      return {
+        playerId: kingdom.id,
+        counties: kingdom.countyCount,
+        peakCounties: Math.max(record.peakCounties, kingdom.countyCount),
+        villages: tiers.village,
+        towns: tiers.town,
+        cities: tiers.city,
+        population: this.state.populationOf(kingdom.id),
+        menInField: this.armies.of(kingdom.id).reduce((sum, army) => sum + army.men, 0),
+        gold: kingdom.gold,
+        wonders: kingdom.builtMonuments.size,
+        conquered: record.conquered,
+        lost: record.lost,
+        menLost: record.menLost,
+        menKilled: record.menKilled,
+        fellAt: record.fellAt,
+      };
+    });
+  }
+
   /** Merges a crown's hosts standing in one county, announcing the ones absorbed. */
   private absorb(countyId: number, ownerId: PlayerId): void {
     for (const armyId of this.armies.mergeIn(countyId, ownerId)) {
@@ -1097,7 +1166,9 @@ export class RealmSimulation {
         this.roadClashes.delete(clash.enemy);
         continue;
       }
-      updates.push({ type: 'battle-fought', ...fightRoadBattle(this.state, clash.at, a, b, this.random), armies: [a.id, b.id] });
+      const battle = fightRoadBattle(this.state, clash.at, a, b, this.random);
+      this.recordBattle(battle);
+      updates.push({ type: 'battle-fought', ...battle, armies: [a.id, b.id] });
     }
   }
 
@@ -1151,6 +1222,7 @@ export class RealmSimulation {
     if (fallen === UNCLAIMED || fallen === conqueror || this.state.settlementCount(fallen) > 0) return;
     const remaining = [...this.state.countiesOf(fallen)];
     if (remaining.length === 0) return;
+    this.recordConquest(fallen, conqueror, remaining.length);
 
     for (const countyId of remaining) {
       this.state.setOwner(countyId, conqueror);
@@ -1642,6 +1714,7 @@ export class RealmSimulation {
     this.fightOnTheRoad(updates);
     const warfare = resolveWarfare(this.state, this.armies, this.diplomacy, this.random);
     for (const battle of warfare.battles) {
+      this.recordBattle(battle);
       updates.push({ type: 'battle-fought', ...battle });
     }
     for (const siege of warfare.sieges) {
@@ -1656,6 +1729,7 @@ export class RealmSimulation {
       });
     }
     for (const change of warfare.taken) {
+      this.recordConquest(change.from, change.to, 1);
       updates.push({ type: 'county-owner-changed', countyId: change.countyId, owner: change.to });
       const county = this.state.county(change.countyId);
       if (county) {
@@ -1696,6 +1770,10 @@ export class RealmSimulation {
     if (this.tick % TICKS_PER_TURN === 0) {
       this.recoverAtTurnEnd();
       this.stirUnrest(updates);
+      for (const kingdom of this.state.kingdoms.values()) {
+        const record = this.chronicleOf(kingdom.id);
+        record.peakCounties = Math.max(record.peakCounties, kingdom.countyCount);
+      }
     }
 
     for (const army of this.armies.all()) updates.push(this.armyMovedUpdate(army));
@@ -1936,6 +2014,7 @@ export class RealmSimulation {
         for (const [key, offer] of this.offers) {
           if (offer.from === kingdom.id || offer.to === kingdom.id) this.offers.delete(key);
         }
+        this.chronicleOf(kingdom.id).fellAt = this.tick;
         updates.push({ type: 'nation-eliminated', playerId: kingdom.id });
       }
     }
@@ -1944,7 +2023,13 @@ export class RealmSimulation {
       const outcome = this.checkVictory();
       if (outcome) {
         this.gameOverAnnounced = true;
-        updates.push({ type: 'game-over', winnerId: outcome.winnerId, reason: outcome.reason });
+        updates.push({
+          type: 'game-over',
+          winnerId: outcome.winnerId,
+          reason: outcome.reason,
+          standings: this.standings(),
+          tick: this.tick,
+        });
       }
     }
 

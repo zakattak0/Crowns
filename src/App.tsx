@@ -10,6 +10,8 @@ import { UnitPanel } from './ui/realm/UnitPanel';
 import { UnitTray } from './ui/realm/UnitTray';
 import type { GameSpeed } from './ui/gameTime';
 import { useRealmStore } from './ui/state/realmStore';
+import { formatDate } from './ui/gameTime';
+import type { Standing } from './sim/realm/RealmEvents';
 import './App.css';
 
 function PauseMenu() {
@@ -97,24 +99,140 @@ const VICTORY_TEXT: Record<VictoryReason, string> = {
   coronation: 'being crowned sovereign of the land',
 };
 
+/** The order the table runs in: the winner, then the rest by land held, then the fallen, latest first. */
+function rankStandings(standings: Standing[], winnerId: number): Standing[] {
+  return [...standings].sort((a, b) => {
+    if (a.playerId === winnerId) return -1;
+    if (b.playerId === winnerId) return 1;
+    const aFell = a.fellAt !== undefined;
+    const bFell = b.fellAt !== undefined;
+    if (aFell !== bFell) return aFell ? 1 : -1;
+    if (aFell && bFell) return (b.fellAt ?? 0) - (a.fellAt ?? 0);
+    return b.counties - a.counties;
+  });
+}
+
+const whole = (n: number) => Math.round(n).toLocaleString();
+
+/**
+ * The end of the reign: who won, how, and with what — then every crown's
+ * record side by side. The results can be tucked away to look over the
+ * finished map, which is shown whole, fog lifted.
+ */
 function GameOver() {
   const gameOver = useRealmStore((s) => s.gameOver);
   const kingdoms = useRealmStore((s) => s.kingdoms);
+  const counties = useRealmStore((s) => s.counties);
+  const resultsHidden = useRealmStore((s) => s.resultsHidden);
+  const setResultsHidden = useRealmStore((s) => s.setResultsHidden);
   const returnToMenu = useRealmStore((s) => s.returnToMenu);
   if (!gameOver) return null;
 
-  const won = gameOver.winnerId === 1;
-  return (
-    <div className="modal-backdrop">
-      <div className="modal">
-        <h1 className={won ? 'modal__title modal__title--win' : 'modal__title'}>{won ? 'The realm is yours' : 'Your line ends'}</h1>
-        <p className="modal__subtitle">
-          {kingdoms[gameOver.winnerId]?.name ?? 'A rival crown'} prevailed by{' '}
-          {VICTORY_TEXT[gameOver.reason]}.
-        </p>
-        <button type="button" className="primary-button" onClick={returnToMenu}>
+  const won = gameOver.winnerId === PLAYER_ID;
+  const winnerName = kingdoms[gameOver.winnerId]?.name ?? 'A rival crown';
+
+  if (resultsHidden) {
+    return (
+      <div className="results-bar">
+        <span>The reign is over. {winnerName} prevailed.</span>
+        <button type="button" className="secondary-button" onClick={() => setResultsHidden(false)}>
+          Show results
+        </button>
+        <button type="button" className="secondary-button" onClick={returnToMenu}>
           Back to menu
         </button>
+      </div>
+    );
+  }
+
+  const ranked = rankStandings(gameOver.standings, gameOver.winnerId);
+  const winner = ranked.find((row) => row.playerId === gameOver.winnerId);
+  const openLand = Object.values(counties).filter((c) => c.terrain !== 'mountain').length;
+  const settlements = (row: Standing) => row.villages + row.towns + row.cities;
+  const swatch = (id: number) => `#${(kingdoms[id]?.color ?? 0x888888).toString(16).padStart(6, '0')}`;
+
+  return (
+    <div className="modal-backdrop">
+      <div className="modal results">
+        <h1 className={won ? 'modal__title modal__title--win' : 'modal__title'}>{won ? 'The realm is yours' : 'Your line ends'}</h1>
+        <p className="modal__subtitle">
+          {winnerName} prevailed by {VICTORY_TEXT[gameOver.reason]}, in {formatDate(gameOver.tick)}.
+        </p>
+        {winner ? (
+          <p className="results__summary">
+            {winnerName} held {whole(winner.counties)} counties
+            {openLand > 0 ? ` (${Math.round((winner.counties / openLand) * 100)}% of the land)` : ''},{' '}
+            {settlements(winner)} settlements of which {winner.cities} {winner.cities === 1 ? 'was a city' : 'were cities'},{' '}
+            {whole(winner.population)} people and {whole(winner.menInField)} men under arms. Over the reign it took{' '}
+            {whole(winner.conquered)} counties from other crowns and killed {whole(winner.menKilled)} of their men.
+          </p>
+        ) : null}
+
+        <div className="results__scroll">
+          <table className="results__table">
+            <thead>
+              <tr>
+                <th />
+                <th className="results__name">Crown</th>
+                <th title="Counties held at the end, and the most ever held at once">Counties</th>
+                <th title="Villages, towns and cities">Settlements</th>
+                <th>People</th>
+                <th title="Men under arms at the end">Men</th>
+                <th>Wonders</th>
+                <th title="Counties taken from other crowns, and lost to them">Taken / lost</th>
+                <th title="Enemy men killed, and own men lost, in battle">Killed / lost</th>
+                <th className="results__name">Fate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ranked.map((row, index) => (
+                <tr
+                  key={row.playerId}
+                  className={`${row.playerId === PLAYER_ID ? 'results__row--you' : ''}${row.fellAt !== undefined ? ' results__row--fallen' : ''}`}
+                >
+                  <td className="results__rank">{index + 1}</td>
+                  <td className="results__name">
+                    <span className="results__swatch" style={{ background: swatch(row.playerId) }} />
+                    {kingdoms[row.playerId]?.name ?? `Crown ${row.playerId}`}
+                    {row.playerId === PLAYER_ID ? <span className="results__you"> (you)</span> : null}
+                  </td>
+                  <td>
+                    {whole(row.counties)}
+                    <span className="results__aside"> / {whole(row.peakCounties)}</span>
+                  </td>
+                  <td>
+                    {settlements(row)}
+                    <span className="results__aside">
+                      {' '}
+                      {row.villages}·{row.towns}·{row.cities}
+                    </span>
+                  </td>
+                  <td>{whole(row.population)}</td>
+                  <td>{whole(row.menInField)}</td>
+                  <td>{row.wonders}</td>
+                  <td>
+                    {whole(row.conquered)} / {whole(row.lost)}
+                  </td>
+                  <td>
+                    {whole(row.menKilled)} / {whole(row.menLost)}
+                  </td>
+                  <td className="results__name">
+                    {row.playerId === gameOver.winnerId ? 'Victor' : row.fellAt !== undefined ? `Fell, ${formatDate(row.fellAt)}` : 'Endured'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="modal__actions">
+          <button type="button" className="secondary-button" onClick={() => setResultsHidden(true)}>
+            View the map
+          </button>
+          <button type="button" className="primary-button" onClick={returnToMenu}>
+            Back to menu
+          </button>
+        </div>
       </div>
     </div>
   );

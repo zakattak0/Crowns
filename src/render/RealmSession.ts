@@ -642,7 +642,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           break;
         }
         case 'game-over': {
-          s.setGameOver({ winnerId: update.winnerId, reason: update.reason });
+          s.setGameOver({ winnerId: update.winnerId, reason: update.reason, standings: update.standings, tick: update.tick });
           break;
         }
         case 'tick': {
@@ -774,9 +774,9 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   const rememberedOwners = new Map<number, number>();
 
   function refreshFog(): void {
-    // Debug mode already lifted the fog and showed every label outright —
-    // see the debug-mode watcher below. Nothing here to recompute.
-    if (store().debugMode) return;
+    // Debug mode, or the end of the reign, already lifted the fog and showed
+    // every label outright — see the watcher below. Nothing to recompute.
+    if (store().debugMode || store().gameOver) return;
     const visible = visibleCounties();
     const countyState = store().countyState;
     for (const id of visible) {
@@ -1096,11 +1096,30 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     }
   }
 
-  let debugMode = store().debugMode;
+  // Fog lifts in debug mode, and for good once the reign is over, so the
+  // whole map can be looked over at the end.
+  const fogLifted = (state: { debugMode: boolean; gameOver: unknown }) => state.debugMode || state.gameOver !== null;
+  // Tucking the results away to look over the finished map draws the camera
+  // back far enough to take in the whole of it.
+  let resultsHidden = store().resultsHidden;
+  const resultsWatch = useRealmStore.subscribe((state) => {
+    if (state.resultsHidden === resultsHidden) return;
+    resultsHidden = state.resultsHidden;
+    if (!resultsHidden) return;
+    // Nothing selected, so no panel covers the map being looked over.
+    setSelectedArmy(null);
+    setSelectedSettler(null);
+    store().selectCounty(null);
+    drawOutline(selectOutline, undefined, 0xffe08a, 0.4);
+    const { width, height } = pixi.manifest;
+    const scale = Math.min(pixi.app.screen.width / width, pixi.app.screen.height / height) * 0.9;
+    pixi.viewport.animate({ position: { x: width / 2, y: height / 2 }, scale, time: 700 });
+  });
+  let debugMode = fogLifted(store());
   syncDebugMode(debugMode);
   const debugWatch = useRealmStore.subscribe((state) => {
-    if (state.debugMode === debugMode) return;
-    debugMode = state.debugMode;
+    if (fogLifted(state) === debugMode) return;
+    debugMode = fogLifted(state);
     syncDebugMode(debugMode);
   });
 
@@ -1116,6 +1135,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       unsubscribe();
       selectionWatch();
       debugWatch();
+      resultsWatch();
       client.destroy();
       pixi.viewport.off('moved', updateMinimapViewport);
       destroyPixiApp(pixi);

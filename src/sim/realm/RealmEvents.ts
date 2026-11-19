@@ -348,8 +348,37 @@ export const RealmNoticeSchema = z.object({
   important: z.boolean().optional(),
 });
 
+/** How one crown stood when the reign ended — a row of the end screen's table. */
+export type Standing = z.infer<typeof StandingSchema>;
+
+export const StandingSchema = z.object({
+  playerId: z.number(),
+  counties: z.number(),
+  /** The most counties it ever held at once. */
+  peakCounties: z.number(),
+  villages: z.number(),
+  towns: z.number(),
+  cities: z.number(),
+  population: z.number(),
+  menInField: z.number(),
+  gold: z.number(),
+  wonders: z.number(),
+  /** Counties it took from other crowns, and counties other crowns took from it. */
+  conquered: z.number(),
+  lost: z.number(),
+  /** Men it lost in battle, and men of other crowns it killed. */
+  menLost: z.number(),
+  menKilled: z.number(),
+  /** The tick it fell, if it did. */
+  fellAt: z.number().optional(),
+});
+
 export const RealmGameOverSchema = z.object({
   type: z.literal('game-over'),
   winnerId: z.number(),
   reason: z.enum(['domination', 'elimination', 'coronation']),
+  /** Every crown's final standing, the fallen included. */
+  standings: z.array(StandingSchema).default([]),
+  /** The tick the reign ended on. */
+  tick: z.number().default(0),
 });

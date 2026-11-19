@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { VictoryReason } from '../../sim/realm/Victory';
+import type { Standing } from '../../sim/realm/RealmEvents';
 import type { Relation } from '../../sim/diplomacy/Diplomacy';
 import type { CountyInfo } from '../../sim/realm/CountyMap';
 import { UNCLAIMED, type SettlementTier } from '../../sim/realm/Realm';
@@ -62,6 +63,15 @@ export interface CountyView {
   battle?: { attacker: number; defender: number; attackerStrength: number; defenderStrength: number };
   /** Taken from `formerOwner` by force, and liable to rise back to it until tick `until`. */
   restless?: { formerOwner: number; until: number };
+}
+
+/** How the reign ended, and how every crown stood — see `StandingSchema`. */
+export interface GameOverView {
+  winnerId: number;
+  reason: VictoryReason;
+  standings: Standing[];
+  /** The tick it ended on. */
+  tick: number;
 }
 
 export interface CoronationView {
@@ -299,8 +309,11 @@ export interface RealmStore {
   showNotice: (message: string) => void;
   clearNotice: () => void;
 
-  gameOver: { winnerId: number; reason: VictoryReason } | null;
-  setGameOver: (outcome: { winnerId: number; reason: VictoryReason }) => void;
+  gameOver: GameOverView | null;
+  setGameOver: (outcome: GameOverView) => void;
+  /** Whether the results are tucked away so the finished map can be looked over. */
+  resultsHidden: boolean;
+  setResultsHidden: (hidden: boolean) => void;
 
   /** Set by the session so panels can issue orders without holding the worker. */
   order: (order: RealmOrder) => void;
@@ -348,6 +361,7 @@ const freshReign = {
   feed: [] as FeedEntry[],
   notice: null,
   gameOver: null,
+  resultsHidden: false,
   paused: true,
   menuOpen: false,
   tick: 0,
@@ -522,7 +536,9 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
   clearNotice: () => set({ notice: null }),
 
   gameOver: null,
-  setGameOver: (outcome) => set({ gameOver: outcome }),
+  setGameOver: (outcome) => set({ gameOver: outcome, resultsHidden: false }),
+  resultsHidden: false,
+  setResultsHidden: (hidden) => set({ resultsHidden: hidden }),
 
   order: () => {},
   bindOrders: (send) => set({ order: send }),
