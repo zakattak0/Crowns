@@ -5,6 +5,7 @@ import {
   fetchNaturalEarthCountries,
   fetchNaturalEarthLakes,
   toMultiPolygon,
+  type NaturalEarthScale,
   type MultiPolygonCoords,
   type NaturalEarthFeature,
 } from './fetch-natural-earth.js';
@@ -43,6 +44,14 @@ interface MapSpec {
   subtractLakes?: boolean;
   /** What the counties are called: English-medieval names, or romanized Japanese ones. */
   names?: 'english' | 'japanese';
+  /** How finely the coast is traced (see `NaturalEarthScale`); 1:110m unless set. */
+  detail?: NaturalEarthScale;
+  /**
+   * Playable islands smaller than this many tiles are left as unplayable
+   * land: at fine detail a coast carries hundreds of islets, each of which
+   * would otherwise become a county reached by its own ferry.
+   */
+  minIslandTiles?: number;
 }
 
 /**
@@ -124,9 +133,15 @@ const MAP_SPECS: MapSpec[] = [
     bbox: { minLon: 128.5, maxLon: 146, minLat: 30.8, maxLat: 45.8 },
     pixelsPerDegree: 34,
     seed: 1603,
-    tilesPerCounty: 180,
+    // ~43k playable tiles / 162 => roughly 265 counties at Normal size, the
+    // same scale as Europe.
+    tilesPerCounty: 162,
     playableCountries: ['JPN'],
     names: 'japanese',
+    // Traced from Natural Earth's 1:10m coast, so the islands read as Japan;
+    // Sado, Tsushima, Awaji and the Goto islands stay, the specks don't.
+    detail: '10m',
+    minIslandTiles: 60,
   }),
   {
     id: 'australia',
@@ -233,7 +248,7 @@ function playableMask(
     .filter((mp: MultiPolygonCoords) => intersectsBBox(mp, bbox));
   const mask = rasterizeMultiPolygons(own, { width, height, bbox });
   for (let i = 0; i < mask.length; i++) if (!landMask[i]) mask[i] = 0;
-  if (!spec.mainlandOnly) return mask;
+  if (!spec.mainlandOnly && !spec.minIslandTiles) return mask;
 
   const component = new Int32Array(mask.length).fill(-1);
   const sizes: number[] = [];
@@ -256,8 +271,18 @@ function playableMask(
     }
     sizes.push(tail);
   }
-  const mainland = sizes.indexOf(Math.max(...sizes));
-  for (let i = 0; i < mask.length; i++) mask[i] = component[i] === mainland ? 1 : 0;
+  if (spec.mainlandOnly) {
+    const mainland = sizes.indexOf(Math.max(...sizes));
+    for (let i = 0; i < mask.length; i++) mask[i] = component[i] === mainland ? 1 : 0;
+  } else {
+    // Too small to hold a county: drawn as sea rather than as closed land.
+    const minimum = spec.minIslandTiles ?? 0;
+    for (let i = 0; i < mask.length; i++) {
+      if (!mask[i] || sizes[component[i]] >= minimum) continue;
+      mask[i] = 0;
+      landMask[i] = 0;
+    }
+  }
   return mask;
 }
 
@@ -283,8 +308,10 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
     const lakeMask = rasterizeMultiPolygons(lakePolygons, { width, height, bbox });
     for (let i = 0; i < landMask.length; i++) if (lakeMask[i]) landMask[i] = 0;
   }
-  const terrain = generateTerrain(landMask, width, height, { seed: spec.seed, bbox });
+  // Playable land first: dropping a playable country's islets turns them to
+  // sea, which the terrain has to be generated from.
   const playable = spec.playableCountries ? playableMask(spec, collection, landMask, width, height, bbox) : undefined;
+  const terrain = generateTerrain(landMask, width, height, { seed: spec.seed, bbox });
 
   const counts = { plains: 0, highland: 0, mountain: 0 };
   let landTileCount = 0;
@@ -389,9 +416,11 @@ async function main() {
   const specs = only ? MAP_SPECS.filter((spec) => only.includes(spec.id)) : MAP_SPECS;
   if (specs.length === 0) throw new Error(`No map matches --only ${only?.join(',')}`);
 
-  const collection = await fetchNaturalEarthCountries();
+  const collections = new Map<NaturalEarthScale, Awaited<ReturnType<typeof fetchNaturalEarthCountries>>>();
   for (const spec of specs) {
-    await compileMap(spec, collection);
+    const scale = spec.detail ?? '110m';
+    if (!collections.has(scale)) collections.set(scale, await fetchNaturalEarthCountries(scale));
+    await compileMap(spec, collections.get(scale)!);
   }
   console.log(`\nCompiled ${specs.length} map${specs.length === 1 ? '' : 's'} into public/maps/`);
 }

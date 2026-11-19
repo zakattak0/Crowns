@@ -45,9 +45,9 @@ export const MAP_FAMILIES: MapFamily[] = [
     name: 'Japan',
     blurb: 'The home islands, Kyushu to Hokkaido. Narrow straits, mountain spines and crowded rice plains.',
     sizes: [
-      { size: 'small', label: 'Small', mapId: 'japan-s', counties: 161 },
+      { size: 'small', label: 'Small', mapId: 'japan-s', counties: 162 },
       { size: 'normal', label: 'Normal', mapId: 'japan-m', counties: 266 },
-      { size: 'large', label: 'Large', mapId: 'japan-l', counties: 443 },
+      { size: 'large', label: 'Large', mapId: 'japan-l', counties: 445 },
     ],
   },
 ];

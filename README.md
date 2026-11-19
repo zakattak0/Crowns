@@ -304,8 +304,9 @@ npm run balance-probe -- --seeds 99,7,1234,42,2026,555,11,23,314,808,1999,4242 -
 ## Maps
 
 Europe, the United States and Japan, each in three sizes (`europe-s/-m/-l`,
-`usa-s/-m/-l`, `japan-s/-m/-l`): 167, 276 and 460 counties on Europe, 161,
-266 and 443 on Japan. On Japan the counties carry Japanese place names and
+`usa-s/-m/-l`, `japan-s/-m/-l`): 167, 276 and 460 counties on Europe, 162,
+266 and 445 on Japan, whose coast is traced from Natural Earth's finer
+1:10m outline. On Japan the counties carry Japanese place names and
 the rival crowns are clans. The `europe`, `world`
 and `australia` tile maps are left over from an earlier version of the game
 and are not playable.
