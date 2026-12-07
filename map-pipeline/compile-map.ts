@@ -9,9 +9,11 @@ import {
   type MultiPolygonCoords,
   type NaturalEarthFeature,
 } from './fetch-natural-earth.js';
-import { countyName, japaneseCountyName } from './county-names.js';
+import { japaneseCountyName } from './county-names.js';
+import { fetchGeoNamesCities, type GeoPlace } from './fetch-geonames.js';
 import { generateCounties } from './generate-counties.js';
 import { generateTerrain } from './generate-terrain.js';
+import { nameCountiesFromRealPlaces } from './real-place-names.js';
 import { rasterizeMultiPolygons, type GeoBBox } from './rasterize.js';
 
 const MIP_SCALE = 4;
@@ -42,8 +44,23 @@ interface MapSpec {
   mainlandOnly?: boolean;
   /** Cut Natural Earth's lakes out of the land, so the Great Lakes are water rather than a plain. */
   subtractLakes?: boolean;
-  /** What the counties are called: English-medieval names, or romanized Japanese ones. */
+  /**
+   * The procedural name scheme to fall back to for a county with no real
+   * place anywhere nearby — a safety net that practically never fires (see
+   * `nameCountiesFromRealPlaces`), since GeoNames' gazetteer runs far denser
+   * than any map's county count. English-medieval names, or romanized
+   * Japanese ones.
+   */
   names?: 'english' | 'japanese';
+  /**
+   * GeoNames alpha-2 codes a county's name may be drawn from; omit to allow
+   * any country inside the bbox (right for a multi-country map like Europe,
+   * where a county's nearest real town may be just over a border). Required
+   * for a map whose bbox reaches past its own playable country — Japan's
+   * catches the tip of Korea and the south of Sakhalin, neither of which may
+   * ever name a Japanese county.
+   */
+  nameCountryCodes?: string[];
   /** How finely the coast is traced (see `NaturalEarthScale`); 1:110m unless set. */
   detail?: NaturalEarthScale;
   /**
@@ -122,6 +139,7 @@ const MAP_SPECS: MapSpec[] = [
     playableCountries: ['USA'],
     mainlandOnly: true,
     subtractLakes: true,
+    nameCountryCodes: ['US'],
   }),
   ...inThreeSizes({
     id: 'japan',
@@ -138,6 +156,7 @@ const MAP_SPECS: MapSpec[] = [
     tilesPerCounty: 162,
     playableCountries: ['JPN'],
     names: 'japanese',
+    nameCountryCodes: ['JP'],
     // Traced from Natural Earth's 1:10m coast, so the islands read as Japan;
     // Sado, Tsushima, Awaji and the Goto islands stay, the specks don't.
     detail: '10m',
@@ -286,7 +305,11 @@ function playableMask(
   return mask;
 }
 
-async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof fetchNaturalEarthCountries>>) {
+async function compileMap(
+  spec: MapSpec,
+  collection: Awaited<ReturnType<typeof fetchNaturalEarthCountries>>,
+  places: GeoPlace[],
+) {
   const included = collection.features.filter((f: NaturalEarthFeature) => isFeatureIncluded(f, spec.onlyCountries));
   if (included.length === 0) throw new Error(`Map "${spec.id}" matched no countries`);
 
@@ -334,6 +357,21 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
       })
     : undefined;
 
+  // Real places, not a plausible invention — see `nameCountiesFromRealPlaces`.
+  const countyNames = countyGrid
+    ? nameCountiesFromRealPlaces(
+        countyGrid.counties.map((c) => c.seatTile),
+        width,
+        height,
+        bbox,
+        places,
+        {
+          countryCodes: spec.nameCountryCodes,
+          fallbackName: spec.names === 'japanese' ? japaneseCountyName : undefined,
+        },
+      )
+    : undefined;
+
   const outDir = path.resolve(process.cwd(), 'public/maps', spec.id);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(path.join(outDir, 'map.bin'), Buffer.from(terrain.buffer, terrain.byteOffset, terrain.byteLength));
@@ -363,12 +401,13 @@ async function compileMap(spec: MapSpec, collection: Awaited<ReturnType<typeof f
     landTileCount,
     terrainCounts: counts,
     mip: { scale: MIP_SCALE, width: mipWidth, height: mipHeight },
-    source: 'Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector',
+    source: `Natural Earth 1:${spec.detail ?? '110m'} Cultural Vectors (public domain), via nvkelso/natural-earth-vector` +
+      (countyGrid ? '; county names from GeoNames.org (CC BY 4.0)' : ''),
     countryNames,
     counties: countyGrid
       ? countyGrid.counties.map((county, index) => ({
           id: county.id,
-          name: spec.names === 'japanese' ? japaneseCountyName(index) : countyName(index),
+          name: countyNames![index],
           seatTile: county.seatTile,
           tileCount: county.tileCount,
           neighbours: county.neighbours,
@@ -417,10 +456,13 @@ async function main() {
   if (specs.length === 0) throw new Error(`No map matches --only ${only?.join(',')}`);
 
   const collections = new Map<NaturalEarthScale, Awaited<ReturnType<typeof fetchNaturalEarthCountries>>>();
+  // Only maps with counties need real places to name them after; skip the
+  // fetch and parse entirely when rebuilding one that doesn't.
+  const places = specs.some((spec) => spec.tilesPerCounty) ? await fetchGeoNamesCities() : [];
   for (const spec of specs) {
     const scale = spec.detail ?? '110m';
     if (!collections.has(scale)) collections.set(scale, await fetchNaturalEarthCountries(scale));
-    await compileMap(spec, collections.get(scale)!);
+    await compileMap(spec, collections.get(scale)!, places);
   }
   console.log(`\nCompiled ${specs.length} map${specs.length === 1 ? '' : 's'} into public/maps/`);
 }

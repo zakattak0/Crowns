@@ -24,7 +24,7 @@
     "width": 149,
     "height": 128
   },
-  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector",
+  "source": "Natural Earth 1:10m Cultural Vectors (public domain), via nvkelso/natural-earth-vector; county names from GeoNames.org (CC BY 4.0)",
   "countryNames": [
     "China",
     "Japan",
@@ -35,7 +35,7 @@
   "counties": [
     {
       "id": 0,
-      "name": "Takayama",
+      "name": "Niihama",
       "seatTile": 241734,
       "tileCount": 101,
       "neighbours": [
@@ -51,7 +51,7 @@
     },
     {
       "id": 1,
-      "name": "Narayama",
+      "name": "Honmachi",
       "seatTile": 42802,
       "tileCount": 115,
       "neighbours": [
@@ -66,7 +66,7 @@
     },
     {
       "id": 2,
-      "name": "Ichikawa",
+      "name": "Ishikawa",
       "seatTile": 175337,
       "tileCount": 111,
       "neighbours": [
@@ -83,7 +83,7 @@
     },
     {
       "id": 3,
-      "name": "Otahara",
+      "name": "Yakumo",
       "seatTile": 71793,
       "tileCount": 80,
       "neighbours": [
@@ -100,7 +100,7 @@
     },
     {
       "id": 4,
-      "name": "Nobehara",
+      "name": "Okazaki",
       "seatTile": 218066,
       "tileCount": 125,
       "neighbours": [
@@ -119,7 +119,7 @@
     },
     {
       "id": 5,
-      "name": "Kirishima",
+      "name": "Minamikyushu",
       "seatTile": 292807,
       "tileCount": 62,
       "neighbours": [
@@ -136,7 +136,7 @@
     },
     {
       "id": 6,
-      "name": "Wadazaki",
+      "name": "Makubetsu",
       "seatTile": 10565,
       "tileCount": 94,
       "neighbours": [
@@ -149,7 +149,7 @@
     },
     {
       "id": 7,
-      "name": "Kuraoka",
+      "name": "Iwaizumi",
       "seatTile": 121238,
       "tileCount": 110,
       "neighbours": [
@@ -165,7 +165,7 @@
     },
     {
       "id": 8,
-      "name": "Inuoka",
+      "name": "Suzu",
       "seatTile": 169275,
       "tileCount": 48,
       "neighbours": [
@@ -180,7 +180,7 @@
     },
     {
       "id": 9,
-      "name": "Tamamura",
+      "name": "Shimizu",
       "seatTile": 59977,
       "tileCount": 133,
       "neighbours": [
@@ -198,7 +198,7 @@
     },
     {
       "id": 10,
-      "name": "Tsurusaka",
+      "name": "Nogata",
       "seatTile": 243433,
       "tileCount": 126,
       "neighbours": [
@@ -216,7 +216,7 @@
     },
     {
       "id": 11,
-      "name": "Fujisawa",
+      "name": "Asso",
       "seatTile": 241214,
       "tileCount": 97,
       "neighbours": [
@@ -233,7 +233,7 @@
     },
     {
       "id": 12,
-      "name": "Tsuchisawa",
+      "name": "Minawa",
       "seatTile": 208618,
       "tileCount": 125,
       "neighbours": [
@@ -253,7 +253,7 @@
     },
     {
       "id": 13,
-      "name": "Sakuura",
+      "name": "Nikaho",
       "seatTile": 134266,
       "tileCount": 94,
       "neighbours": [
@@ -267,7 +267,7 @@
     },
     {
       "id": 14,
-      "name": "Kurotani",
+      "name": "Toyooka",
       "seatTile": 207277,
       "tileCount": 85,
       "neighbours": [
@@ -282,7 +282,7 @@
     },
     {
       "id": 15,
-      "name": "Higashimori",
+      "name": "Yuzawa",
       "seatTile": 178852,
       "tileCount": 127,
       "neighbours": [
@@ -300,7 +300,7 @@
     },
     {
       "id": 16,
-      "name": "Tomimori",
+      "name": "Hyuga",
       "seatTile": 269638,
       "tileCount": 93,
       "neighbours": [
@@ -316,7 +316,7 @@
     },
     {
       "id": 17,
-      "name": "Amahashi",
+      "name": "Nishiokoppe",
       "seatTile": 30245,
       "tileCount": 120,
       "neighbours": [
@@ -332,7 +332,7 @@
     },
     {
       "id": 18,
-      "name": "Hanata",
+      "name": "Izumo",
       "seatTile": 211370,
       "tileCount": 83,
       "neighbours": [
@@ -346,7 +346,7 @@
     },
     {
       "id": 19,
-      "name": "Minamino",
+      "name": "Aomori",
       "seatTile": 100973,
       "tileCount": 86,
       "neighbours": [
@@ -365,7 +365,7 @@
     },
     {
       "id": 20,
-      "name": "Hayano",
+      "name": "Kaga",
       "seatTile": 192455,
       "tileCount": 101,
       "neighbours": [
@@ -380,7 +380,7 @@
     },
     {
       "id": 21,
-      "name": "Sugiishi",
+      "name": "Saikai",
       "seatTile": 259462,
       "tileCount": 45,
       "neighbours": [
@@ -394,7 +394,7 @@
     },
     {
       "id": 22,
-      "name": "Akimine",
+      "name": "Omigawa",
       "seatTile": 202711,
       "tileCount": 121,
       "neighbours": [
@@ -410,7 +410,7 @@
     },
     {
       "id": 23,
-      "name": "Nagabuchi",
+      "name": "Mashike",
       "seatTile": 41500,
       "tileCount": 107,
       "neighbours": [
@@ -426,7 +426,7 @@
     },
     {
       "id": 24,
-      "name": "Yasubuchi",
+      "name": "Ryotsu-minato",
       "seatTile": 156226,
       "tileCount": 78,
       "neighbours": [
@@ -440,7 +440,7 @@
     },
     {
       "id": 25,
-      "name": "Mizukubo",
+      "name": "Onagawa Cho",
       "seatTile": 147998,
       "tileCount": 75,
       "neighbours": [
@@ -455,7 +455,7 @@
     },
     {
       "id": 26,
-      "name": "Toyose",
+      "name": "Yanai",
       "seatTile": 238121,
       "tileCount": 68,
       "neighbours": [
@@ -468,7 +468,7 @@
     },
     {
       "id": 27,
-      "name": "Umese",
+      "name": "Shiranuka",
       "seatTile": 58829,
       "tileCount": 97,
       "neighbours": [
@@ -483,7 +483,7 @@
     },
     {
       "id": 28,
-      "name": "Kawayama",
+      "name": "Fujimi",
       "seatTile": 202034,
       "tileCount": 123,
       "neighbours": [
@@ -500,7 +500,7 @@
     },
     {
       "id": 29,
-      "name": "Hosokawa",
+      "name": "Nishiya",
       "seatTile": 216762,
       "tileCount": 135,
       "neighbours": [
@@ -518,7 +518,7 @@
     },
     {
       "id": 30,
-      "name": "Morihara",
+      "name": "Shimoseki",
       "seatTile": 157456,
       "tileCount": 152,
       "neighbours": [
@@ -535,7 +535,7 @@
     },
     {
       "id": 31,
-      "name": "Kanehara",
+      "name": "Ueno-ebisumachi",
       "seatTile": 222192,
       "tileCount": 119,
       "neighbours": [
@@ -552,7 +552,7 @@
     },
     {
       "id": 32,
-      "name": "Hinoshima",
+      "name": "Funagatoge",
       "seatTile": 261352,
       "tileCount": 92,
       "neighbours": [
@@ -566,7 +566,7 @@
     },
     {
       "id": 33,
-      "name": "Uchizaki",
+      "name": "Shiraoi",
       "seatTile": 64096,
       "tileCount": 117,
       "neighbours": [
@@ -582,7 +582,7 @@
     },
     {
       "id": 34,
-      "name": "Ishioka",
+      "name": "Ishii",
       "seatTile": 237607,
       "tileCount": 104,
       "neighbours": [
@@ -598,7 +598,7 @@
     },
     {
       "id": 35,
-      "name": "Hiraoka",
+      "name": "Yatsushiro",
       "seatTile": 269015,
       "tileCount": 81,
       "neighbours": [
@@ -615,7 +615,7 @@
     },
     {
       "id": 36,
-      "name": "Tachimura",
+      "name": "Kanegasaki",
       "seatTile": 133110,
       "tileCount": 112,
       "neighbours": [
@@ -631,7 +631,7 @@
     },
     {
       "id": 37,
-      "name": "Shirasaka",
+      "name": "Gohyakkoku",
       "seatTile": 187132,
       "tileCount": 109,
       "neighbours": [
@@ -648,7 +648,7 @@
     },
     {
       "id": 38,
-      "name": "Hirosawa",
+      "name": "Kitami",
       "seatTile": 40982,
       "tileCount": 116,
       "neighbours": [
@@ -665,7 +665,7 @@
     },
     {
       "id": 39,
-      "name": "Kumosawa",
+      "name": "Makinohara",
       "seatTile": 222858,
       "tileCount": 83,
       "neighbours": [
@@ -679,7 +679,7 @@
     },
     {
       "id": 40,
-      "name": "Okaura",
+      "name": "Kanuma",
       "seatTile": 188402,
       "tileCount": 134,
       "neighbours": [
@@ -698,7 +698,7 @@
     },
     {
       "id": 41,
-      "name": "Kamitani",
+      "name": "Erimo",
       "seatTile": 74278,
       "tileCount": 106,
       "neighbours": [
@@ -712,7 +712,7 @@
     },
     {
       "id": 42,
-      "name": "Nishimori",
+      "name": "Murayama",
       "seatTile": 147965,
       "tileCount": 121,
       "neighbours": [
@@ -729,7 +729,7 @@
     },
     {
       "id": 43,
-      "name": "Sakomori",
+      "name": "Niki",
       "seatTile": 53963,
       "tileCount": 69,
       "neighbours": [
@@ -743,7 +743,7 @@
     },
     {
       "id": 44,
-      "name": "Kagahashi",
+      "name": "Bifuka",
       "seatTile": 26647,
       "tileCount": 132,
       "neighbours": [
@@ -761,7 +761,7 @@
     },
     {
       "id": 45,
-      "name": "Asata",
+      "name": "Kushima",
       "seatTile": 288073,
       "tileCount": 89,
       "neighbours": [
@@ -777,7 +777,7 @@
     },
     {
       "id": 46,
-      "name": "Kitano",
+      "name": "Shihoro",
       "seatTile": 46310,
       "tileCount": 97,
       "neighbours": [
@@ -793,7 +793,7 @@
     },
     {
       "id": 47,
-      "name": "Miyano",
+      "name": "Moritake",
       "seatTile": 114040,
       "tileCount": 95,
       "neighbours": [
@@ -809,7 +809,7 @@
     },
     {
       "id": 48,
-      "name": "Matsuishi",
+      "name": "Hamada",
       "seatTile": 223246,
       "tileCount": 86,
       "neighbours": [
@@ -824,7 +824,7 @@
     },
     {
       "id": 49,
-      "name": "Yoshimine",
+      "name": "Miki",
       "seatTile": 223348,
       "tileCount": 83,
       "neighbours": [
@@ -842,7 +842,7 @@
     },
     {
       "id": 50,
-      "name": "Takabuchi",
+      "name": "Yamagata",
       "seatTile": 208531,
       "tileCount": 143,
       "neighbours": [
@@ -860,7 +860,7 @@
     },
     {
       "id": 51,
-      "name": "Narabuchi",
+      "name": "Hakuromachi",
       "seatTile": 108130,
       "tileCount": 120,
       "neighbours": [
@@ -876,7 +876,7 @@
     },
     {
       "id": 52,
-      "name": "Ichikubo",
+      "name": "Hagi",
       "seatTile": 232150,
       "tileCount": 81,
       "neighbours": [
@@ -892,7 +892,7 @@
     },
     {
       "id": 53,
-      "name": "Otase",
+      "name": "Hakodate",
       "seatTile": 80750,
       "tileCount": 50,
       "neighbours": [
@@ -908,7 +908,7 @@
     },
     {
       "id": 54,
-      "name": "Nobese",
+      "name": "Aki-takata",
       "seatTile": 226247,
       "tileCount": 87,
       "neighbours": [
@@ -925,7 +925,7 @@
     },
     {
       "id": 55,
-      "name": "Kiriyama",
+      "name": "Yufu",
       "seatTile": 253566,
       "tileCount": 112,
       "neighbours": [
@@ -943,7 +943,7 @@
     },
     {
       "id": 56,
-      "name": "Wadakawa",
+      "name": "Oka",
       "seatTile": 229944,
       "tileCount": 98,
       "neighbours": [
@@ -959,7 +959,7 @@
     },
     {
       "id": 57,
-      "name": "Kurahara",
+      "name": "Arai",
       "seatTile": 177042,
       "tileCount": 89,
       "neighbours": [
@@ -975,7 +975,7 @@
     },
     {
       "id": 58,
-      "name": "Inuhara",
+      "name": "Shimonakatsukawa",
       "seatTile": 172332,
       "tileCount": 99,
       "neighbours": [
@@ -992,7 +992,7 @@
     },
     {
       "id": 59,
-      "name": "Tamashima",
+      "name": "Fukushima",
       "seatTile": 85485,
       "tileCount": 71,
       "neighbours": [
@@ -1008,7 +1008,7 @@
     },
     {
       "id": 60,
-      "name": "Tsuruzaki",
+      "name": "Ogi",
       "seatTile": 250551,
       "tileCount": 150,
       "neighbours": [
@@ -1026,7 +1026,7 @@
     },
     {
       "id": 61,
-      "name": "Fujioka",
+      "name": "Kumagawa",
       "seatTile": 209689,
       "tileCount": 104,
       "neighbours": [
@@ -1044,7 +1044,7 @@
     },
     {
       "id": 62,
-      "name": "Tsuchioka",
+      "name": "Kamogawa",
       "seatTile": 214591,
       "tileCount": 69,
       "neighbours": [
@@ -1061,7 +1061,7 @@
     },
     {
       "id": 63,
-      "name": "Sakumura",
+      "name": "Kuma",
       "seatTile": 245881,
       "tileCount": 129,
       "neighbours": [
@@ -1077,7 +1077,7 @@
     },
     {
       "id": 64,
-      "name": "Kurosaka",
+      "name": "Ouchi",
       "seatTile": 161662,
       "tileCount": 121,
       "neighbours": [
@@ -1093,7 +1093,7 @@
     },
     {
       "id": 65,
-      "name": "Higashisawa",
+      "name": "Kamo",
       "seatTile": 163982,
       "tileCount": 129,
       "neighbours": [
@@ -1112,7 +1112,7 @@
     },
     {
       "id": 66,
-      "name": "Tomisawa",
+      "name": "Obihiro",
       "seatTile": 52339,
       "tileCount": 33,
       "neighbours": [
@@ -1128,7 +1128,7 @@
     },
     {
       "id": 67,
-      "name": "Amaura",
+      "name": "Manba",
       "seatTile": 196108,
       "tileCount": 145,
       "neighbours": [
@@ -1146,7 +1146,7 @@
     },
     {
       "id": 68,
-      "name": "Hanatani",
+      "name": "Shibecha",
       "seatTile": 54692,
       "tileCount": 131,
       "neighbours": [
@@ -1161,7 +1161,7 @@
     },
     {
       "id": 69,
-      "name": "Minamimori",
+      "name": "Semboku",
       "seatTile": 120603,
       "tileCount": 141,
       "neighbours": [
@@ -1179,7 +1179,7 @@
     },
     {
       "id": 70,
-      "name": "Hayamori",
+      "name": "Hitoto",
       "seatTile": 179975,
       "tileCount": 106,
       "neighbours": [
@@ -1197,7 +1197,7 @@
     },
     {
       "id": 71,
-      "name": "Sugihashi",
+      "name": "Ashibetsu",
       "seatTile": 47470,
       "tileCount": 165,
       "neighbours": [
@@ -1215,7 +1215,7 @@
     },
     {
       "id": 72,
-      "name": "Akita",
+      "name": "Kashiwa",
       "seatTile": 201500,
       "tileCount": 132,
       "neighbours": [
@@ -1235,7 +1235,7 @@
     },
     {
       "id": 73,
-      "name": "Nagano",
+      "name": "Kurino",
       "seatTile": 281508,
       "tileCount": 106,
       "neighbours": [
@@ -1253,7 +1253,7 @@
     },
     {
       "id": 74,
-      "name": "Yasuno",
+      "name": "Kawazu-ikadaba",
       "seatTile": 221694,
       "tileCount": 145,
       "neighbours": [
@@ -1269,7 +1269,7 @@
     },
     {
       "id": 75,
-      "name": "Mizuishi",
+      "name": "Saiki",
       "seatTile": 260129,
       "tileCount": 81,
       "neighbours": [
@@ -1282,7 +1282,7 @@
     },
     {
       "id": 76,
-      "name": "Toyomine",
+      "name": "Nagiso",
       "seatTile": 204986,
       "tileCount": 141,
       "neighbours": [
@@ -1298,7 +1298,7 @@
     },
     {
       "id": 77,
-      "name": "Umemine",
+      "name": "Kitagawa",
       "seatTile": 248901,
       "tileCount": 90,
       "neighbours": [
@@ -1311,7 +1311,7 @@
     },
     {
       "id": 78,
-      "name": "Kawabuchi",
+      "name": "Abashiri",
       "seatTile": 32699,
       "tileCount": 45,
       "neighbours": [
@@ -1323,7 +1323,7 @@
     },
     {
       "id": 79,
-      "name": "Hosokubo",
+      "name": "Nakatonbetsu",
       "seatTile": 15941,
       "tileCount": 100,
       "neighbours": [
@@ -1338,7 +1338,7 @@
     },
     {
       "id": 80,
-      "name": "Morise",
+      "name": "Naka-satsunai",
       "seatTile": 62379,
       "tileCount": 115,
       "neighbours": [
@@ -1355,7 +1355,7 @@
     },
     {
       "id": 81,
-      "name": "Kanese",
+      "name": "Rikuzentakata",
       "seatTile": 136699,
       "tileCount": 97,
       "neighbours": [
@@ -1370,7 +1370,7 @@
     },
     {
       "id": 82,
-      "name": "Hinoyama",
+      "name": "Yamazakicho-nakabirose",
       "seatTile": 215596,
       "tileCount": 124,
       "neighbours": [
@@ -1387,7 +1387,7 @@
     },
     {
       "id": 83,
-      "name": "Uchikawa",
+      "name": "Hondomachi-hondo",
       "seatTile": 271373,
       "tileCount": 63,
       "neighbours": [
@@ -1403,7 +1403,7 @@
     },
     {
       "id": 84,
-      "name": "Ishihara",
+      "name": "Ueda",
       "seatTile": 188354,
       "tileCount": 125,
       "neighbours": [
@@ -1420,7 +1420,7 @@
     },
     {
       "id": 85,
-      "name": "Hirahara",
+      "name": "Yokohama",
       "seatTile": 95040,
       "tileCount": 59,
       "neighbours": [
@@ -1436,7 +1436,7 @@
     },
     {
       "id": 86,
-      "name": "Tachishima",
+      "name": "Kamiatsuma",
       "seatTile": 62335,
       "tileCount": 106,
       "neighbours": [
@@ -1451,7 +1451,7 @@
     },
     {
       "id": 87,
-      "name": "Shirazaki",
+      "name": "Owase",
       "seatTile": 237662,
       "tileCount": 109,
       "neighbours": [
@@ -1468,7 +1468,7 @@
     },
     {
       "id": 88,
-      "name": "Hirooka",
+      "name": "Tsuruoka",
       "seatTile": 144375,
       "tileCount": 126,
       "neighbours": [
@@ -1483,7 +1483,7 @@
     },
     {
       "id": 89,
-      "name": "Kumooka",
+      "name": "Tobetsu",
       "seatTile": 52803,
       "tileCount": 131,
       "neighbours": [
@@ -1503,7 +1503,7 @@
     },
     {
       "id": 90,
-      "name": "Okamura",
+      "name": "Rankoshimachi",
       "seatTile": 62884,
       "tileCount": 99,
       "neighbours": [
@@ -1520,7 +1520,7 @@
     },
     {
       "id": 91,
-      "name": "Kamisaka",
+      "name": "Kawachi-Nagano",
       "seatTile": 230507,
       "tileCount": 114,
       "neighbours": [
@@ -1538,7 +1538,7 @@
     },
     {
       "id": 92,
-      "name": "Nishisawa",
+      "name": "Mito",
       "seatTile": 190805,
       "tileCount": 120,
       "neighbours": [
@@ -1554,7 +1554,7 @@
     },
     {
       "id": 93,
-      "name": "Sakosawa",
+      "name": "Nambu",
       "seatTile": 212754,
       "tileCount": 128,
       "neighbours": [
@@ -1573,7 +1573,7 @@
     },
     {
       "id": 94,
-      "name": "Kagaura",
+      "name": "Furukawa",
       "seatTile": 197233,
       "tileCount": 130,
       "neighbours": [
@@ -1590,7 +1590,7 @@
     },
     {
       "id": 95,
-      "name": "Asatani",
+      "name": "Takinomiya",
       "seatTile": 234020,
       "tileCount": 97,
       "neighbours": [
@@ -1608,7 +1608,7 @@
     },
     {
       "id": 96,
-      "name": "Kitamori",
+      "name": "Yoshino",
       "seatTile": 251248,
       "tileCount": 114,
       "neighbours": [
@@ -1624,7 +1624,7 @@
     },
     {
       "id": 97,
-      "name": "Miyamori",
+      "name": "Yame",
       "seatTile": 253546,
       "tileCount": 118,
       "neighbours": [
@@ -1641,7 +1641,7 @@
     },
     {
       "id": 98,
-      "name": "Matsuhashi",
+      "name": "Tenman",
       "seatTile": 210793,
       "tileCount": 109,
       "neighbours": [
@@ -1656,7 +1656,7 @@
     },
     {
       "id": 99,
-      "name": "Yoshita",
+      "name": "Yonezawa",
       "seatTile": 161643,
       "tileCount": 141,
       "neighbours": [
@@ -1674,7 +1674,7 @@
     },
     {
       "id": 100,
-      "name": "Takano",
+      "name": "Takizawa",
       "seatTile": 121814,
       "tileCount": 109,
       "neighbours": [
@@ -1691,7 +1691,7 @@
     },
     {
       "id": 101,
-      "name": "Narano",
+      "name": "Aibetsu",
       "seatTile": 37965,
       "tileCount": 128,
       "neighbours": [
@@ -1708,7 +1708,7 @@
     },
     {
       "id": 102,
-      "name": "Ichiishi",
+      "name": "Toyone",
       "seatTile": 215112,
       "tileCount": 126,
       "neighbours": [
@@ -1725,7 +1725,7 @@
     },
     {
       "id": 103,
-      "name": "Otamine",
+      "name": "Ayabe",
       "seatTile": 214429,
       "tileCount": 101,
       "neighbours": [
@@ -1741,7 +1741,7 @@
     },
     {
       "id": 104,
-      "name": "Nobemine",
+      "name": "Komono",
       "seatTile": 218043,
       "tileCount": 109,
       "neighbours": [
@@ -1760,7 +1760,7 @@
     },
     {
       "id": 105,
-      "name": "Kiribuchi",
+      "name": "Satohata",
       "seatTile": 149174,
       "tileCount": 118,
       "neighbours": [
@@ -1777,7 +1777,7 @@
     },
     {
       "id": 106,
-      "name": "Wadakubo",
+      "name": "Aya",
       "seatTile": 277954,
       "tileCount": 103,
       "neighbours": [
@@ -1795,7 +1795,7 @@
     },
     {
       "id": 107,
-      "name": "Kurase",
+      "name": "Higashimoricho",
       "seatTile": 76571,
       "tileCount": 76,
       "neighbours": [
@@ -1811,7 +1811,7 @@
     },
     {
       "id": 108,
-      "name": "Inuse",
+      "name": "Kushiro",
       "seatTile": 49320,
       "tileCount": 115,
       "neighbours": [
@@ -1827,7 +1827,7 @@
     },
     {
       "id": 109,
-      "name": "Tamayama",
+      "name": "Takamori",
       "seatTile": 263673,
       "tileCount": 110,
       "neighbours": [
@@ -1845,7 +1845,7 @@
     },
     {
       "id": 110,
-      "name": "Tsurukawa",
+      "name": "Fukaura",
       "seatTile": 104519,
       "tileCount": 83,
       "neighbours": [
@@ -1861,7 +1861,7 @@
     },
     {
       "id": 111,
-      "name": "Fujihara",
+      "name": "Ashoro",
       "seatTile": 51682,
       "tileCount": 121,
       "neighbours": [
@@ -1878,7 +1878,7 @@
     },
     {
       "id": 112,
-      "name": "Tsuchihara",
+      "name": "Kamiyubetsu Tonden Shigaichi",
       "seatTile": 33832,
       "tileCount": 77,
       "neighbours": [
@@ -1892,7 +1892,7 @@
     },
     {
       "id": 113,
-      "name": "Sakushima",
+      "name": "Sai",
       "seatTile": 90862,
       "tileCount": 98,
       "neighbours": [
@@ -1908,7 +1908,7 @@
     },
     {
       "id": 114,
-      "name": "Kurozaki",
+      "name": "Koge",
       "seatTile": 209638,
       "tileCount": 113,
       "neighbours": [
@@ -1923,7 +1923,7 @@
     },
     {
       "id": 115,
-      "name": "Higashioka",
+      "name": "Ibara",
       "seatTile": 225673,
       "tileCount": 129,
       "neighbours": [
@@ -1941,7 +1941,7 @@
     },
     {
       "id": 116,
-      "name": "Tomioka",
+      "name": "Kaneyama",
       "seatTile": 137257,
       "tileCount": 116,
       "neighbours": [
@@ -1958,7 +1958,7 @@
     },
     {
       "id": 117,
-      "name": "Amamura",
+      "name": "Takefu",
       "seatTile": 200180,
       "tileCount": 101,
       "neighbours": [
@@ -1975,7 +1975,7 @@
     },
     {
       "id": 118,
-      "name": "Hanasaka",
+      "name": "Oyauchi",
       "seatTile": 173566,
       "tileCount": 96,
       "neighbours": [
@@ -1989,7 +1989,7 @@
     },
     {
       "id": 119,
-      "name": "Minamisawa",
+      "name": "Igusa",
       "seatTile": 199102,
       "tileCount": 126,
       "neighbours": [
@@ -2008,7 +2008,7 @@
     },
     {
       "id": 120,
-      "name": "Hayasawa",
+      "name": "Togochi",
       "seatTile": 228610,
       "tileCount": 105,
       "neighbours": [
@@ -2025,7 +2025,7 @@
     },
     {
       "id": 121,
-      "name": "Sugiura",
+      "name": "Kakunodatemachi",
       "seatTile": 125950,
       "tileCount": 124,
       "neighbours": [
@@ -2042,7 +2042,7 @@
     },
     {
       "id": 122,
-      "name": "Akitani",
+      "name": "Shizunai-furukawacho",
       "seatTile": 70093,
       "tileCount": 84,
       "neighbours": [
@@ -2057,7 +2057,7 @@
     },
     {
       "id": 123,
-      "name": "Nagamori",
+      "name": "Maeda",
       "seatTile": 292823,
       "tileCount": 80,
       "neighbours": [
@@ -2073,7 +2073,7 @@
     },
     {
       "id": 124,
-      "name": "Yasumori",
+      "name": "Hario",
       "seatTile": 195473,
       "tileCount": 108,
       "neighbours": [
@@ -2089,7 +2089,7 @@
     },
     {
       "id": 125,
-      "name": "Mizuhashi",
+      "name": "Kashiwazaki",
       "seatTile": 172298,
       "tileCount": 104,
       "neighbours": [
@@ -2107,7 +2107,7 @@
     },
     {
       "id": 126,
-      "name": "Toyota",
+      "name": "Kuroiso",
       "seatTile": 179488,
       "tileCount": 106,
       "neighbours": [
@@ -2124,7 +2124,7 @@
     },
     {
       "id": 127,
-      "name": "Umeta",
+      "name": "Katashina",
       "seatTile": 177675,
       "tileCount": 145,
       "neighbours": [
@@ -2142,7 +2142,7 @@
     },
     {
       "id": 128,
-      "name": "Kawano",
+      "name": "Nagahama",
       "seatTile": 211486,
       "tileCount": 119,
       "neighbours": [
@@ -2159,7 +2159,7 @@
     },
     {
       "id": 129,
-      "name": "Hosoishi",
+      "name": "Sadamitsu",
       "seatTile": 241161,
       "tileCount": 113,
       "neighbours": [
@@ -2176,7 +2176,7 @@
     },
     {
       "id": 130,
-      "name": "Morimine",
+      "name": "Kanaura",
       "seatTile": 20686,
       "tileCount": 96,
       "neighbours": [
@@ -2191,7 +2191,7 @@
     },
     {
       "id": 131,
-      "name": "Kanemine",
+      "name": "Koshimizu",
       "seatTile": 41595,
       "tileCount": 107,
       "neighbours": [
@@ -2206,7 +2206,7 @@
     },
     {
       "id": 132,
-      "name": "Hinobuchi",
+      "name": "Takko",
       "seatTile": 110500,
       "tileCount": 120,
       "neighbours": [
@@ -2223,7 +2223,7 @@
     },
     {
       "id": 133,
-      "name": "Uchikubo",
+      "name": "Koshu",
       "seatTile": 203840,
       "tileCount": 125,
       "neighbours": [
@@ -2240,7 +2240,7 @@
     },
     {
       "id": 134,
-      "name": "Ishise",
+      "name": "Horokanai",
       "seatTile": 37951,
       "tileCount": 144,
       "neighbours": [
@@ -2257,7 +2257,7 @@
     },
     {
       "id": 135,
-      "name": "Hirase",
+      "name": "Obara",
       "seatTile": 217312,
       "tileCount": 120,
       "neighbours": [
@@ -2273,7 +2273,7 @@
     },
     {
       "id": 136,
-      "name": "Tachiyama",
+      "name": "Kitsuki",
       "seatTile": 248220,
       "tileCount": 82,
       "neighbours": [
@@ -2289,7 +2289,7 @@
     },
     {
       "id": 137,
-      "name": "Shirakawa",
+      "name": "Okugano",
       "seatTile": 229188,
       "tileCount": 99,
       "neighbours": [
@@ -2307,7 +2307,7 @@
     },
     {
       "id": 138,
-      "name": "Hirohara",
+      "name": "Omachi",
       "seatTile": 186554,
       "tileCount": 110,
       "neighbours": [
@@ -2324,7 +2324,7 @@
     },
     {
       "id": 139,
-      "name": "Kumohara",
+      "name": "Nayoro",
       "seatTile": 24280,
       "tileCount": 124,
       "neighbours": [
@@ -2341,7 +2341,7 @@
     },
     {
       "id": 140,
-      "name": "Okashima",
+      "name": "Omamacho-omama",
       "seatTile": 189574,
       "tileCount": 131,
       "neighbours": [
@@ -2359,7 +2359,7 @@
     },
     {
       "id": 141,
-      "name": "Kamizaki",
+      "name": "Sakuragawa",
       "seatTile": 193770,
       "tileCount": 135,
       "neighbours": [
@@ -2378,7 +2378,7 @@
     },
     {
       "id": 142,
-      "name": "Nishioka",
+      "name": "Kainan",
       "seatTile": 234658,
       "tileCount": 72,
       "neighbours": [
@@ -2396,7 +2396,7 @@
     },
     {
       "id": 143,
-      "name": "Sakooka",
+      "name": "Nagato",
       "seatTile": 232730,
       "tileCount": 56,
       "neighbours": [
@@ -2409,7 +2409,7 @@
     },
     {
       "id": 144,
-      "name": "Kagamura",
+      "name": "Kami-furano",
       "seatTile": 49270,
       "tileCount": 151,
       "neighbours": [
@@ -2426,7 +2426,7 @@
     },
     {
       "id": 145,
-      "name": "Asasaka",
+      "name": "Akaigawa",
       "seatTile": 56352,
       "tileCount": 98,
       "neighbours": [
@@ -2443,7 +2443,7 @@
     },
     {
       "id": 146,
-      "name": "Kitasawa",
+      "name": "Toyonaka",
       "seatTile": 222767,
       "tileCount": 126,
       "neighbours": [
@@ -2462,7 +2462,7 @@
     },
     {
       "id": 147,
-      "name": "Miyasawa",
+      "name": "Inawashiro",
       "seatTile": 169376,
       "tileCount": 135,
       "neighbours": [
@@ -2480,7 +2480,7 @@
     },
     {
       "id": 148,
-      "name": "Matsuura",
+      "name": "Unzen",
       "seatTile": 263644,
       "tileCount": 59,
       "neighbours": [
@@ -2497,7 +2497,7 @@
     },
     {
       "id": 149,
-      "name": "Yoshitani",
+      "name": "Ichinoseki",
       "seatTile": 139658,
       "tileCount": 117,
       "neighbours": [
@@ -2514,7 +2514,7 @@
     },
     {
       "id": 150,
-      "name": "Takamori",
+      "name": "Hofu",
       "seatTile": 235725,
       "tileCount": 81,
       "neighbours": [
@@ -2529,7 +2529,7 @@
     },
     {
       "id": 151,
-      "name": "Naramori",
+      "name": "Wake",
       "seatTile": 222126,
       "tileCount": 139,
       "neighbours": [
@@ -2547,7 +2547,7 @@
     },
     {
       "id": 152,
-      "name": "Ichihashi",
+      "name": "Mikasa",
       "seatTile": 53412,
       "tileCount": 144,
       "neighbours": [
@@ -2565,7 +2565,7 @@
     },
     {
       "id": 153,
-      "name": "Otata",
+      "name": "Karibetsu",
       "seatTile": 10575,
       "tileCount": 102,
       "neighbours": [
@@ -2580,7 +2580,7 @@
     },
     {
       "id": 154,
-      "name": "Nobeta",
+      "name": "Ogawa",
       "seatTile": 229925,
       "tileCount": 132,
       "neighbours": [
@@ -2598,7 +2598,7 @@
     },
     {
       "id": 155,
-      "name": "Kirino",
+      "name": "Tomamae",
       "seatTile": 31986,
       "tileCount": 105,
       "neighbours": [
@@ -2614,7 +2614,7 @@
     },
     {
       "id": 156,
-      "name": "Wadaishi",
+      "name": "Uwajima",
       "seatTile": 255393,
       "tileCount": 74,
       "neighbours": [
@@ -2628,7 +2628,7 @@
     },
     {
       "id": 157,
-      "name": "Kuramine",
+      "name": "Tajimi",
       "seatTile": 211516,
       "tileCount": 112,
       "neighbours": [
@@ -2645,7 +2645,7 @@
     },
     {
       "id": 158,
-      "name": "Inumine",
+      "name": "Owani",
       "seatTile": 109294,
       "tileCount": 103,
       "neighbours": [
@@ -2661,7 +2661,7 @@
     },
     {
       "id": 159,
-      "name": "Tamabuchi",
+      "name": "Toon",
       "seatTile": 240531,
       "tileCount": 114,
       "neighbours": [
@@ -2679,7 +2679,7 @@
     },
     {
       "id": 160,
-      "name": "Tsurukubo",
+      "name": "Takinoue",
       "seatTile": 37983,
       "tileCount": 115,
       "neighbours": [
@@ -2697,7 +2697,7 @@
     },
     {
       "id": 161,
-      "name": "Fujise",
+      "name": "Nakasato",
       "seatTile": 95604,
       "tileCount": 67,
       "neighbours": [
@@ -2714,7 +2714,7 @@
     },
     {
       "id": 162,
-      "name": "Tsuchise",
+      "name": "Tenno",
       "seatTile": 118198,
       "tileCount": 64,
       "neighbours": [
@@ -2730,7 +2730,7 @@
     },
     {
       "id": 163,
-      "name": "Sakuyama",
+      "name": "Takaike",
       "seatTile": 246577,
       "tileCount": 85,
       "neighbours": [
@@ -2746,7 +2746,7 @@
     },
     {
       "id": 164,
-      "name": "Kurokawa",
+      "name": "Shichinohe",
       "seatTile": 103361,
       "tileCount": 114,
       "neighbours": [
@@ -2765,7 +2765,7 @@
     },
     {
       "id": 165,
-      "name": "Higashihara",
+      "name": "Nanto-shi",
       "seatTile": 186520,
       "tileCount": 104,
       "neighbours": [
@@ -2781,7 +2781,7 @@
     },
     {
       "id": 166,
-      "name": "Tomihara",
+      "name": "Yabase",
       "seatTile": 210805,
       "tileCount": 124,
       "neighbours": [
@@ -2796,7 +2796,7 @@
     },
     {
       "id": 167,
-      "name": "Amashima",
+      "name": "Hamakita",
       "seatTile": 222248,
       "tileCount": 94,
       "neighbours": [
@@ -2811,7 +2811,7 @@
     },
     {
       "id": 168,
-      "name": "Hanazaki",
+      "name": "Kuji",
       "seatTile": 114094,
       "tileCount": 84,
       "neighbours": [
@@ -2826,7 +2826,7 @@
     },
     {
       "id": 169,
-      "name": "Minamioka",
+      "name": "Hamanaka-sakuraminami",
       "seatTile": 54109,
       "tileCount": 98,
       "neighbours": [
@@ -2842,7 +2842,7 @@
     },
     {
       "id": 170,
-      "name": "Hayaoka",
+      "name": "Saijo",
       "seatTile": 217928,
       "tileCount": 125,
       "neighbours": [
@@ -2860,7 +2860,7 @@
     },
     {
       "id": 171,
-      "name": "Sugimura",
+      "name": "Ichiba",
       "seatTile": 209172,
       "tileCount": 140,
       "neighbours": [
@@ -2878,7 +2878,7 @@
     },
     {
       "id": 172,
-      "name": "Akisaka",
+      "name": "Bungo-ono",
       "seatTile": 262497,
       "tileCount": 103,
       "neighbours": [
@@ -2895,7 +2895,7 @@
     },
     {
       "id": 173,
-      "name": "Nagasawa",
+      "name": "Shintoku",
       "seatTile": 55822,
       "tileCount": 118,
       "neighbours": [
@@ -2912,7 +2912,7 @@
     },
     {
       "id": 174,
-      "name": "Yasusawa",
+      "name": "Kurihara",
       "seatTile": 142622,
       "tileCount": 132,
       "neighbours": [
@@ -2930,7 +2930,7 @@
     },
     {
       "id": 175,
-      "name": "Mizuura",
+      "name": "Aratoko",
       "seatTile": 153311,
       "tileCount": 127,
       "neighbours": [
@@ -2947,7 +2947,7 @@
     },
     {
       "id": 176,
-      "name": "Toyotani",
+      "name": "Tono",
       "seatTile": 130151,
       "tileCount": 98,
       "neighbours": [
@@ -2964,7 +2964,7 @@
     },
     {
       "id": 177,
-      "name": "Umetani",
+      "name": "Kitakata",
       "seatTile": 163414,
       "tileCount": 117,
       "neighbours": [
@@ -2982,7 +2982,7 @@
     },
     {
       "id": 178,
-      "name": "Kawamori",
+      "name": "Tsugawa",
       "seatTile": 162804,
       "tileCount": 92,
       "neighbours": [
@@ -3000,7 +3000,7 @@
     },
     {
       "id": 179,
-      "name": "Hosohashi",
+      "name": "Gero",
       "seatTile": 203783,
       "tileCount": 154,
       "neighbours": [
@@ -3019,7 +3019,7 @@
     },
     {
       "id": 180,
-      "name": "Morita",
+      "name": "Onomichi",
       "seatTile": 229234,
       "tileCount": 99,
       "neighbours": [
@@ -3038,7 +3038,7 @@
     },
     {
       "id": 181,
-      "name": "Kaneta",
+      "name": "Takayama",
       "seatTile": 195459,
       "tileCount": 121,
       "neighbours": [
@@ -3055,7 +3055,7 @@
     },
     {
       "id": 182,
-      "name": "Hinono",
+      "name": "Nakatsu",
       "seatTile": 248795,
       "tileCount": 130,
       "neighbours": [
@@ -3076,7 +3076,7 @@
     },
     {
       "id": 183,
-      "name": "Uchiishi",
+      "name": "Yuyama",
       "seatTile": 271404,
       "tileCount": 115,
       "neighbours": [
@@ -3095,7 +3095,7 @@
     },
     {
       "id": 184,
-      "name": "Ishimine",
+      "name": "Tanokuchi",
       "seatTile": 216312,
       "tileCount": 91,
       "neighbours": [
@@ -3112,7 +3112,7 @@
     },
     {
       "id": 185,
-      "name": "Hiramine",
+      "name": "Higashiagatsuma",
       "seatTile": 188371,
       "tileCount": 136,
       "neighbours": [
@@ -3129,7 +3129,7 @@
     },
     {
       "id": 186,
-      "name": "Tachibuchi",
+      "name": "Minamiawaji",
       "seatTile": 232264,
       "tileCount": 48,
       "neighbours": [
@@ -3145,7 +3145,7 @@
     },
     {
       "id": 187,
-      "name": "Shirakubo",
+      "name": "Seki",
       "seatTile": 155702,
       "tileCount": 137,
       "neighbours": [
@@ -3163,7 +3163,7 @@
     },
     {
       "id": 188,
-      "name": "Hirose",
+      "name": "Sendai",
       "seatTile": 281496,
       "tileCount": 93,
       "neighbours": [
@@ -3179,7 +3179,7 @@
     },
     {
       "id": 189,
-      "name": "Kumose",
+      "name": "Hikawa",
       "seatTile": 202662,
       "tileCount": 118,
       "neighbours": [
@@ -3197,7 +3197,7 @@
     },
     {
       "id": 190,
-      "name": "Okayama",
+      "name": "Susono",
       "seatTile": 214554,
       "tileCount": 128,
       "neighbours": [
@@ -3215,7 +3215,7 @@
     },
     {
       "id": 191,
-      "name": "Kamikawa",
+      "name": "Imagane",
       "seatTile": 65840,
       "tileCount": 76,
       "neighbours": [
@@ -3230,7 +3230,7 @@
     },
     {
       "id": 192,
-      "name": "Nishihara",
+      "name": "Kaminokuni",
       "seatTile": 81317,
       "tileCount": 65,
       "neighbours": [
@@ -3247,7 +3247,7 @@
     },
     {
       "id": 193,
-      "name": "Sakohara",
+      "name": "Teshikaga",
       "seatTile": 48143,
       "tileCount": 128,
       "neighbours": [
@@ -3265,7 +3265,7 @@
     },
     {
       "id": 194,
-      "name": "Kagashima",
+      "name": "Daigo",
       "seatTile": 181878,
       "tileCount": 113,
       "neighbours": [
@@ -3283,7 +3283,7 @@
     },
     {
       "id": 195,
-      "name": "Asazaki",
+      "name": "Kamakura",
       "seatTile": 211601,
       "tileCount": 67,
       "neighbours": [
@@ -3301,7 +3301,7 @@
     },
     {
       "id": 196,
-      "name": "Kitaoka",
+      "name": "Toyosato",
       "seatTile": 178835,
       "tileCount": 110,
       "neighbours": [
@@ -3317,7 +3317,7 @@
     },
     {
       "id": 197,
-      "name": "Miyaoka",
+      "name": "Oami",
       "seatTile": 207460,
       "tileCount": 106,
       "neighbours": [
@@ -3336,7 +3336,7 @@
     },
     {
       "id": 198,
-      "name": "Matsumura",
+      "name": "Oketo",
       "seatTile": 43946,
       "tileCount": 104,
       "neighbours": [
@@ -3353,7 +3353,7 @@
     },
     {
       "id": 199,
-      "name": "Yoshisaka",
+      "name": "Imaricho-ko",
       "seatTile": 253513,
       "tileCount": 108,
       "neighbours": [
@@ -3367,7 +3367,7 @@
     },
     {
       "id": 200,
-      "name": "Takasawa",
+      "name": "Sobetsu",
       "seatTile": 67064,
       "tileCount": 82,
       "neighbours": [
@@ -3384,7 +3384,7 @@
     },
     {
       "id": 201,
-      "name": "Narasawa",
+      "name": "Takahama",
       "seatTile": 220437,
       "tileCount": 76,
       "neighbours": [
@@ -3402,7 +3402,7 @@
     },
     {
       "id": 202,
-      "name": "Ichiura",
+      "name": "Koshi",
       "seatTile": 181187,
       "tileCount": 71,
       "neighbours": [
@@ -3418,7 +3418,7 @@
     },
     {
       "id": 203,
-      "name": "Otatani",
+      "name": "Onoda",
       "seatTile": 237499,
       "tileCount": 74,
       "neighbours": [
@@ -3436,7 +3436,7 @@
     },
     {
       "id": 204,
-      "name": "Nobetani",
+      "name": "Nakashibetsu",
       "seatTile": 46974,
       "tileCount": 88,
       "neighbours": [
@@ -3454,7 +3454,7 @@
     },
     {
       "id": 205,
-      "name": "Kirimori",
+      "name": "Sado",
       "seatTile": 160390,
       "tileCount": 28,
       "neighbours": [
@@ -3466,7 +3466,7 @@
     },
     {
       "id": 206,
-      "name": "Wadahashi",
+      "name": "Namegata",
       "seatTile": 197945,
       "tileCount": 118,
       "neighbours": [
@@ -3482,7 +3482,7 @@
     },
     {
       "id": 207,
-      "name": "Kurata",
+      "name": "Kochi",
       "seatTile": 247094,
       "tileCount": 93,
       "neighbours": [
@@ -3498,7 +3498,7 @@
     },
     {
       "id": 208,
-      "name": "Inuta",
+      "name": "Kitahama",
       "seatTile": 215048,
       "tileCount": 99,
       "neighbours": [
@@ -3515,7 +3515,7 @@
     },
     {
       "id": 209,
-      "name": "Tamano",
+      "name": "Ono",
       "seatTile": 198408,
       "tileCount": 109,
       "neighbours": [
@@ -3533,7 +3533,7 @@
     },
     {
       "id": 210,
-      "name": "Tsuruishi",
+      "name": "Asago",
       "seatTile": 213822,
       "tileCount": 117,
       "neighbours": [
@@ -3551,7 +3551,7 @@
     },
     {
       "id": 211,
-      "name": "Fujimine",
+      "name": "Biratori",
       "seatTile": 65320,
       "tileCount": 116,
       "neighbours": [
@@ -3567,7 +3567,7 @@
     },
     {
       "id": 212,
-      "name": "Tsuchimine",
+      "name": "Hisai-motomachi",
       "seatTile": 225177,
       "tileCount": 130,
       "neighbours": [
@@ -3584,7 +3584,7 @@
     },
     {
       "id": 213,
-      "name": "Sakubuchi",
+      "name": "Taiki",
       "seatTile": 68333,
       "tileCount": 83,
       "neighbours": [
@@ -3599,7 +3599,7 @@
     },
     {
       "id": 214,
-      "name": "Kurokubo",
+      "name": "Mizunami",
       "seatTile": 211526,
       "tileCount": 135,
       "neighbours": [
@@ -3616,7 +3616,7 @@
     },
     {
       "id": 215,
-      "name": "Higashise",
+      "name": "Kuriyazawa",
       "seatTile": 139623,
       "tileCount": 116,
       "neighbours": [
@@ -3633,7 +3633,7 @@
     },
     {
       "id": 216,
-      "name": "Tomise",
+      "name": "Uonuma",
       "seatTile": 172311,
       "tileCount": 118,
       "neighbours": [
@@ -3651,7 +3651,7 @@
     },
     {
       "id": 217,
-      "name": "Amayama",
+      "name": "Yamada",
       "seatTile": 127786,
       "tileCount": 71,
       "neighbours": [
@@ -3665,7 +3665,7 @@
     },
     {
       "id": 218,
-      "name": "Hanakawa",
+      "name": "Kikusuicho",
       "seatTile": 46268,
       "tileCount": 128,
       "neighbours": [
@@ -3683,7 +3683,7 @@
     },
     {
       "id": 219,
-      "name": "Minamihara",
+      "name": "Gojonome",
       "seatTile": 119993,
       "tileCount": 112,
       "neighbours": [
@@ -3700,7 +3700,7 @@
     },
     {
       "id": 220,
-      "name": "Hayahara",
+      "name": "Soo",
       "seatTile": 284492,
       "tileCount": 86,
       "neighbours": [
@@ -3719,7 +3719,7 @@
     },
     {
       "id": 221,
-      "name": "Sugishima",
+      "name": "Izumi",
       "seatTile": 276741,
       "tileCount": 93,
       "neighbours": [
@@ -3738,7 +3738,7 @@
     },
     {
       "id": 222,
-      "name": "Akizaki",
+      "name": "Motomiya",
       "seatTile": 167602,
       "tileCount": 110,
       "neighbours": [
@@ -3756,7 +3756,7 @@
     },
     {
       "id": 223,
-      "name": "Nagaoka",
+      "name": "Kyotango",
       "seatTile": 204905,
       "tileCount": 52,
       "neighbours": [
@@ -3771,7 +3771,7 @@
     },
     {
       "id": 224,
-      "name": "Yasuoka",
+      "name": "Hamatonbetsu",
       "seatTile": 17718,
       "tileCount": 96,
       "neighbours": [
@@ -3788,7 +3788,7 @@
     },
     {
       "id": 225,
-      "name": "Mizumura",
+      "name": "Otofuke",
       "seatTile": 55240,
       "tileCount": 117,
       "neighbours": [
@@ -3806,7 +3806,7 @@
     },
     {
       "id": 226,
-      "name": "Toyosaka",
+      "name": "Iwaki",
       "seatTile": 178915,
       "tileCount": 102,
       "neighbours": [
@@ -3822,7 +3822,7 @@
     },
     {
       "id": 227,
-      "name": "Umesaka",
+      "name": "Nagi",
       "seatTile": 215584,
       "tileCount": 104,
       "neighbours": [
@@ -3839,7 +3839,7 @@
     },
     {
       "id": 228,
-      "name": "Kawasawa",
+      "name": "Ota",
       "seatTile": 127747,
       "tileCount": 113,
       "neighbours": [
@@ -3857,7 +3857,7 @@
     },
     {
       "id": 229,
-      "name": "Hosoura",
+      "name": "Hara",
       "seatTile": 199072,
       "tileCount": 113,
       "neighbours": [
@@ -3874,7 +3874,7 @@
     },
     {
       "id": 230,
-      "name": "Moritani",
+      "name": "Shibetsu",
       "seatTile": 32009,
       "tileCount": 122,
       "neighbours": [
@@ -3891,7 +3891,7 @@
     },
     {
       "id": 231,
-      "name": "Kanetani",
+      "name": "Usuki",
       "seatTile": 256552,
       "tileCount": 112,
       "neighbours": [
@@ -3908,7 +3908,7 @@
     },
     {
       "id": 232,
-      "name": "Hinomori",
+      "name": "Anamizu",
       "seatTile": 173427,
       "tileCount": 71,
       "neighbours": [
@@ -3923,7 +3923,7 @@
     },
     {
       "id": 233,
-      "name": "Uchihashi",
+      "name": "Kinugawa Onsen",
       "seatTile": 181260,
       "tileCount": 97,
       "neighbours": [
@@ -3940,7 +3940,7 @@
     },
     {
       "id": 234,
-      "name": "Ishita",
+      "name": "Yusuhara",
       "seatTile": 252426,
       "tileCount": 98,
       "neighbours": [
@@ -3958,7 +3958,7 @@
     },
     {
       "id": 235,
-      "name": "Hirata",
+      "name": "Setagaya",
       "seatTile": 205653,
       "tileCount": 120,
       "neighbours": [
@@ -3979,7 +3979,7 @@
     },
     {
       "id": 236,
-      "name": "Tachino",
+      "name": "Hiroo",
       "seatTile": 65935,
       "tileCount": 96,
       "neighbours": [
@@ -3996,7 +3996,7 @@
     },
     {
       "id": 237,
-      "name": "Shiraishi",
+      "name": "Kumano",
       "seatTile": 231000,
       "tileCount": 97,
       "neighbours": [
@@ -4015,7 +4015,7 @@
     },
     {
       "id": 238,
-      "name": "Hiromine",
+      "name": "Miyazaki",
       "seatTile": 282722,
       "tileCount": 77,
       "neighbours": [
@@ -4030,7 +4030,7 @@
     },
     {
       "id": 239,
-      "name": "Kumomine",
+      "name": "Nonoichi",
       "seatTile": 187702,
       "tileCount": 82,
       "neighbours": [
@@ -4045,7 +4045,7 @@
     },
     {
       "id": 240,
-      "name": "Okabuchi",
+      "name": "Ikegawa",
       "seatTile": 245297,
       "tileCount": 92,
       "neighbours": [
@@ -4061,7 +4061,7 @@
     },
     {
       "id": 241,
-      "name": "Kamikubo",
+      "name": "Tamana",
       "seatTile": 259491,
       "tileCount": 94,
       "neighbours": [
@@ -4080,7 +4080,7 @@
     },
     {
       "id": 242,
-      "name": "Nishise",
+      "name": "Hachimantai",
       "seatTile": 117640,
       "tileCount": 108,
       "neighbours": [
@@ -4097,7 +4097,7 @@
     },
     {
       "id": 243,
-      "name": "Sakose",
+      "name": "Rausu",
       "seatTile": 37452,
       "tileCount": 77,
       "neighbours": [
@@ -4112,7 +4112,7 @@
     },
     {
       "id": 244,
-      "name": "Kagayama",
+      "name": "Kosawada",
       "seatTile": 115835,
       "tileCount": 100,
       "neighbours": [
@@ -4129,7 +4129,7 @@
     },
     {
       "id": 245,
-      "name": "Asakawa",
+      "name": "Tsurui",
       "seatTile": 54679,
       "tileCount": 118,
       "neighbours": [
@@ -4145,7 +4145,7 @@
     },
     {
       "id": 246,
-      "name": "Kitahara",
+      "name": "Kuromatsunai",
       "seatTile": 63469,
       "tileCount": 87,
       "neighbours": [
@@ -4160,7 +4160,7 @@
     },
     {
       "id": 247,
-      "name": "Miyahara",
+      "name": "Yabu",
       "seatTile": 209053,
       "tileCount": 110,
       "neighbours": [
@@ -4175,7 +4175,7 @@
     },
     {
       "id": 248,
-      "name": "Matsushima",
+      "name": "Shimukappu",
       "seatTile": 54021,
       "tileCount": 130,
       "neighbours": [
@@ -4192,7 +4192,7 @@
     },
     {
       "id": 249,
-      "name": "Yoshizaki",
+      "name": "Toyokoro",
       "seatTile": 63579,
       "tileCount": 84,
       "neighbours": [
@@ -4207,7 +4207,7 @@
     },
     {
       "id": 250,
-      "name": "Takaoka",
+      "name": "Kuzumaki",
       "seatTile": 115271,
       "tileCount": 122,
       "neighbours": [
@@ -4225,7 +4225,7 @@
     },
     {
       "id": 251,
-      "name": "Naraoka",
+      "name": "Minami-Alps",
       "seatTile": 205613,
       "tileCount": 123,
       "neighbours": [
@@ -4242,7 +4242,7 @@
     },
     {
       "id": 252,
-      "name": "Ichimura",
+      "name": "Higashikagura",
       "seatTile": 43314,
       "tileCount": 119,
       "neighbours": [
@@ -4258,7 +4258,7 @@
     },
     {
       "id": 253,
-      "name": "Otasaka",
+      "name": "Ozu",
       "seatTile": 249441,
       "tileCount": 91,
       "neighbours": [
@@ -4272,7 +4272,7 @@
     },
     {
       "id": 254,
-      "name": "Nobesaka",
+      "name": "Hayashima",
       "seatTile": 225686,
       "tileCount": 123,
       "neighbours": [
@@ -4291,7 +4291,7 @@
     },
     {
       "id": 255,
-      "name": "Kirisawa",
+      "name": "Murakami",
       "seatTile": 149722,
       "tileCount": 97,
       "neighbours": [
@@ -4307,7 +4307,7 @@
     },
     {
       "id": 256,
-      "name": "Wadaura",
+      "name": "Chikushino-shi",
       "seatTile": 248779,
       "tileCount": 116,
       "neighbours": [
@@ -4324,7 +4324,7 @@
     },
     {
       "id": 257,
-      "name": "Kuratani",
+      "name": "Wakimachi",
       "seatTile": 235813,
       "tileCount": 101,
       "neighbours": [
@@ -4342,7 +4342,7 @@
     },
     {
       "id": 258,
-      "name": "Inutani",
+      "name": "Sapporo",
       "seatTile": 58152,
       "tileCount": 99,
       "neighbours": [
@@ -4359,7 +4359,7 @@
     },
     {
       "id": 259,
-      "name": "Tamamori",
+      "name": "Komaba",
       "seatTile": 209160,
       "tileCount": 111,
       "neighbours": [
@@ -4375,7 +4375,7 @@
     },
     {
       "id": 260,
-      "name": "Tsuruhashi",
+      "name": "Ozora",
       "seatTile": 37423,
       "tileCount": 81,
       "neighbours": [
@@ -4390,7 +4390,7 @@
     },
     {
       "id": 261,
-      "name": "Fujita",
+      "name": "Aoki",
       "seatTile": 191914,
       "tileCount": 110,
       "neighbours": [
@@ -4407,7 +4407,7 @@
     },
     {
       "id": 262,
-      "name": "Tsuchita",
+      "name": "Nagasaki",
       "seatTile": 263632,
       "tileCount": 44,
       "neighbours": [
@@ -4423,7 +4423,7 @@
     },
     {
       "id": 263,
-      "name": "Sakuno",
+      "name": "Yamatokoriyama",
       "seatTile": 225753,
       "tileCount": 102,
       "neighbours": [
@@ -4440,7 +4440,7 @@
     },
     {
       "id": 264,
-      "name": "Kuroishi",
+      "name": "Kamihonbetsu",
       "seatTile": 54072,
       "tileCount": 103,
       "neighbours": [
@@ -4456,7 +4456,7 @@
     },
     {
       "id": 265,
-      "name": "Higashimine",
+      "name": "Ijuin",
       "seatTile": 286856,
       "tileCount": 79,
       "neighbours": [
@@ -4474,7 +4474,7 @@
     },
     {
       "id": 266,
-      "name": "Tomimine",
+      "name": "Motegi",
       "seatTile": 187226,
       "tileCount": 104,
       "neighbours": [
@@ -4492,7 +4492,7 @@
     },
     {
       "id": 267,
-      "name": "Amabuchi",
+      "name": "Matsue",
       "seatTile": 210189,
       "tileCount": 94,
       "neighbours": [
@@ -4507,7 +4507,7 @@
     },
     {
       "id": 268,
-      "name": "Hanakubo",
+      "name": "Tsukigata",
       "seatTile": 46257,
       "tileCount": 90,
       "neighbours": [
@@ -4522,7 +4522,7 @@
     },
     {
       "id": 269,
-      "name": "Minamise",
+      "name": "Mugiura",
       "seatTile": 244146,
       "tileCount": 107,
       "neighbours": [
@@ -4538,7 +4538,7 @@
     },
     {
       "id": 270,
-      "name": "Hayase",
+      "name": "Honcho",
       "seatTile": 78957,
       "tileCount": 62,
       "neighbours": [
@@ -4554,7 +4554,7 @@
     },
     {
       "id": 271,
-      "name": "Sugiyama",
+      "name": "Tadami",
       "seatTile": 169941,
       "tileCount": 120,
       "neighbours": [
@@ -4572,7 +4572,7 @@
     },
     {
       "id": 272,
-      "name": "Akikawa",
+      "name": "Ibi",
       "seatTile": 204949,
       "tileCount": 140,
       "neighbours": [
@@ -4590,7 +4590,7 @@
     },
     {
       "id": 273,
-      "name": "Nagahara",
+      "name": "Matsumae",
       "seatTile": 86073,
       "tileCount": 48,
       "neighbours": [
@@ -4605,7 +4605,7 @@
     },
     {
       "id": 274,
-      "name": "Yasuhara",
+      "name": "Numata",
       "seatTile": 38535,
       "tileCount": 132,
       "neighbours": [
@@ -4622,7 +4622,7 @@
     },
     {
       "id": 275,
-      "name": "Mizushima",
+      "name": "Sarubetsu",
       "seatTile": 49344,
       "tileCount": 101,
       "neighbours": [
@@ -4640,7 +4640,7 @@
     },
     {
       "id": 276,
-      "name": "Toyozaki",
+      "name": "Unnan",
       "seatTile": 215538,
       "tileCount": 80,
       "neighbours": [
@@ -4656,7 +4656,7 @@
     },
     {
       "id": 277,
-      "name": "Umezaki",
+      "name": "Setana",
       "seatTile": 70597,
       "tileCount": 51,
       "neighbours": [
@@ -4669,7 +4669,7 @@
     },
     {
       "id": 278,
-      "name": "Kawaoka",
+      "name": "Niimi",
       "seatTile": 216748,
       "tileCount": 106,
       "neighbours": [
@@ -4685,7 +4685,7 @@
     },
     {
       "id": 279,
-      "name": "Hosomura",
+      "name": "Mizusawa",
       "seatTile": 146764,
       "tileCount": 115,
       "neighbours": [
@@ -4702,7 +4702,7 @@
     },
     {
       "id": 280,
-      "name": "Morisaka",
+      "name": "Kawai",
       "seatTile": 235867,
       "tileCount": 104,
       "neighbours": [
@@ -4719,7 +4719,7 @@
     },
     {
       "id": 281,
-      "name": "Kanesaka",
+      "name": "Yubari",
       "seatTile": 58774,
       "tileCount": 110,
       "neighbours": [
@@ -4735,7 +4735,7 @@
     },
     {
       "id": 282,
-      "name": "Hinosawa",
+      "name": "Kihoku",
       "seatTile": 232909,
       "tileCount": 102,
       "neighbours": [
@@ -4752,7 +4752,7 @@
     },
     {
       "id": 283,
-      "name": "Uchiura",
+      "name": "Rusutsu",
       "seatTile": 61705,
       "tileCount": 108,
       "neighbours": [
@@ -4769,7 +4769,7 @@
     },
     {
       "id": 284,
-      "name": "Ishitani",
+      "name": "Nemuro",
       "seatTile": 49968,
       "tileCount": 19,
       "neighbours": [
@@ -4784,7 +4784,7 @@
     },
     {
       "id": 285,
-      "name": "Hiratani",
+      "name": "Saito",
       "seatTile": 277369,
       "tileCount": 68,
       "neighbours": [
@@ -4799,7 +4799,7 @@
     },
     {
       "id": 286,
-      "name": "Tachimori",
+      "name": "Kasai",
       "seatTile": 220365,
       "tileCount": 114,
       "neighbours": [
@@ -4817,7 +4817,7 @@
     },
     {
       "id": 287,
-      "name": "Shirahashi",
+      "name": "Kamiamakusa",
       "seatTile": 269596,
       "tileCount": 25,
       "neighbours": [
@@ -4833,7 +4833,7 @@
     },
     {
       "id": 288,
-      "name": "Hirota",
+      "name": "Tatsuiwa",
       "seatTile": 183619,
       "tileCount": 111,
       "neighbours": [
@@ -4849,7 +4849,7 @@
     },
     {
       "id": 289,
-      "name": "Kumota",
+      "name": "Miyada",
       "seatTile": 202618,
       "tileCount": 113,
       "neighbours": [
@@ -4867,7 +4867,7 @@
     },
     {
       "id": 290,
-      "name": "Okano",
+      "name": "Miyahara",
       "seatTile": 255936,
       "tileCount": 95,
       "neighbours": [
@@ -4884,7 +4884,7 @@
     },
     {
       "id": 291,
-      "name": "Kamiishi",
+      "name": "Takada",
       "seatTile": 212092,
       "tileCount": 111,
       "neighbours": [
@@ -4902,7 +4902,7 @@
     },
     {
       "id": 292,
-      "name": "Nishimine",
+      "name": "Wakuya",
       "seatTile": 145611,
       "tileCount": 94,
       "neighbours": [
@@ -4917,7 +4917,7 @@
     },
     {
       "id": 293,
-      "name": "Sakomine",
+      "name": "Rikubetsu",
       "seatTile": 46930,
       "tileCount": 93,
       "neighbours": [
@@ -4934,7 +4934,7 @@
     },
     {
       "id": 294,
-      "name": "Kagabuchi",
+      "name": "Tomakomai",
       "seatTile": 62917,
       "tileCount": 89,
       "neighbours": [
@@ -4950,7 +4950,7 @@
     },
     {
       "id": 295,
-      "name": "Asakubo",
+      "name": "Nikko",
       "seatTile": 184226,
       "tileCount": 118,
       "neighbours": [
@@ -4969,7 +4969,7 @@
     },
     {
       "id": 296,
-      "name": "Kitase",
+      "name": "Hatcho-muta",
       "seatTile": 254130,
       "tileCount": 95,
       "neighbours": [
@@ -4986,7 +4986,7 @@
     },
     {
       "id": 297,
-      "name": "Miyase",
+      "name": "Kusatsu",
       "seatTile": 184197,
       "tileCount": 121,
       "neighbours": [
@@ -5004,7 +5004,7 @@
     },
     {
       "id": 298,
-      "name": "Matsuyama",
+      "name": "Yae",
       "seatTile": 224452,
       "tileCount": 98,
       "neighbours": [
@@ -5021,7 +5021,7 @@
     },
     {
       "id": 299,
-      "name": "Yoshikawa",
+      "name": "Minamiboso",
       "seatTile": 218157,
       "tileCount": 37,
       "neighbours": [
@@ -5036,7 +5036,7 @@
     },
     {
       "id": 300,
-      "name": "Takahara",
+      "name": "Ushitsu",
       "seatTile": 171649,
       "tileCount": 46,
       "neighbours": [
@@ -5051,7 +5051,7 @@
     },
     {
       "id": 301,
-      "name": "Narahara",
+      "name": "Ebino",
       "seatTile": 277349,
       "tileCount": 94,
       "neighbours": [
@@ -5068,7 +5068,7 @@
     },
     {
       "id": 302,
-      "name": "Ichishima",
+      "name": "Tsuwano",
       "seatTile": 227991,
       "tileCount": 75,
       "neighbours": [
@@ -5083,7 +5083,7 @@
     },
     {
       "id": 303,
-      "name": "Otazaki",
+      "name": "Iwanuma",
       "seatTile": 155118,
       "tileCount": 97,
       "neighbours": [
@@ -5098,7 +5098,7 @@
     },
     {
       "id": 304,
-      "name": "Nobezaki",
+      "name": "Kan'onji",
       "seatTile": 237582,
       "tileCount": 86,
       "neighbours": [
@@ -5117,7 +5117,7 @@
     },
     {
       "id": 305,
-      "name": "Kirioka",
+      "name": "Kashima",
       "seatTile": 257687,
       "tileCount": 102,
       "neighbours": [
@@ -5136,7 +5136,7 @@
     },
     {
       "id": 306,
-      "name": "Wadamura",
+      "name": "Wasa",
       "seatTile": 240014,
       "tileCount": 80,
       "neighbours": [
@@ -5151,7 +5151,7 @@
     },
     {
       "id": 307,
-      "name": "Kurasaka",
+      "name": "Sanda",
       "seatTile": 219783,
       "tileCount": 89,
       "neighbours": [
@@ -5168,7 +5168,7 @@
     },
     {
       "id": 308,
-      "name": "Inusaka",
+      "name": "Hino",
       "seatTile": 218034,
       "tileCount": 96,
       "neighbours": [
@@ -5185,7 +5185,7 @@
     },
     {
       "id": 309,
-      "name": "Tamasawa",
+      "name": "Kobatake",
       "seatTile": 223877,
       "tileCount": 96,
       "neighbours": [
@@ -5201,7 +5201,7 @@
     },
     {
       "id": 310,
-      "name": "Tsuruura",
+      "name": "Yokkaichi",
       "seatTile": 248807,
       "tileCount": 70,
       "neighbours": [
@@ -5217,7 +5217,7 @@
     },
     {
       "id": 311,
-      "name": "Fujitani",
+      "name": "Nogi",
       "seatTile": 194354,
       "tileCount": 107,
       "neighbours": [
@@ -5235,7 +5235,7 @@
     },
     {
       "id": 312,
-      "name": "Tsuchitani",
+      "name": "Tatsunocho-tominaga",
       "seatTile": 220948,
       "tileCount": 91,
       "neighbours": [
@@ -5250,7 +5250,7 @@
     },
     {
       "id": 313,
-      "name": "Sakumori",
+      "name": "Ikeda",
       "seatTile": 57630,
       "tileCount": 93,
       "neighbours": [
@@ -5266,7 +5266,7 @@
     },
     {
       "id": 314,
-      "name": "Kurohashi",
+      "name": "Akita",
       "seatTile": 126536,
       "tileCount": 90,
       "neighbours": [
@@ -5283,7 +5283,7 @@
     },
     {
       "id": 315,
-      "name": "Higashita",
+      "name": "Nantan",
       "seatTile": 215630,
       "tileCount": 110,
       "neighbours": [
@@ -5301,7 +5301,7 @@
     },
     {
       "id": 316,
-      "name": "Tomita",
+      "name": "Matsubara",
       "seatTile": 158063,
       "tileCount": 108,
       "neighbours": [
@@ -5317,7 +5317,7 @@
     },
     {
       "id": 317,
-      "name": "Amano",
+      "name": "Minamisatsuma",
       "seatTile": 292205,
       "tileCount": 44,
       "neighbours": [
@@ -5332,7 +5332,7 @@
     },
     {
       "id": 318,
-      "name": "Hanaishi",
+      "name": "Tsukabaru",
       "seatTile": 268439,
       "tileCount": 96,
       "neighbours": [
@@ -5348,7 +5348,7 @@
     },
     {
       "id": 319,
-      "name": "Minamimine",
+      "name": "Shinshimokawa",
       "seatTile": 30829,
       "tileCount": 100,
       "neighbours": [
@@ -5365,7 +5365,7 @@
     },
     {
       "id": 320,
-      "name": "Hayamine",
+      "name": "Kamikawa",
       "seatTile": 43327,
       "tileCount": 122,
       "neighbours": [
@@ -5382,7 +5382,7 @@
     },
     {
       "id": 321,
-      "name": "Sugibuchi",
+      "name": "Minami-Soma",
       "seatTile": 166426,
       "tileCount": 95,
       "neighbours": [
@@ -5397,7 +5397,7 @@
     },
     {
       "id": 322,
-      "name": "Akikubo",
+      "name": "Hizume",
       "seatTile": 127761,
       "tileCount": 106,
       "neighbours": [
@@ -5415,7 +5415,7 @@
     },
     {
       "id": 323,
-      "name": "Nagase",
+      "name": "Suibara",
       "seatTile": 159823,
       "tileCount": 69,
       "neighbours": [
@@ -5432,7 +5432,7 @@
     },
     {
       "id": 324,
-      "name": "Yasuse",
+      "name": "Mifune",
       "seatTile": 264852,
       "tileCount": 92,
       "neighbours": [
@@ -5451,7 +5451,7 @@
     },
     {
       "id": 325,
-      "name": "Mizuyama",
+      "name": "Hotaka",
       "seatTile": 190115,
       "tileCount": 100,
       "neighbours": [
@@ -5469,7 +5469,7 @@
     },
     {
       "id": 326,
-      "name": "Toyokawa",
+      "name": "Morioka",
       "seatTile": 123608,
       "tileCount": 79,
       "neighbours": [
@@ -5486,7 +5486,7 @@
     },
     {
       "id": 327,
-      "name": "Umekawa",
+      "name": "Naganuma",
       "seatTile": 58164,
       "tileCount": 102,
       "neighbours": [
@@ -5503,7 +5503,7 @@
     },
     {
       "id": 328,
-      "name": "Kawahara",
+      "name": "Shitara",
       "seatTile": 216292,
       "tileCount": 97,
       "neighbours": [
@@ -5519,7 +5519,7 @@
     },
     {
       "id": 329,
-      "name": "Hososhima",
+      "name": "Kanita",
       "seatTile": 96800,
       "tileCount": 61,
       "neighbours": [
@@ -5535,7 +5535,7 @@
     },
     {
       "id": 330,
-      "name": "Morizaki",
+      "name": "Nobeoka",
       "seatTile": 264289,
       "tileCount": 62,
       "neighbours": [
@@ -5549,7 +5549,7 @@
     },
     {
       "id": 331,
-      "name": "Kanezaki",
+      "name": "Tsurugi-asahimachi",
       "seatTile": 193061,
       "tileCount": 100,
       "neighbours": [
@@ -5566,7 +5566,7 @@
     },
     {
       "id": 332,
-      "name": "Hinooka",
+      "name": "Nishimonai",
       "seatTile": 133085,
       "tileCount": 100,
       "neighbours": [
@@ -5583,7 +5583,7 @@
     },
     {
       "id": 333,
-      "name": "Uchimura",
+      "name": "Esashi",
       "seatTile": 21297,
       "tileCount": 96,
       "neighbours": [
@@ -5598,7 +5598,7 @@
     },
     {
       "id": 334,
-      "name": "Ishisaka",
+      "name": "Horonobe",
       "seatTile": 15328,
       "tileCount": 90,
       "neighbours": [
@@ -5613,7 +5613,7 @@
     },
     {
       "id": 335,
-      "name": "Hirasaka",
+      "name": "Shunan",
       "seatTile": 235734,
       "tileCount": 75,
       "neighbours": [
@@ -5628,7 +5628,7 @@
     },
     {
       "id": 336,
-      "name": "Tachisawa",
+      "name": "Yorii",
       "seatTile": 196118,
       "tileCount": 93,
       "neighbours": [
@@ -5645,7 +5645,7 @@
     },
     {
       "id": 337,
-      "name": "Shiraura",
+      "name": "Ubuyama",
       "seatTile": 259514,
       "tileCount": 88,
       "neighbours": [
@@ -5661,7 +5661,7 @@
     },
     {
       "id": 338,
-      "name": "Hirotani",
+      "name": "Minamisanriku",
       "seatTile": 141453,
       "tileCount": 91,
       "neighbours": [
@@ -5677,7 +5677,7 @@
     },
     {
       "id": 339,
-      "name": "Kumotani",
+      "name": "Mobetsu",
       "seatTile": 32633,
       "tileCount": 90,
       "neighbours": [
@@ -5692,7 +5692,7 @@
     },
     {
       "id": 340,
-      "name": "Okamori",
+      "name": "Mutsu",
       "seatTile": 90276,
       "tileCount": 53,
       "neighbours": [
@@ -5708,7 +5708,7 @@
     },
     {
       "id": 341,
-      "name": "Kamihashi",
+      "name": "Urakawa",
       "seatTile": 71888,
       "tileCount": 84,
       "neighbours": [
@@ -5723,7 +5723,7 @@
     },
     {
       "id": 342,
-      "name": "Nishita",
+      "name": "Kozawa",
       "seatTile": 58126,
       "tileCount": 76,
       "neighbours": [
@@ -5741,7 +5741,7 @@
     },
     {
       "id": 343,
-      "name": "Sakota",
+      "name": "Konan",
       "seatTile": 246512,
       "tileCount": 81,
       "neighbours": [
@@ -5756,7 +5756,7 @@
     },
     {
       "id": 344,
-      "name": "Kagano",
+      "name": "Kyomendao",
       "seatTile": 220279,
       "tileCount": 96,
       "neighbours": [
@@ -5771,7 +5771,7 @@
     },
     {
       "id": 345,
-      "name": "Asaishi",
+      "name": "Irino",
       "seatTile": 256003,
       "tileCount": 83,
       "neighbours": [
@@ -5785,7 +5785,7 @@
     },
     {
       "id": 346,
-      "name": "Kitamine",
+      "name": "Yoshioka",
       "seatTile": 149164,
       "tileCount": 94,
       "neighbours": [
@@ -5801,7 +5801,7 @@
     },
     {
       "id": 347,
-      "name": "Miyamine",
+      "name": "Hida",
       "seatTile": 190693,
       "tileCount": 100,
       "neighbours": [
@@ -5818,7 +5818,7 @@
     },
     {
       "id": 348,
-      "name": "Matsubuchi",
+      "name": "Mure",
       "seatTile": 183588,
       "tileCount": 97,
       "neighbours": [
@@ -5835,7 +5835,7 @@
     },
     {
       "id": 349,
-      "name": "Yoshikubo",
+      "name": "Mizunashi",
       "seatTile": 175316,
       "tileCount": 99,
       "neighbours": [
@@ -5853,7 +5853,7 @@
     },
     {
       "id": 350,
-      "name": "Takase",
+      "name": "Kiso",
       "seatTile": 199036,
       "tileCount": 101,
       "neighbours": [
@@ -5870,7 +5870,7 @@
     },
     {
       "id": 351,
-      "name": "Narase",
+      "name": "Mori",
       "seatTile": 221661,
       "tileCount": 89,
       "neighbours": [
@@ -5885,7 +5885,7 @@
     },
     {
       "id": 352,
-      "name": "Ichiyama",
+      "name": "Shirakawa",
       "seatTile": 175328,
       "tileCount": 83,
       "neighbours": [
@@ -5901,7 +5901,7 @@
     },
     {
       "id": 353,
-      "name": "Otakawa",
+      "name": "Mizumotomachi",
       "seatTile": 41604,
       "tileCount": 98,
       "neighbours": [
@@ -5916,7 +5916,7 @@
     },
     {
       "id": 354,
-      "name": "Nobekawa",
+      "name": "Toyota",
       "seatTile": 101585,
       "tileCount": 85,
       "neighbours": [
@@ -5933,7 +5933,7 @@
     },
     {
       "id": 355,
-      "name": "Kirihara",
+      "name": "Omu",
       "seatTile": 25479,
       "tileCount": 72,
       "neighbours": [
@@ -5947,7 +5947,7 @@
     },
     {
       "id": 356,
-      "name": "Wadashima",
+      "name": "Inba",
       "seatTile": 202699,
       "tileCount": 90,
       "neighbours": [
@@ -5964,7 +5964,7 @@
     },
     {
       "id": 357,
-      "name": "Kurazaki",
+      "name": "Shizukuishi",
       "seatTile": 123589,
       "tileCount": 89,
       "neighbours": [
@@ -5980,7 +5980,7 @@
     },
     {
       "id": 358,
-      "name": "Inuzaki",
+      "name": "Ogunimachi",
       "seatTile": 152109,
       "tileCount": 102,
       "neighbours": [
@@ -5997,7 +5997,7 @@
     },
     {
       "id": 359,
-      "name": "Tamaoka",
+      "name": "Itoigawa",
       "seatTile": 180008,
       "tileCount": 93,
       "neighbours": [
@@ -6013,7 +6013,7 @@
     },
     {
       "id": 360,
-      "name": "Tsurumura",
+      "name": "Otake",
       "seatTile": 233362,
       "tileCount": 80,
       "neighbours": [
@@ -6031,7 +6031,7 @@
     },
     {
       "id": 361,
-      "name": "Fujisaka",
+      "name": "Ashida",
       "seatTile": 195493,
       "tileCount": 117,
       "neighbours": [
@@ -6048,7 +6048,7 @@
     },
     {
       "id": 362,
-      "name": "Tsuchisaka",
+      "name": "Tahara",
       "seatTile": 225206,
       "tileCount": 27,
       "neighbours": [
@@ -6064,7 +6064,7 @@
     },
     {
       "id": 363,
-      "name": "Sakusawa",
+      "name": "Kotsubaki",
       "seatTile": 208608,
       "tileCount": 97,
       "neighbours": [
@@ -6080,7 +6080,7 @@
     },
     {
       "id": 364,
-      "name": "Kuroura",
+      "name": "Engaru",
       "seatTile": 37996,
       "tileCount": 90,
       "neighbours": [
@@ -6098,7 +6098,7 @@
     },
     {
       "id": 365,
-      "name": "Higashitani",
+      "name": "Tagonai",
       "seatTile": 136077,
       "tileCount": 99,
       "neighbours": [
@@ -6115,7 +6115,7 @@
     },
     {
       "id": 366,
-      "name": "Tomitani",
+      "name": "Oshu",
       "seatTile": 134310,
       "tileCount": 93,
       "neighbours": [
@@ -6132,7 +6132,7 @@
     },
     {
       "id": 367,
-      "name": "Amamori",
+      "name": "Motomachi",
       "seatTile": 43966,
       "tileCount": 92,
       "neighbours": [
@@ -6149,7 +6149,7 @@
     },
     {
       "id": 368,
-      "name": "Hanahashi",
+      "name": "Kuroishi",
       "seatTile": 106326,
       "tileCount": 97,
       "neighbours": [
@@ -6166,7 +6166,7 @@
     },
     {
       "id": 369,
-      "name": "Minamita",
+      "name": "Tashiro",
       "seatTile": 109924,
       "tileCount": 81,
       "neighbours": [
@@ -6182,7 +6182,7 @@
     },
     {
       "id": 370,
-      "name": "Hayata",
+      "name": "Nejime-kawaminan",
       "seatTile": 296388,
       "tileCount": 35,
       "neighbours": [
@@ -6196,7 +6196,7 @@
     },
     {
       "id": 371,
-      "name": "Sugino",
+      "name": "Karuizawa",
       "seatTile": 192529,
       "tileCount": 107,
       "neighbours": [
@@ -6213,7 +6213,7 @@
     },
     {
       "id": 372,
-      "name": "Akiishi",
+      "name": "Tarumizu",
       "seatTile": 288653,
       "tileCount": 64,
       "neighbours": [
@@ -6231,7 +6231,7 @@
     },
     {
       "id": 373,
-      "name": "Nagamine",
+      "name": "Kawaguchi",
       "seatTile": 241775,
       "tileCount": 69,
       "neighbours": [
@@ -6246,7 +6246,7 @@
     },
     {
       "id": 374,
-      "name": "Yasumine",
+      "name": "Toyama",
       "seatTile": 184744,
       "tileCount": 73,
       "neighbours": [
@@ -6263,7 +6263,7 @@
     },
     {
       "id": 375,
-      "name": "Mizubuchi",
+      "name": "Shinjo",
       "seatTile": 142013,
       "tileCount": 96,
       "neighbours": [
@@ -6279,7 +6279,7 @@
     },
     {
       "id": 376,
-      "name": "Toyokubo",
+      "name": "Mishohirajo",
       "seatTile": 258965,
       "tileCount": 52,
       "neighbours": [
@@ -6293,7 +6293,7 @@
     },
     {
       "id": 377,
-      "name": "Umekubo",
+      "name": "Toppushi",
       "seatTile": 36224,
       "tileCount": 70,
       "neighbours": [
@@ -6308,7 +6308,7 @@
     },
     {
       "id": 378,
-      "name": "Kawase",
+      "name": "Takahashi",
       "seatTile": 220919,
       "tileCount": 102,
       "neighbours": [
@@ -6324,7 +6324,7 @@
     },
     {
       "id": 379,
-      "name": "Hosoyama",
+      "name": "Hanawa",
       "seatTile": 114061,
       "tileCount": 104,
       "neighbours": [
@@ -6341,7 +6341,7 @@
     },
     {
       "id": 380,
-      "name": "Morikawa",
+      "name": "Nishino",
       "seatTile": 235857,
       "tileCount": 80,
       "neighbours": [
@@ -6358,7 +6358,7 @@
     },
     {
       "id": 381,
-      "name": "Kanekawa",
+      "name": "Oshamambe",
       "seatTile": 68229,
       "tileCount": 56,
       "neighbours": [
@@ -6375,7 +6375,7 @@
     },
     {
       "id": 382,
-      "name": "Hinohara",
+      "name": "Memuro-minami",
       "seatTile": 60584,
       "tileCount": 95,
       "neighbours": [
@@ -6392,7 +6392,7 @@
     },
     {
       "id": 383,
-      "name": "Uchishima",
+      "name": "Yokote",
       "seatTile": 131310,
       "tileCount": 92,
       "neighbours": [
@@ -6408,7 +6408,7 @@
     },
     {
       "id": 384,
-      "name": "Ishizaki",
+      "name": "Masuda",
       "seatTile": 227411,
       "tileCount": 75,
       "neighbours": [
@@ -6423,7 +6423,7 @@
     },
     {
       "id": 385,
-      "name": "Hirazaki",
+      "name": "Maizuru",
       "seatTile": 210272,
       "tileCount": 91,
       "neighbours": [
@@ -6440,7 +6440,7 @@
     },
     {
       "id": 386,
-      "name": "Tachioka",
+      "name": "Otaki",
       "seatTile": 213410,
       "tileCount": 70,
       "neighbours": [
@@ -6457,7 +6457,7 @@
     },
     {
       "id": 387,
-      "name": "Shiramura",
+      "name": "Shosanbetsu",
       "seatTile": 26041,
       "tileCount": 96,
       "neighbours": [
@@ -6472,7 +6472,7 @@
     },
     {
       "id": 388,
-      "name": "Hirosaka",
+      "name": "Minamishibetsucho",
       "seatTile": 31996,
       "tileCount": 108,
       "neighbours": [
@@ -6489,7 +6489,7 @@
     },
     {
       "id": 389,
-      "name": "Kumosaka",
+      "name": "Shizuoka",
       "seatTile": 217510,
       "tileCount": 72,
       "neighbours": [
@@ -6506,7 +6506,7 @@
     },
     {
       "id": 390,
-      "name": "Okasawa",
+      "name": "Okubo-naka",
       "seatTile": 230499,
       "tileCount": 57,
       "neighbours": [
@@ -6524,7 +6524,7 @@
     },
     {
       "id": 391,
-      "name": "Kamiura",
+      "name": "Takajo",
       "seatTile": 273795,
       "tileCount": 76,
       "neighbours": [
@@ -6540,7 +6540,7 @@
     },
     {
       "id": 392,
-      "name": "Nishitani",
+      "name": "Takehara",
       "seatTile": 230414,
       "tileCount": 58,
       "neighbours": [
@@ -6556,7 +6556,7 @@
     },
     {
       "id": 393,
-      "name": "Sakotani",
+      "name": "Kikonai",
       "seatTile": 80731,
       "tileCount": 75,
       "neighbours": [
@@ -6574,7 +6574,7 @@
     },
     {
       "id": 394,
-      "name": "Kagamori",
+      "name": "Kamishihoro",
       "seatTile": 49293,
       "tileCount": 102,
       "neighbours": [
@@ -6591,7 +6591,7 @@
     },
     {
       "id": 395,
-      "name": "Asahashi",
+      "name": "Hakuba",
       "seatTile": 184166,
       "tileCount": 66,
       "neighbours": [
@@ -6607,7 +6607,7 @@
     },
     {
       "id": 396,
-      "name": "Kitata",
+      "name": "Hitachi",
       "seatTile": 184860,
       "tileCount": 88,
       "neighbours": [
@@ -6621,7 +6621,7 @@
     },
     {
       "id": 397,
-      "name": "Miyata",
+      "name": "Nagaoka",
       "seatTile": 168140,
       "tileCount": 82,
       "neighbours": [
@@ -6636,7 +6636,7 @@
     },
     {
       "id": 398,
-      "name": "Matsuno",
+      "name": "Gujo",
       "seatTile": 201391,
       "tileCount": 100,
       "neighbours": [
@@ -6652,7 +6652,7 @@
     },
     {
       "id": 399,
-      "name": "Yoshiishi",
+      "name": "Munakata",
       "seatTile": 243425,
       "tileCount": 65,
       "neighbours": [
@@ -6667,7 +6667,7 @@
     },
     {
       "id": 400,
-      "name": "Takamine",
+      "name": "Shima",
       "seatTile": 231142,
       "tileCount": 45,
       "neighbours": [
@@ -6683,7 +6683,7 @@
     },
     {
       "id": 401,
-      "name": "Naramine",
+      "name": "Tsuruga",
       "seatTile": 206127,
       "tileCount": 82,
       "neighbours": [
@@ -6698,7 +6698,7 @@
     },
     {
       "id": 402,
-      "name": "Ichibuchi",
+      "name": "Ono-niimachi",
       "seatTile": 171179,
       "tileCount": 86,
       "neighbours": [
@@ -6714,7 +6714,7 @@
     },
     {
       "id": 403,
-      "name": "Otakubo",
+      "name": "Tsuruta",
       "seatTile": 102745,
       "tileCount": 111,
       "neighbours": [
@@ -6732,7 +6732,7 @@
     },
     {
       "id": 404,
-      "name": "Nobekubo",
+      "name": "Haruta",
       "seatTile": 215674,
       "tileCount": 85,
       "neighbours": [
@@ -6750,7 +6750,7 @@
     },
     {
       "id": 405,
-      "name": "Kirise",
+      "name": "Muko",
       "seatTile": 219207,
       "tileCount": 93,
       "neighbours": [
@@ -6767,7 +6767,7 @@
     },
     {
       "id": 406,
-      "name": "Wadayama",
+      "name": "Isshochi",
       "seatTile": 273773,
       "tileCount": 71,
       "neighbours": [
@@ -6785,7 +6785,7 @@
     },
     {
       "id": 407,
-      "name": "Kurakawa",
+      "name": "Kamaishi",
       "seatTile": 133136,
       "tileCount": 88,
       "neighbours": [
@@ -6800,7 +6800,7 @@
     },
     {
       "id": 408,
-      "name": "Inukawa",
+      "name": "Sarabetsu",
       "seatTile": 67729,
       "tileCount": 81,
       "neighbours": [
@@ -6817,7 +6817,7 @@
     },
     {
       "id": 409,
-      "name": "Tamahara",
+      "name": "Awaji",
       "seatTile": 228698,
       "tileCount": 19,
       "neighbours": [
@@ -6833,7 +6833,7 @@
     },
     {
       "id": 410,
-      "name": "Tsurushima",
+      "name": "Niikappu",
       "seatTile": 65924,
       "tileCount": 88,
       "neighbours": [
@@ -6848,7 +6848,7 @@
     },
     {
       "id": 411,
-      "name": "Fujizaki",
+      "name": "Misasa",
       "seatTile": 210817,
       "tileCount": 107,
       "neighbours": [
@@ -6863,7 +6863,7 @@
     },
     {
       "id": 412,
-      "name": "Tsuchizaki",
+      "name": "Kamikoizumi",
       "seatTile": 192558,
       "tileCount": 98,
       "neighbours": [
@@ -6881,7 +6881,7 @@
     },
     {
       "id": 413,
-      "name": "Sakuoka",
+      "name": "Owarino",
       "seatTile": 177058,
       "tileCount": 78,
       "neighbours": [
@@ -6896,7 +6896,7 @@
     },
     {
       "id": 414,
-      "name": "Kuromura",
+      "name": "Minehama-menagata",
       "seatTile": 108682,
       "tileCount": 52,
       "neighbours": [
@@ -6912,7 +6912,7 @@
     },
     {
       "id": 415,
-      "name": "Higashisaka",
+      "name": "Hongu",
       "seatTile": 241820,
       "tileCount": 90,
       "neighbours": [
@@ -6927,7 +6927,7 @@
     },
     {
       "id": 416,
-      "name": "Tomisaka",
+      "name": "Mochibaru",
       "seatTile": 283904,
       "tileCount": 58,
       "neighbours": [
@@ -6942,7 +6942,7 @@
     },
     {
       "id": 417,
-      "name": "Amasawa",
+      "name": "Date",
       "seatTile": 162248,
       "tileCount": 81,
       "neighbours": [
@@ -6957,7 +6957,7 @@
     },
     {
       "id": 418,
-      "name": "Hanaura",
+      "name": "Fudai",
       "seatTile": 118255,
       "tileCount": 83,
       "neighbours": [
@@ -6973,7 +6973,7 @@
     },
     {
       "id": 419,
-      "name": "Minamitani",
+      "name": "Toyokawa",
       "seatTile": 222239,
       "tileCount": 81,
       "neighbours": [
@@ -6988,7 +6988,7 @@
     },
     {
       "id": 420,
-      "name": "Hayatani",
+      "name": "Iwatsuki",
       "seatTile": 199706,
       "tileCount": 79,
       "neighbours": [
@@ -7004,7 +7004,7 @@
     },
     {
       "id": 421,
-      "name": "Sugimori",
+      "name": "Otobe",
       "seatTile": 75370,
       "tileCount": 101,
       "neighbours": [
@@ -7020,7 +7020,7 @@
     },
     {
       "id": 422,
-      "name": "Akihashi",
+      "name": "Sakai",
       "seatTile": 196017,
       "tileCount": 84,
       "neighbours": [
@@ -7034,7 +7034,7 @@
     },
     {
       "id": 423,
-      "name": "Nagata",
+      "name": "Higashikawa",
       "seatTile": 42747,
       "tileCount": 84,
       "neighbours": [
@@ -7050,7 +7050,7 @@
     },
     {
       "id": 424,
-      "name": "Yasuta",
+      "name": "Sodegaura",
       "seatTile": 211022,
       "tileCount": 65,
       "neighbours": [
@@ -7069,7 +7069,7 @@
     },
     {
       "id": 425,
-      "name": "Mizuno",
+      "name": "Yagoshima",
       "seatTile": 177091,
       "tileCount": 84,
       "neighbours": [
@@ -7085,7 +7085,7 @@
     },
     {
       "id": 426,
-      "name": "Toyoishi",
+      "name": "Susami",
       "seatTile": 245973,
       "tileCount": 67,
       "neighbours": [
@@ -7099,7 +7099,7 @@
     },
     {
       "id": 427,
-      "name": "Umeishi",
+      "name": "Sanjukyusen",
       "seatTile": 36189,
       "tileCount": 85,
       "neighbours": [
@@ -7115,7 +7115,7 @@
     },
     {
       "id": 428,
-      "name": "Kawamine",
+      "name": "Funama",
       "seatTile": 51576,
       "tileCount": 53,
       "neighbours": [
@@ -7129,7 +7129,7 @@
     },
     {
       "id": 429,
-      "name": "Hosobuchi",
+      "name": "Kikuchi",
       "seatTile": 260095,
       "tileCount": 78,
       "neighbours": [
@@ -7145,7 +7145,7 @@
     },
     {
       "id": 430,
-      "name": "Morikubo",
+      "name": "Ujiie",
       "seatTile": 184243,
       "tileCount": 88,
       "neighbours": [
@@ -7161,7 +7161,7 @@
     },
     {
       "id": 431,
-      "name": "Kanekubo",
+      "name": "Shimonoseki",
       "seatTile": 237489,
       "tileCount": 49,
       "neighbours": [
@@ -7178,7 +7178,7 @@
     },
     {
       "id": 432,
-      "name": "Hinose",
+      "name": "Miyazu",
       "seatTile": 209666,
       "tileCount": 79,
       "neighbours": [
@@ -7194,7 +7194,7 @@
     },
     {
       "id": 433,
-      "name": "Uchiyama",
+      "name": "Shikaoi",
       "seatTile": 51662,
       "tileCount": 84,
       "neighbours": [
@@ -7210,7 +7210,7 @@
     },
     {
       "id": 434,
-      "name": "Ishikawa",
+      "name": "Tatsuno",
       "seatTile": 197862,
       "tileCount": 82,
       "neighbours": [
@@ -7226,7 +7226,7 @@
     },
     {
       "id": 435,
-      "name": "Hirakawa",
+      "name": "Akkeshi",
       "seatTile": 51141,
       "tileCount": 64,
       "neighbours": [
@@ -7243,7 +7243,7 @@
     },
     {
       "id": 436,
-      "name": "Tachihara",
+      "name": "Nakagawa",
       "seatTile": 166975,
       "tileCount": 92,
       "neighbours": [
@@ -7260,7 +7260,7 @@
     },
     {
       "id": 437,
-      "name": "Shirashima",
+      "name": "Miyoshi",
       "seatTile": 220892,
       "tileCount": 92,
       "neighbours": [
@@ -7277,7 +7277,7 @@
     },
     {
       "id": 438,
-      "name": "Hirozaki",
+      "name": "Mine",
       "seatTile": 233331,
       "tileCount": 58,
       "neighbours": [
@@ -7294,7 +7294,7 @@
     },
     {
       "id": 439,
-      "name": "Kumozaki",
+      "name": "Otsuchi",
       "seatTile": 127183,
       "tileCount": 70,
       "neighbours": [
@@ -7310,7 +7310,7 @@
     },
     {
       "id": 440,
-      "name": "Okaoka",
+      "name": "Narusawa",
       "seatTile": 209787,
       "tileCount": 101,
       "neighbours": [
@@ -7326,7 +7326,7 @@
     },
     {
       "id": 441,
-      "name": "Kamimura",
+      "name": "Fujikoto",
       "seatTile": 108690,
       "tileCount": 79,
       "neighbours": [
@@ -7343,7 +7343,7 @@
     },
     {
       "id": 442,
-      "name": "Nishisaka",
+      "name": "Sugi",
       "seatTile": 242935,
       "tileCount": 88,
       "neighbours": [
@@ -7359,7 +7359,7 @@
     },
     {
       "id": 443,
-      "name": "Sakosaka",
+      "name": "Aizu-Wakamatsu",
       "seatTile": 168771,
       "tileCount": 100,
       "neighbours": [
@@ -7375,7 +7375,7 @@
     },
     {
       "id": 444,
-      "name": "Kagasawa",
+      "name": "Otaru",
       "seatTile": 56360,
       "tileCount": 74,
       "neighbours": [
@@ -8059,5 +8059,5 @@
       "b": 57
     }
   ],
-  "generatedAt": "2026-11-19T22:39:16.298Z"
+  "generatedAt": "2026-12-07T19:33:59.493Z"
 }

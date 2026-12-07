@@ -329,4 +329,9 @@ only at straits), and alliances or trade between crowns.
 
 ## Credits
 
+- Counties are named after the real place nearest their seat — not a
+  plausible invention — using [GeoNames](https://www.geonames.org/)' place
+  data, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Coastlines and country borders are traced from
+  [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - UI polish guidance uses [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A copy lives in `.claude/skills/unslop`.
