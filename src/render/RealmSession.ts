@@ -170,6 +170,8 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
   let started = false;
 
   const store = () => useRealmStore.getState();
+  // Takes the opening "time is paused" note down once the clock starts.
+  let pausedNoteWatch = () => {};
   store().setCounties(countyMap.counties);
 
   pixi.app.ticker.add((ticker) => markers.update(pixi.viewport.scale.x, ticker.deltaMS));
@@ -1061,6 +1063,16 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
     // orders before the world starts moving.
     store().setPaused(true);
     store().pushFeed('Time is paused. Press Space, or pick a speed, when you are ready.', 'alert');
+    // Stale the moment the clock starts: take it back down then, rather
+    // than leave "time is paused" on screen through a running reign.
+    const pausedNote = store().feed[0]?.id;
+    pausedNoteWatch();
+    pausedNoteWatch = useRealmStore.subscribe((state) => {
+      if (state.paused) return;
+      pausedNoteWatch();
+      pausedNoteWatch = () => {};
+      if (pausedNote !== undefined) state.dropFeed(pausedNote);
+    });
   }
 
   // React panels issue orders through here rather than holding the client.
@@ -1143,6 +1155,7 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       selectionWatch();
       debugWatch();
       resultsWatch();
+      pausedNoteWatch();
       client.destroy();
       pixi.viewport.off('moved', updateMinimapViewport);
       destroyPixiApp(pixi);

@@ -122,14 +122,23 @@ export function CountyPanel() {
   const point = {
     settler: useTutorialTarget('train-settler') ? ' tutorial-target' : '',
     found: useTutorialTarget('found-village') ? ' tutorial-target' : '',
-    levy: useTutorialTarget('summon-levy') ? ' tutorial-target' : '',
+    muster: useTutorialTarget('muster') ? ' tutorial-target' : '',
+    upgrade: useTutorialTarget('upgrade') ? ' tutorial-target' : '',
+    panel: useTutorialTarget('county-panel') ? ' tutorial-target' : '',
   };
   // A button the tutorial points at may sit below the fold of a long panel:
   // bring it into view whenever the step or the county changes.
-  const pointing = point.settler + point.found + point.levy;
+  const pointing = point.settler + point.found + point.muster + point.upgrade;
   useEffect(() => {
     if (!pointing) return;
-    document.querySelector('.county-panel .tutorial-target')?.scrollIntoView({ block: 'nearest' });
+    // Scrolls just the panel column, to put the target mid-way up it with
+    // its outline clear of the edges — scrollIntoView would also nudge the
+    // whole page, shifting the top bar out of line.
+    const target = document.querySelector<HTMLElement>('.county-panel .tutorial-target');
+    const column = target?.closest<HTMLElement>('.hud-bottom-left');
+    if (!target || !column) return;
+    const offset = target.getBoundingClientRect().top - column.getBoundingClientRect().top;
+    column.scrollTop += offset - (column.clientHeight - target.offsetHeight) / 2;
   }, [pointing, selected]);
 
   if (selected === null) {
@@ -287,7 +296,7 @@ export function CountyPanel() {
   const workerAffordable = stats.gold >= WORKER_GOLD_COST && (view.population ?? 0) >= WORKER_POPULATION_COST;
 
   return (
-    <div className="county-panel">
+    <div className={`county-panel${point.panel}`}>
       <header className="county-panel__header">
         {renaming ? (
           <form
@@ -494,7 +503,7 @@ export function CountyPanel() {
           ) : upgrade ? (
             <button
               type="button"
-              className="order-button"
+              className={`order-button${point.upgrade}`}
               disabled={stats.gold < upgradePrice || tooSmallToUpgrade}
               title={tooSmallToUpgrade ? `It has to outgrow itself first: ${peopleToUpgrade.toLocaleString()} people needed.` : undefined}
               onClick={() => order({ order: 'upgrade-settlement', playerId: PLAYER_ID, countyId: selected })}
@@ -645,7 +654,7 @@ export function CountyPanel() {
           ) : null}
 
           {view.tier ? (
-            <div className="muster">
+            <div className={`muster${point.muster}`}>
               <label className="muster__row">
                 <span>Levy</span>
                 <input
@@ -694,7 +703,7 @@ export function CountyPanel() {
 
               <button
                 type="button"
-                className={`order-button${point.levy}`}
+                className="order-button"
                 disabled={!canMuster}
                 onClick={() =>
                   order({

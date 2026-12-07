@@ -2394,8 +2394,13 @@ input[type='range'] {
   color: var(--text);
 }
 
-/* What the tutorial is pointing at: a gold rule round it, nothing louder. */
+/*
+ * What the tutorial is pointing at: a gold rule round it, with a faint wash
+ * of the same gold beyond, so it reads at a glance against the dark map
+ * without turning into a pulsing beacon.
+ */
 .tutorial-target {
   outline: 2px solid var(--or);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--or) 22%, transparent);
 }

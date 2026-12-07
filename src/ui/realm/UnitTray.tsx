@@ -2,6 +2,7 @@ import { PLAYER_ID } from '../../render/RealmSession';
 import { UNIT_TYPES, type UnitType } from '../../sim/realm/UnitTypes';
 import { UNIT_ICON } from '../art';
 import { useRealmStore, type ArmyView } from '../state/realmStore';
+import { useTutorialTarget } from './Tutorial';
 
 /** The troop type a host is mostly made of — what its chip shows. Plain Infantry when the mix isn't known. */
 function mainType(army: ArmyView): UnitType {
@@ -26,6 +27,7 @@ export function UnitTray() {
   const selectSettler = useRealmStore((s) => s.selectSettler);
   const selectCounty = useRealmStore((s) => s.selectCounty);
   const panToCounty = useRealmStore((s) => s.panToCounty);
+  const pointedAt = useTutorialTarget('unit-tray');
 
   const ownArmies = Object.values(armies)
     .filter((army) => army.ownerId === PLAYER_ID)
@@ -42,7 +44,7 @@ export function UnitTray() {
   };
 
   return (
-    <div className="unit-tray">
+    <div className={`unit-tray${pointedAt ? ' tutorial-target' : ''}`}>
       {ownArmies.map((army) => {
         const marching = army.route.length > 0;
         return (

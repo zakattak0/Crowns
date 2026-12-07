@@ -51,9 +51,10 @@ npm run dev
    [Winning](#winning)).
 
 New players can take the **tutorial** from the start screen: a guided first
-reign on small Europe that asks for one thing at a time — train a settler,
-found a village, raise an army, claim land — and moves on as soon as it's
-done. It's offered prominently until it has been played or skipped once.
+reign on small Europe that asks for one thing at a time — raise an army,
+march it into open land to claim it, then train a settler and found a second
+village — outlines exactly where on screen to do each, and moves on as soon
+as it's done. It's offered prominently until it has been played or skipped once.
 
 A **debug mode** (the backtick key, or a checkbox in the pause menu) lifts fog
 of war and adds gold and iron grants to the pause menu, for testing. It exists

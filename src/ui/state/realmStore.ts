@@ -310,6 +310,8 @@ export interface RealmStore {
   feed: FeedEntry[];
   pushFeed: (text: string, tone: FeedEntry['tone']) => void;
   clearFeed: () => void;
+  /** Takes one entry back out of the feed — one that has stopped being true. */
+  dropFeed: (id: number) => void;
   notice: string | null;
   showNotice: (message: string) => void;
   clearNotice: () => void;
@@ -544,6 +546,7 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
       feed: [{ id: state.feed.length + Date.now(), text, tone, tick: state.tick }, ...state.feed].slice(0, FEED_LIMIT),
     })),
   clearFeed: () => set({ feed: [] }),
+  dropFeed: (id) => set((state) => ({ feed: state.feed.filter((entry) => entry.id !== id) })),
   notice: null,
   showNotice: (message) => set({ notice: message }),
   clearNotice: () => set({ notice: null }),

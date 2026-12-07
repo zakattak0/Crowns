@@ -51,13 +51,20 @@ export function RealmHud() {
   // land taken by force can rise against it — the simulation's own rule.
   const administration = Math.round(administrationEfficiency(stats.countyCount) * 100);
   const stretched = stats.countyCount > ADMIN_FREE_COUNTIES;
+  // What the tutorial is pointing at, if it's running — outlined in gold.
+  const point = {
+    bar: useTutorialTarget('resource-bar') ? ' tutorial-target' : '',
+    gold: useTutorialTarget('stat-gold') ? ' tutorial-target' : '',
+    counties: useTutorialTarget('stat-counties') ? ' tutorial-target' : '',
+    field: useTutorialTarget('stat-field') ? ' tutorial-target' : '',
+  };
 
   return (
-    <div className="resource-bar">
+    <div className={`resource-bar${point.bar}`}>
       <Stat
         icon={STAT_ICON.gold}
         name="Gold"
-        className="stat--gold"
+        className={`stat--gold${point.gold}`}
         label="Treasury"
         value={Math.floor(stats.gold).toLocaleString()}
         hint={perMonth(stats.income)}
@@ -80,6 +87,7 @@ export function RealmHud() {
       <Stat
         icon={STAT_ICON.counties}
         name="Counties"
+        className={point.counties || undefined}
         label="Counties held"
         value={stats.countyCount.toLocaleString()}
         hint={stretched ? `${administration}% levy` : undefined}
@@ -92,6 +100,7 @@ export function RealmHud() {
       <Stat
         icon={STAT_ICON.field}
         name="In the field"
+        className={point.field || undefined}
         label="Men in the field"
         value={Math.round(stats.menInField).toLocaleString()}
         detail="Everyone presently under arms, marching or standing. Each one costs upkeep in gold every month."
@@ -188,12 +197,13 @@ export function TimeControls() {
   const gameOver = useRealmStore((s) => s.gameOver);
   const monthsLeft = Math.max(0, Math.ceil((REIGN_TICKS - tick) / TICKS_PER_MONTH));
   const pointedAt = useTutorialTarget('time-controls');
+  const clockPointedAt = useTutorialTarget('reign-clock');
 
   return (
     <div className="time-controls">
       <span className="time-controls__date">{formatDate(tick)}</span>
       <span
-        className={`time-controls__left${monthsLeft <= 12 ? ' time-controls__left--near' : ''}`}
+        className={`time-controls__left${monthsLeft <= 12 ? ' time-controls__left--near' : ''}${clockPointedAt ? ' tutorial-target' : ''}`}
         title="When the reign runs out, the crown holding the most land wins."
       >
         {monthsLeft > 0 ? `${monthsLeft} month${monthsLeft === 1 ? '' : 's'} left in the reign` : 'The reign is over'}
