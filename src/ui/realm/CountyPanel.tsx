@@ -100,6 +100,8 @@ export function CountyPanel() {
   const selectedSettler = useRealmStore((s) => s.selectedSettler);
   const selectSettler = useRealmStore((s) => s.selectSettler);
   const order = useRealmStore((s) => s.order);
+  // The same fertile-land resource everywhere, but Japan's plains grow rice.
+  const cropName = useRealmStore((s) => (s.setup.mapId.startsWith('japan') ? 'Rice' : 'Wheat'));
 
   // How many men the next muster calls up. Kept as a share of what the realm
   // can spare so it stays sensible as the kingdom grows, rather than a number
@@ -407,7 +409,7 @@ export function CountyPanel() {
         {info?.resource && !view.tier ? (
           <div>
             <dt>Resource</dt>
-            <dd className="terrain--wheat">Wheat</dd>
+            <dd className="terrain--wheat">{cropName}</dd>
           </div>
         ) : null}
       </dl>
