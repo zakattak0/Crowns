@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formationOffsets } from './formation';
+import { formationOffsets, ROAD_CLASH_STANDOFF, roadClashOffsets } from './formation';
 
 describe('formations of hosts and colonists in one county', () => {
   it('puts one on the seat, two side by side, three in a triangle, four in a square', () => {
@@ -27,5 +27,25 @@ describe('formations of hosts and colonists in one county', () => {
       const ys = offsets.map((p) => p.y);
       expect(Math.min(...ys)).toBeCloseTo(-Math.max(...ys));
     }
+  });
+});
+
+describe('two hosts fighting on a road', () => {
+  it('draws each back along the road it came down, either side of the fight', () => {
+    // A marched east (so came from the west), B marched west.
+    const [a, b] = roadClashOffsets({ x: -1, y: 0 }, { x: 1, y: 0 });
+    expect(a).toEqual({ x: -ROAD_CLASH_STANDOFF, y: 0 });
+    expect(b).toEqual({ x: ROAD_CLASH_STANDOFF, y: 0 });
+  });
+
+  it('puts a host standing in a county opposite the one marching out of it', () => {
+    const [standing, leaving] = roadClashOffsets(undefined, { x: 0, y: 1 });
+    expect(leaving.y).toBeGreaterThan(0);
+    expect(standing.y).toBeCloseTo(-leaving.y);
+  });
+
+  it('still separates two hosts when neither is marching', () => {
+    const [a, b] = roadClashOffsets(undefined, undefined);
+    expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeCloseTo(2 * ROAD_CLASH_STANDOFF);
   });
 });

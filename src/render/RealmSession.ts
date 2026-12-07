@@ -18,6 +18,7 @@ import { MinimapLayer } from './layers/MinimapLayer';
 import { OceanSparkleLayer } from './layers/OceanSparkleLayer';
 import { MarchPathLayer, type MarchRoute } from './layers/MarchPathLayer';
 import { RealmMarkerLayer } from './layers/RealmMarkerLayer';
+import { roadClashOffsets } from './formation';
 import { ResourceLayer } from './layers/ResourceLayer';
 import { SeaRouteLayer } from './layers/SeaRouteLayer';
 import { loadCompiledMap } from './MapLoader';
@@ -562,6 +563,24 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
           const roadB = update.armies ? armyPositions.get(update.armies[1]) : undefined;
           const seat =
             roadA && roadB ? { x: (roadA.x + roadB.x) / 2, y: (roadA.y + roadB.y) / 2 } : seatOf(update.countyId);
+          // Two hosts meeting on a road stand at nearly the same point:
+          // draw each a little back along its own road, either side of the
+          // fight, so neither hides the other.
+          if (update.armies) {
+            const back = (armyId: number) => {
+              const army = store().armies[armyId];
+              if (army?.marchingTo === undefined) return undefined;
+              const from = seatOf(army.countyId);
+              const to = seatOf(army.marchingTo);
+              const length = Math.hypot(from.x - to.x, from.y - to.y);
+              return length > 0 ? { x: (from.x - to.x) / length, y: (from.y - to.y) / length } : undefined;
+            };
+            const [offsetA, offsetB] = roadClashOffsets(back(update.armies[0]), back(update.armies[1]));
+            clashSlots.set(update.armies[0], offsetA);
+            clashSlots.set(update.armies[1], offsetB);
+            clashing.add(update.armies[0]);
+            clashing.add(update.armies[1]);
+          }
           // A battle of yours is news, not an emergency: it's posted, and the
           // clock keeps running.
           const newBattle = !markers.battlingCounties().includes(update.countyId);
@@ -661,6 +680,12 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       }
     }
 
+    // A road fight that a stretch of real time didn't report is over (see
+    // the same reasoning for battles below): its hosts stand where they are.
+    if (updates.some((update) => update.type === 'tick')) {
+      for (const armyId of clashSlots.keys()) if (!clashing.has(armyId)) clashSlots.delete(armyId);
+    }
+    clashing.clear();
     arrangeFormations();
 
     // A batch carries a 'tick' update only when the clock advanced the world,
@@ -711,13 +736,20 @@ export async function startRealmSession(container: HTMLElement, setup: RealmSetu
       list.filter((unit) => unit.marchingTo === undefined).sort((a, b) => a.id - b.id);
     for (const army of standing(Object.values(s.armies))) add(army.countyId, { kind: 'army', id: army.id });
     for (const settler of standing(Object.values(s.settlers))) add(settler.countyId, { kind: 'settler', id: settler.id });
-    markers.setFormations([...byCounty.values()].filter((group) => group.length > 1));
+    markers.setFormations(
+      [...byCounty.values()].filter((group) => group.length > 1),
+      clashSlots,
+    );
   }
 
   const armyPositions = new Map<number, { x: number; y: number }>();
   const settlerPositions = new Map<number, { x: number; y: number }>();
   const besieged = new Set<number>();
   const fighting = new Set<number>();
+  // Hosts fighting on a road, and where each is drawn from the point they
+  // met; `clashing` is the ones a batch has reported, to tell when one ends.
+  const clashSlots = new Map<number, { x: number; y: number }>();
+  const clashing = new Set<number>();
   let tickOfBatch = 0;
 
   /** Whether the player's men may set foot in a county, mirroring the sim's rule. */

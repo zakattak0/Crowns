@@ -778,8 +778,19 @@ export class RealmMarkerLayer {
    * `formationOffsets` gives it. Anything not in a group — alone, or on the
    * march — stands on its own position.
    */
-  setFormations(groups: Array<Array<{ kind: 'army' | 'settler'; id: number }>>): void {
+  setFormations(
+    groups: Array<Array<{ kind: 'army' | 'settler'; id: number }>>,
+    /** Hosts fighting on a road, each drawn this far (in icon widths) from where it stands — see `roadClashOffsets`. */
+    clashes: ReadonlyMap<number, { x: number; y: number }> = new Map(),
+  ): void {
     const placed = new Set<Marker>();
+    for (const [armyId, offset] of clashes) {
+      const marker = this.armies.get(armyId);
+      if (!marker) continue;
+      marker.slotX = offset.x;
+      marker.slotY = offset.y;
+      placed.add(marker);
+    }
     for (const group of groups) {
       const offsets = formationOffsets(group.length);
       group.forEach((member, i) => {

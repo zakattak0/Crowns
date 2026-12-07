@@ -7,6 +7,30 @@ const FORMATION_SPACING_X = 0.9;
 const FORMATION_SPACING_Y = 1.25;
 
 /**
+ * How far each of two hosts fighting on a road stands from the point they
+ * met, in icon widths, back along its own road: far enough apart that both
+ * hosts and both men-counts read, facing each other across the fight.
+ */
+export const ROAD_CLASH_STANDOFF = 0.75;
+
+/**
+ * Where two hosts fighting on a road are drawn, as offsets from where they
+ * met: each pulled back along the road it came down. `back` is the unit
+ * direction each came from (the way back to the county it set out from);
+ * a host standing still rather than marching has none, and simply takes the
+ * side opposite its enemy.
+ */
+export function roadClashOffsets(
+  backA: { x: number; y: number } | undefined,
+  backB: { x: number; y: number } | undefined,
+): [{ x: number; y: number }, { x: number; y: number }] {
+  const a = backA ?? (backB ? { x: -backB.x, y: -backB.y } : { x: -1, y: 0 });
+  const b = backB ?? { x: -a.x, y: -a.y };
+  const scale = (v: { x: number; y: number }) => ({ x: v.x * ROAD_CLASH_STANDOFF, y: v.y * ROAD_CLASH_STANDOFF });
+  return [scale(a), scale(b)];
+}
+
+/**
  * Where each of `count` markers standing together goes, in icon widths from
  * the county's seat: two side by side, three in a triangle, four in a
  * square, and on from there in rows — the shorter ones on top — so every
