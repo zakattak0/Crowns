@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { PLAYER_ID } from '../../render/RealmSession';
 import { STAT_ICON } from '../art';
 import { formatDate, GAME_SPEEDS, TICKS_PER_MONTH, type GameSpeed } from '../gameTime';
 import { ADMIN_FREE_COUNTIES, administrationEfficiency } from '../../sim/realm/RealmEconomy';
 import { useRealmStore } from '../state/realmStore';
 import { REIGN_TICKS } from '../../sim/realm/Victory';
+import { useTutorialTarget } from './Tutorial';
 
 /**
  * One figure in the top bar. Hovering (or, for touch/keyboard, focusing)
@@ -185,6 +187,7 @@ export function TimeControls() {
   const setSpeed = useRealmStore((s) => s.setSpeed);
   const gameOver = useRealmStore((s) => s.gameOver);
   const monthsLeft = Math.max(0, Math.ceil((REIGN_TICKS - tick) / TICKS_PER_MONTH));
+  const pointedAt = useTutorialTarget('time-controls');
 
   return (
     <div className="time-controls">
@@ -195,7 +198,7 @@ export function TimeControls() {
       >
         {monthsLeft > 0 ? `${monthsLeft} month${monthsLeft === 1 ? '' : 's'} left in the reign` : 'The reign is over'}
       </span>
-      <div className="time-controls__row" role="group" aria-label="Game speed">
+      <div className={`time-controls__row${pointedAt ? ' tutorial-target' : ''}`} role="group" aria-label="Game speed">
         <button
           type="button"
           className={`time-controls__button time-controls__pause${paused ? ' time-controls__button--active' : ''}`}
@@ -226,9 +229,19 @@ export function TimeControls() {
   );
 }
 
+/** How long a notice stays up before it clears itself — long enough to read twice. */
+const NOTICE_MS = 6000;
+
 export function RealmNotice() {
   const notice = useRealmStore((s) => s.notice);
   const clear = useRealmStore((s) => s.clearNotice);
+  // A notice is about the moment it was given: it clears itself rather than
+  // lingering over the map, paused or not. Clicking it clears it sooner.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(clear, NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [notice, clear]);
   if (!notice) return null;
   return (
     <button key={notice} type="button" className="notice-toast" onClick={clear}>

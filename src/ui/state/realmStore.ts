@@ -14,6 +14,8 @@ export interface RealmSetup {
   /** The banner colour the player chose — rivals are dealt the others. */
   color: number;
   rivalCount: number;
+  /** A guided first reign — see `Tutorial.tsx`. */
+  tutorial?: boolean;
 }
 
 export interface RealmStats {
@@ -187,6 +189,9 @@ export interface RealmStore {
   phase: RealmPhase;
   setup: RealmSetup;
   startSetup: (setup: RealmSetup) => void;
+  /** The tutorial step showing, or null when there is no tutorial (or it's done). */
+  tutorialStep: number | null;
+  setTutorialStep: (step: number | null) => void;
   returnToMenu: () => void;
   restartCount: number;
   restart: () => void;
@@ -370,10 +375,18 @@ const freshReign = {
 export const useRealmStore = create<RealmStore>((set, get) => ({
   phase: 'menu',
   setup: DEFAULT_SETUP,
-  startSetup: (setup) => set({ setup, phase: 'choosing-seat', ...freshReign }),
-  returnToMenu: () => set({ phase: 'menu', ...freshReign }),
+  startSetup: (setup) => set({ setup, phase: 'choosing-seat', tutorialStep: setup.tutorial ? 0 : null, ...freshReign }),
+  returnToMenu: () => set({ phase: 'menu', tutorialStep: null, ...freshReign }),
   restartCount: 0,
-  restart: () => set((state) => ({ restartCount: state.restartCount + 1, phase: 'choosing-seat', ...freshReign })),
+  restart: () =>
+    set((state) => ({
+      restartCount: state.restartCount + 1,
+      phase: 'choosing-seat',
+      tutorialStep: state.setup.tutorial ? 0 : null,
+      ...freshReign,
+    })),
+  tutorialStep: null,
+  setTutorialStep: (step) => set({ tutorialStep: step }),
 
   counties: {},
   setCounties: (counties) => set({ counties: Object.fromEntries(counties.map((c) => [c.id, c])) }),

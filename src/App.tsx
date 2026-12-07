@@ -8,6 +8,7 @@ import { CoronationStatus, NotificationCenter, PeaceOffers, RealmHud, RealmNotic
 import { RealmMenu } from './ui/realm/RealmMenu';
 import { UnitPanel } from './ui/realm/UnitPanel';
 import { UnitTray } from './ui/realm/UnitTray';
+import { TutorialCard } from './ui/realm/Tutorial';
 import type { GameSpeed } from './ui/gameTime';
 import { useRealmStore } from './ui/state/realmStore';
 import { formatDate } from './ui/gameTime';
@@ -340,6 +341,7 @@ function App() {
 
       <RealmNotice />
       <PauseMenu />
+      <TutorialCard />
       <GameOver />
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRealmStore } from '../state/realmStore';
 import { BANNER_COLORS, MAP_FAMILIES, RIVALS_BY_SIZE, type MapSize } from './realmMaps';
+import { tutorialSeen } from './Tutorial';
 
 const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`;
 
@@ -22,6 +23,10 @@ export function RealmMenu() {
   const chosen = family.sizes.find((s) => s.size === size) ?? family.sizes[1];
   const rivals = RIVALS_BY_SIZE[size];
 
+  // A guided first reign: small Europe, three rivals, the first banner.
+  const startTutorial = () =>
+    startSetup({ mapId: 'europe-s', kingdomName: 'Your Realm', color: BANNER_COLORS[0].color, rivalCount: 3, tutorial: true });
+
   const pickSize = (next: MapSize) => {
     setSize(next);
     // A different size makes room for a different number of rivals.
@@ -38,6 +43,22 @@ export function RealmMenu() {
 
         {step === 'map' ? (
           <>
+            {/* New players are offered a guided first reign before anything else; after that it's a quiet link. */}
+            {tutorialSeen() ? null : (
+              <section className="tutorial-offer">
+                <div>
+                  <h2 className="tutorial-offer__title">New to Crowns?</h2>
+                  <p className="tutorial-offer__text">
+                    Play a guided first reign on a small map: found villages, raise an army and claim land, one step at a
+                    time.
+                  </p>
+                </div>
+                <button type="button" className="primary-button tutorial-offer__button" onClick={startTutorial}>
+                  Play the tutorial
+                </button>
+              </section>
+            )}
+
             <section className="home-screen__section">
               <h2 className="home-screen__step">Choose a map</h2>
               <div className="map-picker" role="radiogroup" aria-label="Map">
@@ -82,6 +103,11 @@ export function RealmMenu() {
             <button type="button" className="primary-button" onClick={() => setStep('realm')}>
               Next: your realm
             </button>
+            {tutorialSeen() ? (
+              <button type="button" className="home-screen__link" onClick={startTutorial}>
+                Play the tutorial again
+              </button>
+            ) : null}
           </>
         ) : (
           <>

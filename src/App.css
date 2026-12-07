@@ -2279,3 +2279,123 @@ input[type='range'] {
   background: var(--or-soft);
   color: var(--text);
 }
+
+/* ---------- tutorial ---------- */
+
+/* The offer on the start screen: the first thing a new player sees. */
+.tutorial-offer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--or);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+
+.tutorial-offer__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.tutorial-offer__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.tutorial-offer__button {
+  flex: none;
+  width: auto;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.home-screen__link {
+  display: block;
+  margin: 12px auto 0;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.home-screen__link:hover {
+  color: var(--text);
+}
+
+/* The step card, top right, under the banner. */
+.tutorial-card {
+  position: absolute;
+  z-index: 4;
+  top: 64px;
+  right: 16px;
+  width: 320px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--or);
+  border-radius: var(--radius-panel);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow);
+}
+
+.tutorial-card__count {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.tutorial-card__title {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.tutorial-card__body {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.tutorial-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tutorial-card__actions .secondary-button {
+  flex: none;
+  padding: 8px 16px;
+}
+
+.tutorial-card__skip {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tutorial-card__skip:hover {
+  color: var(--text);
+}
+
+/* What the tutorial is pointing at: a gold rule round it, nothing louder. */
+.tutorial-target {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}

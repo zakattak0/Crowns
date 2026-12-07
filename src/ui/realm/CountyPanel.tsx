@@ -43,6 +43,7 @@ import { supplyLimitFor } from '../../sim/realm/Supply';
 import { REVOLT_QUELLED_BY, revoltChance } from '../../sim/realm/Unrest';
 import { CORONATION_ENABLED, CORONATION_GOLD, CORONATION_TICKS } from '../../sim/realm/Victory';
 import { ProgressBar } from './ProgressBar';
+import { useTutorialTarget } from './Tutorial';
 import { useRealmStore, type ArmyView, type SettlerView } from '../state/realmStore';
 
 /** A countdown in ticks, read as the number of End Turns it will take. */
@@ -117,6 +118,19 @@ export function CountyPanel() {
   // Likewise the Cavalry and Catapult split: what a town was told to raise
   // must not ride along, unseen, into a village's levy.
   useEffect(() => setIronAlloc({ cavalry: 0, siege: 0 }), [selected]);
+  // What the tutorial is pointing at, if it's running — outlined in gold.
+  const point = {
+    settler: useTutorialTarget('train-settler') ? ' tutorial-target' : '',
+    found: useTutorialTarget('found-village') ? ' tutorial-target' : '',
+    levy: useTutorialTarget('summon-levy') ? ' tutorial-target' : '',
+  };
+  // A button the tutorial points at may sit below the fold of a long panel:
+  // bring it into view whenever the step or the county changes.
+  const pointing = point.settler + point.found + point.levy;
+  useEffect(() => {
+    if (!pointing) return;
+    document.querySelector('.county-panel .tutorial-target')?.scrollIntoView({ block: 'nearest' });
+  }, [pointing, selected]);
 
   if (selected === null) {
     // Nothing picked — clicking empty water is how this closes, so there is
@@ -459,7 +473,7 @@ export function CountyPanel() {
             settlersHere.length > 0 ? (
               <button
                 type="button"
-                className="order-button"
+                className={`order-button${point.found}`}
                 onClick={() => order({ order: 'found-village', playerId: PLAYER_ID, countyId: selected })}
               >
                 Found a village <span>free</span>
@@ -602,7 +616,7 @@ export function CountyPanel() {
           {view.tier ? (
             <button
               type="button"
-              className="order-button order-button--quiet"
+              className={`order-button order-button--quiet${point.settler}`}
               disabled={!settlerAffordable}
               title={
                 settlerAffordable
@@ -680,7 +694,7 @@ export function CountyPanel() {
 
               <button
                 type="button"
-                className="order-button"
+                className={`order-button${point.levy}`}
                 disabled={!canMuster}
                 onClick={() =>
                   order({
@@ -743,7 +757,7 @@ export function CountyPanel() {
           ) : settlersHere.some((s) => s.ownerId === PLAYER_ID) ? (
             <button
               type="button"
-              className="order-button"
+              className={`order-button${point.found}`}
               onClick={() => order({ order: 'found-village', playerId: PLAYER_ID, countyId: selected })}
             >
               Found a village here
