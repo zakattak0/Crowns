@@ -16,7 +16,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Dev server |
-| `npm run build` | Typecheck + production build |
+| `npm run build` | Typecheck + production build into `dist/` (static files; host anywhere — set `base` in `vite.config.ts` if served from a subpath) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` | Lint (oxlint) |
 | `npm run build-maps` | Recompile the maps and their counties |
@@ -50,8 +50,14 @@ npm run dev
    the most land when the reign's 150 months run out (see
    [Winning](#winning)).
 
+New players can take the **tutorial** from the start screen: a guided first
+reign on small Europe that asks for one thing at a time — train a settler,
+found a village, raise an army, claim land — and moves on as soon as it's
+done. It's offered prominently until it has been played or skipped once.
+
 A **debug mode** (the backtick key, or a checkbox in the pause menu) lifts fog
-of war and adds gold and iron grants to the pause menu, for testing.
+of war and adds gold and iron grants to the pause menu, for testing. It exists
+only in the dev server (`npm run dev`); production builds leave it out.
 
 ### Time
 
@@ -318,7 +324,7 @@ and are not playable.
 
 ## Not implemented
 
-Sound, a tutorial, saving and loading, naval movement (armies cross water
+Sound, saving and loading, naval movement (armies cross water
 only at straits), and alliances or trade between crowns.
 
 ## Credits

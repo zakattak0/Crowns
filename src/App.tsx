@@ -43,11 +43,13 @@ function PauseMenu() {
           <button type="button" className="primary-button" onClick={() => setMenuOpen(false)}>
             Resume
           </button>
-          <label className="debug-toggle">
-            <input type="checkbox" checked={debugMode} onChange={(event) => setDebugMode(event.target.checked)} />
-            Debug mode: see the whole map with fog off (or press `)
-          </label>
-          {debugMode ? (
+          {import.meta.env.DEV ? (
+            <label className="debug-toggle">
+              <input type="checkbox" checked={debugMode} onChange={(event) => setDebugMode(event.target.checked)} />
+              Debug mode: see the whole map with fog off (or press `)
+            </label>
+          ) : null}
+          {debugMode && import.meta.env.DEV ? (
             <div className="debug-grants">
               <span className="debug-grants__label">Grant resources (click as often as you like)</span>
               <div className="debug-grants__row">
@@ -276,7 +278,8 @@ function App() {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isTyping(event.target)) return;
       const store = useRealmStore.getState();
-      if (event.key === '`') {
+      // Debug mode is a developer's tool: not in a build shipped to players.
+      if (event.key === '`' && import.meta.env.DEV) {
         store.setDebugMode(!store.debugMode);
         return;
       }

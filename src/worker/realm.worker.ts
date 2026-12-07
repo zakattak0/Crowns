@@ -7,7 +7,7 @@ let simulation: RealmSimulation | undefined;
 
 /** Fetches a compiled map's counties inside the worker, off the main thread. */
 async function loadCountyMap(mapId: string): Promise<CountyMap> {
-  const base = `/maps/${mapId}`;
+  const base = `${import.meta.env.BASE_URL}maps/${mapId}`;
   const manifest = await fetch(`${base}/manifest.json`).then((r) => r.json());
   const buffer: ArrayBuffer = await fetch(`${base}/counties.bin`).then((r) => r.arrayBuffer());
   const ids = new Uint16Array(buffer);

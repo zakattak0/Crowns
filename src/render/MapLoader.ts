@@ -40,7 +40,7 @@ export interface CompiledMap {
 
 /** Fetches a map compiled by `npm run build-maps` from /public/maps/<id>/. */
 export async function loadCompiledMap(mapId: string): Promise<CompiledMap> {
-  const base = `/maps/${mapId}`;
+  const base = `${import.meta.env.BASE_URL}maps/${mapId}`;
   const [manifest, terrainBuffer, mipBuffer] = await Promise.all([
     fetch(`${base}/manifest.json`).then((r) => r.json() as Promise<MapManifest>),
     fetch(`${base}/map.bin`).then((r) => r.arrayBuffer()),
