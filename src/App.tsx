@@ -118,6 +118,12 @@ function rankStandings(standings: Standing[], winnerId: number): Standing[] {
 
 const whole = (n: number) => Math.round(n).toLocaleString();
 
+/** The settlements that grew past a village, in words — "2 towns, 1 city" — or empty if none did. */
+function grownSettlements(row: Pick<Standing, 'towns' | 'cities'>): string {
+  const count = (n: number, one: string, many: string) => (n > 0 ? `${n} ${n === 1 ? one : many}` : '');
+  return [count(row.towns, 'town', 'towns'), count(row.cities, 'city', 'cities')].filter(Boolean).join(', ');
+}
+
 /**
  * The end of the reign: who won, how, and with what — then every crown's
  * record side by side. The results can be tucked away to look over the
@@ -166,9 +172,12 @@ function GameOver() {
           <p className="results__summary">
             {winnerName} held {whole(winner.counties)} counties
             {openLand > 0 ? ` (${Math.round((winner.counties / openLand) * 100)}% of the land)` : ''},{' '}
-            {settlements(winner)} settlements of which {winner.cities} {winner.cities === 1 ? 'was a city' : 'were cities'},{' '}
-            {whole(winner.population)} people and {whole(winner.menInField)} men under arms. Over the reign it took{' '}
-            {whole(winner.conquered)} counties from other crowns and killed {whole(winner.menKilled)} of their men.
+            {settlements(winner)} {settlements(winner) === 1 ? 'settlement' : 'settlements'}
+            {grownSettlements(winner) ? ` (${grownSettlements(winner)})` : ''}, {whole(winner.population)} people and{' '}
+            {whole(winner.menInField)} men under arms.{' '}
+            {winner.conquered > 0 || winner.menKilled > 0
+              ? `Over the reign it took ${whole(winner.conquered)} ${winner.conquered === 1 ? 'county' : 'counties'} from other crowns and killed ${whole(winner.menKilled)} of their men.`
+              : 'It won without fighting another crown.'}
           </p>
         ) : null}
 
@@ -178,8 +187,8 @@ function GameOver() {
               <tr>
                 <th />
                 <th className="results__name">Crown</th>
-                <th title="Counties held at the end, and the most ever held at once">Counties</th>
-                <th title="Villages, towns and cities">Settlements</th>
+                <th title="Counties held at the end, and the most ever held at once if that was more">Counties</th>
+                <th title="Settlements of every size, and how many of them grew into towns and cities">Settlements</th>
                 <th>People</th>
                 <th title="Men under arms at the end">Men</th>
                 <th>Wonders</th>
@@ -202,14 +211,13 @@ function GameOver() {
                   </td>
                   <td>
                     {whole(row.counties)}
-                    <span className="results__aside"> / {whole(row.peakCounties)}</span>
+                    {row.peakCounties > row.counties ? (
+                      <span className="results__aside"> (peak {whole(row.peakCounties)})</span>
+                    ) : null}
                   </td>
                   <td>
                     {settlements(row)}
-                    <span className="results__aside">
-                      {' '}
-                      {row.villages}·{row.towns}·{row.cities}
-                    </span>
+                    {grownSettlements(row) ? <span className="results__aside"> ({grownSettlements(row)})</span> : null}
                   </td>
                   <td>{whole(row.population)}</td>
                   <td>{whole(row.menInField)}</td>
