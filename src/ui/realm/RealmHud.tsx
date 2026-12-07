@@ -3,6 +3,7 @@ import { STAT_ICON } from '../art';
 import { formatDate, GAME_SPEEDS, TICKS_PER_MONTH, type GameSpeed } from '../gameTime';
 import { ADMIN_FREE_COUNTIES, administrationEfficiency } from '../../sim/realm/RealmEconomy';
 import { useRealmStore } from '../state/realmStore';
+import { REIGN_TICKS } from '../../sim/realm/Victory';
 
 /**
  * One figure in the top bar. Hovering (or, for touch/keyboard, focusing)
@@ -183,10 +184,17 @@ export function TimeControls() {
   const speed = useRealmStore((s) => s.speed);
   const setSpeed = useRealmStore((s) => s.setSpeed);
   const gameOver = useRealmStore((s) => s.gameOver);
+  const monthsLeft = Math.max(0, Math.ceil((REIGN_TICKS - tick) / TICKS_PER_MONTH));
 
   return (
     <div className="time-controls">
       <span className="time-controls__date">{formatDate(tick)}</span>
+      <span
+        className={`time-controls__left${monthsLeft <= 12 ? ' time-controls__left--near' : ''}`}
+        title="When the reign runs out, the crown holding the most land wins."
+      >
+        {monthsLeft > 0 ? `${monthsLeft} month${monthsLeft === 1 ? '' : 's'} left in the reign` : 'The reign is over'}
+      </span>
       <div className="time-controls__row" role="group" aria-label="Game speed">
         <button
           type="button"

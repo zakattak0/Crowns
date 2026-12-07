@@ -376,7 +376,7 @@ export const StandingSchema = z.object({
 export const RealmGameOverSchema = z.object({
   type: z.literal('game-over'),
   winnerId: z.number(),
-  reason: z.enum(['domination', 'elimination', 'coronation']),
+  reason: z.enum(['domination', 'elimination', 'coronation', 'reign']),
   /** Every crown's final standing, the fallen included. */
   standings: z.array(StandingSchema).default([]),
   /** The tick the reign ended on. */

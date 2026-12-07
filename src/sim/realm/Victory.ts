@@ -1,10 +1,28 @@
 import { TICKS_PER_TURN } from './Turns';
 
 /** The ways a reign can end in triumph. */
-export type VictoryReason = 'domination' | 'elimination' | 'coronation';
+export type VictoryReason = 'domination' | 'elimination' | 'coronation' | 'reign';
 
 /** Share of the map's open (non-mountain) counties a crown must hold to win outright. */
 export const DOMINATION_SHARE = 0.3;
+
+/**
+ * How long a reign lasts: 150 months, about 37 minutes at 1×. When it runs
+ * out, the crown holding the most land wins — so every game ends, and the
+ * last years are a race for counties rather than a slow fade.
+ */
+export const REIGN_TICKS = 150 * TICKS_PER_TURN;
+
+/** Months left at which every crown is warned the reign is ending, and who leads. */
+export const REIGN_WARNINGS_MONTHS = [24, 12, 3];
+
+/**
+ * Who wins when the reign runs out: most counties, then most people, then
+ * most men under arms — never a tie on a real map.
+ */
+export function reignLeader<T extends { id: number; counties: number; population: number; men: number }>(crowns: T[]): T | undefined {
+  return [...crowns].sort((a, b) => b.counties - a.counties || b.population - a.population || b.men - a.men)[0];
+}
 
 /**
  * Whether the Coronation win is in play at all. Off for now: nobody may

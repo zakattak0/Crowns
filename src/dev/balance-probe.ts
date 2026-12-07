@@ -66,6 +66,7 @@ const METRICS: Array<[key: string, label: string]> = [
   ['coronationWins', 'Games won by coronation'],
   ['dominationWins', 'Games won by domination'],
   ['lastStandingWins', 'Games won as the last crown standing'],
+  ['reignWins', 'Games won by holding the most land when the reign ran out'],
   ['undecided', 'Games nobody had won by the last month'],
   ['winnerSeat', 'Seat that won (1 is the player\'s seat; averaged, so read the per-game lines)'],
 ];
@@ -193,6 +194,7 @@ function playGame(seed: number, ticks: number): Metrics {
     coronationWins: outcome?.reason === 'coronation' ? 1 : 0,
     dominationWins: outcome?.reason === 'domination' ? 1 : 0,
     lastStandingWins: outcome?.reason === 'elimination' ? 1 : 0,
+    reignWins: outcome?.reason === 'reign' ? 1 : 0,
     undecided: outcome ? 0 : 1,
     winnerSeat: outcome?.winner ?? NaN,
     // Past a game's end there is nothing to report: NaN, left out of the mean.

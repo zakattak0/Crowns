@@ -46,7 +46,8 @@ npm run dev
    Marching into unclaimed open land claims it.
 6. **Make war.** You cannot march into another crown's land until you declare
    war on them, from the panel of any county they hold.
-7. **Win.** Hold 30% of the map's open land, or outlast every rival (see
+7. **Win.** Hold 30% of the map's open land, outlast every rival, or hold
+   the most land when the reign's 150 months run out (see
    [Winning](#winning)).
 
 A **debug mode** (the backtick key, or a checkbox in the pause menu) lifts fog
@@ -247,6 +248,10 @@ A treaty holds for 50 months.
 
 - **Domination:** hold 30% of the map's open (non-mountain) counties.
 - **Last crown standing.**
+- **The end of the reign:** a reign lasts 150 months (about 37 minutes at
+  1×). When it runs out, the crown holding the most land wins. The months
+  left are shown under the date, and every crown is warned at two years,
+  one year and three months, with who leads.
 
 A third win, the **Coronation** (hold a City for 40 months while every other
 crown is told and turns on you; only one in the world at a time), is built

@@ -97,6 +97,7 @@ const VICTORY_TEXT: Record<VictoryReason, string> = {
   domination: 'holding the greater part of the land',
   elimination: 'outlasting every rival',
   coronation: 'being crowned sovereign of the land',
+  reign: 'holding the most land when the reign ran out',
 };
 
 /** The order the table runs in: the winner, then the rest by land held, then the fallen, latest first. */

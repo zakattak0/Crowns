@@ -4,7 +4,7 @@ import type { RealmUpdate } from './RealmUpdate';
 import { RealmSimulation } from './RealmSimulation';
 import { SettlementTier } from './Realm';
 import { TICKS_PER_TURN } from './Turns';
-import { CORONATION_ENABLED, CORONATION_GOLD, CORONATION_RETRY_TICKS, CORONATION_TICKS } from './Victory';
+import { CORONATION_ENABLED, CORONATION_GOLD, CORONATION_RETRY_TICKS, CORONATION_TICKS, REIGN_TICKS, reignLeader } from './Victory';
 
 /** A chain 0…9: Aldoria at 0, Baronia at 9, open land between. */
 function world(): RealmSimulation {
@@ -167,5 +167,38 @@ describe.skipIf(!CORONATION_ENABLED)('a rival crown with a City', () => {
 
     for (let i = 0; i < 2 * TICKS_PER_TURN; i++) sim.step();
     expect(sim.coronationSeatOf(2)).toBe(3);
+  });
+});
+
+describe('the end of the reign', () => {
+  it('goes to the crown holding the most land when the months run out', () => {
+    const sim = world();
+    sim.state.setOwner(8, 2); // Baronia: 2 counties to Aldoria's 1, short of dominating
+    let over;
+    for (let i = 0; i < REIGN_TICKS + 2 && !over; i++) over = sim.step().find((u) => u.type === 'game-over');
+    expect(over).toMatchObject({ type: 'game-over', winnerId: 2, reason: 'reign' });
+    if (over?.type === 'game-over') expect(over.tick).toBe(REIGN_TICKS);
+  });
+
+  it('warns every crown as the end nears, naming who leads', () => {
+    const sim = world();
+    sim.state.setOwner(8, 2);
+    const warnings: string[] = [];
+    for (let i = 0; i < REIGN_TICKS; i++) {
+      for (const u of sim.step()) if (u.type === 'notice' && u.playerId === 1 && u.message.startsWith('The reign ends')) warnings.push(u.message);
+    }
+    expect(warnings).toHaveLength(3);
+    expect(warnings[0]).toContain('2 years');
+    expect(warnings.every((w) => w.includes('Baronia'))).toBe(true);
+  });
+
+  it('breaks a tie on land by people, then by men under arms', () => {
+    expect(
+      reignLeader([
+        { id: 1, counties: 10, population: 500, men: 0 },
+        { id: 2, counties: 10, population: 900, men: 0 },
+        { id: 3, counties: 9, population: 9000, men: 900 },
+      ])?.id,
+    ).toBe(2);
   });
 });

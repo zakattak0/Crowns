@@ -51,6 +51,9 @@ import {
   CORONATION_OPEN_WAR,
   CORONATION_TICKS,
   DOMINATION_SHARE,
+  REIGN_TICKS,
+  REIGN_WARNINGS_MONTHS,
+  reignLeader,
   type VictoryReason,
 } from './Victory';
 import {
@@ -1770,6 +1773,7 @@ export class RealmSimulation {
     if (this.tick % TICKS_PER_TURN === 0) {
       this.recoverAtTurnEnd();
       this.stirUnrest(updates);
+      this.warnOfReignsEnd(updates);
       for (const kingdom of this.state.kingdoms.values()) {
         const record = this.chronicleOf(kingdom.id);
         record.peakCounties = Math.max(record.peakCounties, kingdom.countyCount);
@@ -2242,7 +2246,41 @@ export class RealmSimulation {
 
     const standing = [...this.state.kingdoms.values()].filter((k) => k.countyCount > 0);
     if (standing.length === 1) return { winnerId: standing[0].id, reason: 'elimination' };
+
+    if (this.tick >= REIGN_TICKS) {
+      const leader = this.reignLeader(standing);
+      if (leader !== undefined) return { winnerId: leader, reason: 'reign' };
+    }
     return undefined;
+  }
+
+  /** The crown that would win if the reign ended now — see `reignLeader`. */
+  private reignLeader(crowns: Kingdom[]): PlayerId | undefined {
+    return reignLeader(
+      crowns.map((kingdom) => ({
+        id: kingdom.id,
+        counties: kingdom.countyCount,
+        population: this.state.populationOf(kingdom.id),
+        men: this.armies.of(kingdom.id).reduce((sum, army) => sum + army.men, 0),
+      })),
+    )?.id;
+  }
+
+  /** Once a month: tells every crown, as the reign nears its end, how long is left and who leads. */
+  private warnOfReignsEnd(updates: RealmUpdate[]): void {
+    const monthsLeft = Math.round((REIGN_TICKS - this.tick) / TICKS_PER_TURN);
+    if (!REIGN_WARNINGS_MONTHS.includes(monthsLeft)) return;
+    const standing = [...this.state.kingdoms.values()].filter((k) => k.countyCount > 0);
+    const leaderId = this.reignLeader(standing);
+    const leader = leaderId === undefined ? undefined : this.state.kingdoms.get(leaderId);
+    if (!leader) return;
+    const when = monthsLeft >= 12 ? `${monthsLeft / 12} year${monthsLeft === 12 ? '' : 's'}` : `${monthsLeft} months`;
+    this.tellEveryone(
+      leader.id,
+      updates,
+      `The reign ends in ${when}. You hold the most land, ${leader.countyCount} counties: keep the lead and the realm is yours.`,
+      `The reign ends in ${when}. ${leader.name} holds the most land, ${leader.countyCount} counties: overtake them, or they win.`,
+    );
   }
 }
 

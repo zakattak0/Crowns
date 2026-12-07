@@ -627,6 +627,19 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
+.time-controls__left {
+  margin-top: -2px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* The last year: the countdown is now the thing to watch. */
+.time-controls__left--near {
+  color: var(--or-text);
+}
+
 .time-controls__row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
