@@ -7,7 +7,9 @@ import type { GeoBBox } from './rasterize.js';
  * polygons carry no elevation, so this is a small, hand-placed bias added to
  * the noise before thresholding — not real relief data, but enough that the
  * famous ranges reliably come out mountainous rather than by coincidence.
- * Radius and strength are both in degrees / elevation units.
+ * Radius and strength are both in degrees / elevation units. A negative
+ * strength pulls ground *down* instead — a great river plain the noise
+ * mustn't raise.
  */
 interface MountainRange {
   name: string;
@@ -19,13 +21,24 @@ interface MountainRange {
 
 const MOUNTAIN_RANGES: MountainRange[] = [
   // The Alps proper, as a barrier between Italy and the rest of the
-  // continent — split into a western (French/Swiss) and eastern
-  // (Austrian/Slovenian) bump rather than one circle, since a single
-  // Gaussian can't really cover the real range's long curved arc. Keep
-  // `{ lon: 9.5, lat: 46.3 }` exactly as it is — generate-terrain.test.ts
-  // pins a test to those coordinates.
-  { name: 'Alps (west)', lon: 9.5, lat: 46.3, radius: 3.4, strength: 1.1 },
-  { name: 'Alps (east)', lon: 13.8, lat: 47.2, radius: 2.1, strength: 0.9 },
+  // continent — a chain of tight bumps along the real arc, from the
+  // Maritime Alps above Nice round through Mont Blanc, the Swiss and
+  // Austrian Alps to the eastern Alps. A single circle wide enough to span
+  // them (the old radius-3.4 "Alps (west)") reached all the way down to
+  // 43°N and buried the Po Valley under mountains. Keep a bump at
+  // `{ lon: 9.5, lat: 46.3 }` — generate-terrain.test.ts pins a test there.
+  { name: 'Alps (maritime)', lon: 7.1, lat: 44.4, radius: 0.7, strength: 0.9 },
+  { name: 'Alps (Mont Blanc)', lon: 7.0, lat: 45.8, radius: 0.8, strength: 1.4 },
+  { name: 'Alps (Valais)', lon: 7.6, lat: 46.2, radius: 0.75, strength: 1.4 },
+  { name: 'Alps (central)', lon: 9.5, lat: 46.3, radius: 0.8, strength: 1.4 },
+  { name: 'Alps (Tyrol)', lon: 11.2, lat: 46.9, radius: 0.9, strength: 1.3 },
+  { name: 'Alps (Hohe Tauern)', lon: 12.9, lat: 47.1, radius: 0.85, strength: 1.25 },
+  { name: 'Alps (east)', lon: 14.6, lat: 47.3, radius: 0.85, strength: 1.05 },
+  // A lowland pull: the Po Valley is one of the flattest, most farmed
+  // plains in Europe, and noise alone shouldn't be able to pile a mountain
+  // on it between the Alps and the Apennines.
+  { name: 'Po Valley (west, Piedmont-Lombardy)', lon: 8.7, lat: 45.35, radius: 1.0, strength: -1.0 },
+  { name: 'Po Valley (east, Lombardy-Veneto)', lon: 11.1, lat: 45.35, radius: 1.1, strength: -0.85 },
   { name: 'Pyrenees', lon: 0.5, lat: 42.7, radius: 1.9, strength: 1.0 },
   { name: 'Carpathians', lon: 24, lat: 47.3, radius: 3.8, strength: 0.85 },
   // The Apennines run the length of Italy, but as a narrow spine, not a
@@ -57,6 +70,17 @@ const MOUNTAIN_RANGES: MountainRange[] = [
   { name: 'Rocky Mountains (central)', lon: -108.5, lat: 40, radius: 2.4, strength: 0.85 },
   { name: 'Rocky Mountains (south)', lon: -106, lat: 35.5, radius: 1.8, strength: 0.7 },
   { name: 'Sierra Nevada / Cascades', lon: -120.5, lat: 42, radius: 2.2, strength: 0.75 },
+  // The rest of North America's relief, for the United States map: the
+  // Appalachians as three bumps down their long diagonal, the northern
+  // Rockies across Montana and Wyoming, and the Sierra Nevada and Cascades
+  // split apart along their real line.
+  { name: 'Appalachians (north)', lon: -75, lat: 43.3, radius: 1.3, strength: 0.6 },
+  { name: 'Appalachians (central)', lon: -79.3, lat: 39, radius: 1.3, strength: 0.65 },
+  { name: 'Appalachians (south)', lon: -83, lat: 35.7, radius: 1.2, strength: 0.7 },
+  { name: 'Ozarks', lon: -92.6, lat: 36.2, radius: 1.1, strength: 0.35 },
+  { name: 'Rocky Mountains (Montana-Wyoming)', lon: -111, lat: 45, radius: 2.2, strength: 0.85 },
+  { name: 'Sierra Nevada', lon: -118.9, lat: 37.4, radius: 1.2, strength: 0.75 },
+  { name: 'Cascades', lon: -121.6, lat: 46.5, radius: 1.3, strength: 0.7 },
   { name: 'Andes (north)', lon: -76, lat: 2, radius: 2, strength: 0.9 },
   { name: 'Andes (central)', lon: -69.5, lat: -18, radius: 2.4, strength: 1.0 },
   { name: 'Andes (south)', lon: -71, lat: -40, radius: 2.2, strength: 0.85 },
@@ -69,6 +93,17 @@ const MOUNTAIN_RANGES: MountainRange[] = [
   { name: 'Karakoram / Hindu Kush', lon: 72, lat: 36, radius: 2, strength: 0.9 },
   { name: 'Zagros Mountains', lon: 47.5, lat: 33, radius: 2.4, strength: 0.7 },
   { name: 'Japanese Alps', lon: 137.8, lat: 36.2, radius: 1.3, strength: 0.8 },
+  // The rest of Japan's spine, and its plains pulled low so the rice
+  // country isn't buried: Kanto round Edo, Nobi round Nagoya, and the Kinai
+  // round Osaka and Kyoto.
+  { name: 'Ou Mountains', lon: 140.9, lat: 39.4, radius: 1.1, strength: 0.6 },
+  { name: 'Hokkaido (Daisetsu)', lon: 142.8, lat: 43.6, radius: 0.9, strength: 0.7 },
+  { name: 'Chugoku Mountains', lon: 133.0, lat: 35.0, radius: 0.9, strength: 0.45 },
+  { name: 'Shikoku Mountains', lon: 133.4, lat: 33.75, radius: 0.6, strength: 0.55 },
+  { name: 'Kyushu Mountains', lon: 131.2, lat: 32.6, radius: 0.7, strength: 0.55 },
+  { name: 'Kanto Plain', lon: 139.7, lat: 36.0, radius: 0.9, strength: -0.9 },
+  { name: 'Nobi Plain', lon: 136.8, lat: 35.25, radius: 0.5, strength: -0.8 },
+  { name: 'Kinai', lon: 135.6, lat: 34.7, radius: 0.5, strength: -0.7 },
   { name: 'Great Dividing Range (north)', lon: 145.5, lat: -17, radius: 2, strength: 0.6 },
   { name: 'Great Dividing Range (south)', lon: 148.5, lat: -36, radius: 2.2, strength: 0.65 },
   { name: 'Southern Alps (NZ)', lon: 170.5, lat: -43.5, radius: 1.6, strength: 0.9 },

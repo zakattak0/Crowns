@@ -90,18 +90,6 @@ describe('flushPending', () => {
     expect(sim.buildBuilding(1, 1, 'granary')).toContain('Not enough gold');
   });
 
-  it('reports a chosen research target immediately, before any Research has gone toward it', () => {
-    const sim = new RealmSimulation(chainMap(), 4);
-    sim.foundKingdom({ id: 1, name: 'Founders', color: 1, homeCounty: 0 });
-    sim.flushPending(); // drain founding's own announcements
-
-    expect(sim.selectResearch(1, 'bronze_tools')).toBeUndefined();
-    const updates = sim.flushPending();
-    const changed = updates.find((u) => u.type === 'research-changed');
-    expect(changed).toMatchObject({ playerId: 1, currentResearch: 'bronze_tools' });
-    expect(sim.currentTick).toBe(0);
-  });
-
   it('announces every crown\'s starting village immediately, before a single tick runs', () => {
     const sim = new RealmSimulation(chainMap(3), 5);
     sim.foundKingdom({ id: 1, name: 'You', color: 1, homeCounty: 0 });

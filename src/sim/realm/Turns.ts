@@ -12,3 +12,13 @@
  * depend on each other.
  */
 export const TICKS_PER_TURN = 36;
+
+/**
+ * Rounds a duration to whole turns (at least one). Orders are only ever
+ * given between turns, so anything sized in whole turns finishes exactly as
+ * a turn ends — "3 turns" on its bar means three presses of End Turn, never
+ * two and a half.
+ */
+export function wholeTurns(ticks: number): number {
+  return Math.max(1, Math.round(ticks / TICKS_PER_TURN)) * TICKS_PER_TURN;
+}

@@ -1,0 +1,4649 @@
+{
+  "id": "usa-m",
+  "displayName": "United States (Normal)",
+  "description": "The lower 48 states, coast to coast. Canada and Mexico frame the board but cannot be entered.",
+  "format": "wcg-map-v2",
+  "width": 610,
+  "height": 275,
+  "bbox": {
+    "minLon": -126,
+    "maxLon": -65,
+    "minLat": 23,
+    "maxLat": 50.5
+  },
+  "projection": "equirectangular",
+  "totalTileCount": 167750,
+  "landTileCount": 109450,
+  "terrainCounts": {
+    "plains": 73331,
+    "highland": 26268,
+    "mountain": 9851
+  },
+  "mip": {
+    "scale": 4,
+    "width": 153,
+    "height": 69
+  },
+  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector; county names from GeoNames.org (CC BY 4.0)",
+  "countryNames": [
+    "Canada",
+    "Cuba",
+    "Mexico",
+    "The Bahamas",
+    "United States of America"
+  ],
+  "counties": [
+    {
+      "id": 0,
+      "name": "Prentiss",
+      "seatTile": 115041,
+      "tileCount": 274,
+      "neighbours": [
+        121,
+        123,
+        146,
+        245,
+        246
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 1,
+      "name": "Darrington",
+      "seatTile": 13462,
+      "tileCount": 262,
+      "neighbours": [
+        138,
+        149,
+        271
+      ],
+      "coastal": true,
+      "seaLinks": [
+        83,
+        129
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 2,
+      "name": "Enfield",
+      "seatTile": 32908,
+      "tileCount": 235,
+      "neighbours": [
+        126,
+        176,
+        267
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 3,
+      "name": "Corona de Tucson",
+      "seatTile": 113001,
+      "tileCount": 298,
+      "neighbours": [
+        92,
+        155,
+        164,
+        188
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 4,
+      "name": "Towner",
+      "seatTile": 14895,
+      "tileCount": 347,
+      "neighbours": [
+        93,
+        161,
+        195,
+        204
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 5,
+      "name": "Lewiston",
+      "seatTile": 34576,
+      "tileCount": 280,
+      "neighbours": [
+        118,
+        212
+      ],
+      "coastal": true,
+      "seaLinks": [
+        106
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 6,
+      "name": "Los Banos",
+      "seatTile": 83620,
+      "tileCount": 356,
+      "neighbours": [
+        77,
+        110,
+        159,
+        194
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 7,
+      "name": "Saint Pauls",
+      "seatTile": 96241,
+      "tileCount": 325,
+      "neighbours": [
+        82,
+        144,
+        180,
+        235,
+        236
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 8,
+      "name": "Victor",
+      "seatTile": 42236,
+      "tileCount": 335,
+      "neighbours": [
+        87,
+        136,
+        166,
+        181,
+        253,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 9,
+      "name": "Sayre",
+      "seatTile": 92982,
+      "tileCount": 375,
+      "neighbours": [
+        80,
+        145,
+        168,
+        170,
+        211,
+        229
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 10,
+      "name": "Traer",
+      "seatTile": 50963,
+      "tileCount": 363,
+      "neighbours": [
+        86,
+        139,
+        147,
+        150,
+        221,
+        239
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 11,
+      "name": "Weston",
+      "seatTile": 149900,
+      "tileCount": 202,
+      "neighbours": [
+        137,
+        191
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 12,
+      "name": "Falfurrias",
+      "seatTile": 143627,
+      "tileCount": 319,
+      "neighbours": [
+        96,
+        242
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 13,
+      "name": "Apalachin",
+      "seatTile": 51128,
+      "tileCount": 353,
+      "neighbours": [
+        59,
+        102,
+        143,
+        148,
+        192,
+        203,
+        250
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 14,
+      "name": "Knottsville",
+      "seatTile": 78471,
+      "tileCount": 374,
+      "neighbours": [
+        98,
+        113,
+        125,
+        186,
+        198,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 15,
+      "name": "Oshkosh",
+      "seatTile": 53914,
+      "tileCount": 319,
+      "neighbours": [
+        84,
+        115,
+        154,
+        185,
+        193,
+        224,
+        264
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 16,
+      "name": "Pioche",
+      "seatTile": 76975,
+      "tileCount": 357,
+      "neighbours": [
+        109,
+        152,
+        156,
+        157,
+        200,
+        220
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 17,
+      "name": "Hines",
+      "seatTile": 44604,
+      "tileCount": 335,
+      "neighbours": [
+        116,
+        140,
+        141,
+        151,
+        160,
+        265
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 18,
+      "name": "Mountain Village",
+      "seatTile": 77036,
+      "tileCount": 378,
+      "neighbours": [
+        85,
+        100,
+        127,
+        165,
+        223,
+        237,
+        249
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 19,
+      "name": "Van Horn",
+      "seatTile": 118557,
+      "tileCount": 299,
+      "neighbours": [
+        111,
+        133,
+        169,
+        174,
+        207
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 20,
+      "name": "Chisholm",
+      "seatTile": 16798,
+      "tileCount": 261,
+      "neighbours": [
+        95,
+        153,
+        205,
+        209,
+        268
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 21,
+      "name": "Glasgow",
+      "seatTile": 13607,
+      "tileCount": 315,
+      "neighbours": [
+        89,
+        99,
+        124,
+        219
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 22,
+      "name": "Riddle",
+      "seatTile": 46383,
+      "tileCount": 308,
+      "neighbours": [
+        107,
+        214,
+        241,
+        256
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 23,
+      "name": "Unionville",
+      "seatTile": 116935,
+      "tileCount": 343,
+      "neighbours": [
+        70,
+        104,
+        132,
+        162,
+        178,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 24,
+      "name": "Charleston",
+      "seatTile": 93039,
+      "tileCount": 354,
+      "neighbours": [
+        117,
+        120,
+        189,
+        197,
+        234,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 25,
+      "name": "New Haven",
+      "seatTile": 69980,
+      "tileCount": 334,
+      "neighbours": [
+        79,
+        103,
+        173,
+        184,
+        228,
+        247
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 26,
+      "name": "Kalispell",
+      "seatTile": 13531,
+      "tileCount": 309,
+      "neighbours": [
+        122,
+        142,
+        158,
+        201
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 27,
+      "name": "Geneva",
+      "seatTile": 60673,
+      "tileCount": 340,
+      "neighbours": [
+        94,
+        119,
+        163,
+        167,
+        230,
+        262
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 28,
+      "name": "Oasis",
+      "seatTile": 103799,
+      "tileCount": 357,
+      "neighbours": [
+        92,
+        114,
+        196
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 29,
+      "name": "Crandon",
+      "seatTile": 30875,
+      "tileCount": 233,
+      "neighbours": [
+        97,
+        172,
+        225,
+        252,
+        260
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 30,
+      "name": "Buffalo",
+      "seatTile": 39842,
+      "tileCount": 303,
+      "neighbours": [
+        128,
+        171,
+        187,
+        231,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 31,
+      "name": "Pelham",
+      "seatTile": 49946,
+      "tileCount": 271,
+      "neighbours": [
+        102,
+        177,
+        182,
+        210,
+        250
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 32,
+      "name": "Shepherd",
+      "seatTile": 122312,
+      "tileCount": 302,
+      "neighbours": [
+        91,
+        117,
+        135,
+        190,
+        216
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 33,
+      "name": "Pipestone",
+      "seatTile": 39337,
+      "tileCount": 344,
+      "neighbours": [
+        86,
+        119,
+        139,
+        218,
+        232,
+        240
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 34,
+      "name": "Ballinger",
+      "seatTile": 114941,
+      "tileCount": 352,
+      "neighbours": [
+        80,
+        133,
+        145,
+        206,
+        208,
+        244
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 35,
+      "name": "Luxora",
+      "seatTile": 90030,
+      "tileCount": 361,
+      "neighbours": [
+        120,
+        146,
+        198,
+        215,
+        257
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 36,
+      "name": "Woodbridge",
+      "seatTile": 72467,
+      "tileCount": 315,
+      "neighbours": [
+        66,
+        112,
+        143,
+        144,
+        203,
+        266
+      ],
+      "coastal": true,
+      "seaLinks": [
+        179
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 37,
+      "name": "Tucumcari",
+      "seatTile": 94160,
+      "tileCount": 332,
+      "neighbours": [
+        88,
+        111,
+        170,
+        199,
+        213,
+        217
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 38,
+      "name": "Granger",
+      "seatTile": 53469,
+      "tileCount": 276,
+      "neighbours": [
+        113,
+        118,
+        131,
+        238,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 39,
+      "name": "Chester",
+      "seatTile": 61048,
+      "tileCount": 378,
+      "neighbours": [
+        72,
+        107,
+        110,
+        116,
+        151,
+        194,
+        241
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 40,
+      "name": "West Pasco",
+      "seatTile": 25078,
+      "tileCount": 333,
+      "neighbours": [
+        62,
+        138,
+        140,
+        149,
+        160,
+        233,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 41,
+      "name": "Sun Prairie",
+      "seatTile": 16615,
+      "tileCount": 350,
+      "neighbours": [
+        124,
+        142,
+        158,
+        166,
+        183
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 42,
+      "name": "Truth or Consequences",
+      "seatTile": 105717,
+      "tileCount": 365,
+      "neighbours": [
+        111,
+        155,
+        169,
+        175,
+        188,
+        199
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 43,
+      "name": "West Marion",
+      "seatTile": 91330,
+      "tileCount": 273,
+      "neighbours": [
+        82,
+        173,
+        180,
+        222,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 44,
+      "name": "Beach",
+      "seatTile": 22791,
+      "tileCount": 369,
+      "neighbours": [
+        89,
+        93,
+        99,
+        171,
+        204,
+        251
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 45,
+      "name": "Springville",
+      "seatTile": 102265,
+      "tileCount": 336,
+      "neighbours": [
+        101,
+        104,
+        121,
+        125,
+        178,
+        257,
+        261
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 46,
+      "name": "Jackpot",
+      "seatTile": 51354,
+      "tileCount": 355,
+      "neighbours": [
+        109,
+        134,
+        136,
+        141,
+        227,
+        253
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 47,
+      "name": "Williamson",
+      "seatTile": 97122,
+      "tileCount": 326,
+      "neighbours": [
+        92,
+        114,
+        157,
+        164,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 48,
+      "name": "Lincoln",
+      "seatTile": 62585,
+      "tileCount": 379,
+      "neighbours": [
+        98,
+        113,
+        131,
+        147,
+        215,
+        221
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 49,
+      "name": "Jefferson City",
+      "seatTile": 72927,
+      "tileCount": 340,
+      "neighbours": [
+        120,
+        147,
+        189,
+        215,
+        239,
+        248
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 50,
+      "name": "Warren",
+      "seatTile": 14323,
+      "tileCount": 302,
+      "neighbours": [
+        95,
+        105,
+        161,
+        209,
+        240
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 51,
+      "name": "Fowler",
+      "seatTile": 74637,
+      "tileCount": 331,
+      "neighbours": [
+        88,
+        115,
+        193,
+        213,
+        226,
+        237
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 52,
+      "name": "Saranac Lake",
+      "seatTile": 37119,
+      "tileCount": 228,
+      "neighbours": [
+        192,
+        210,
+        250
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 53,
+      "name": "Providence Village",
+      "seatTile": 105210,
+      "tileCount": 338,
+      "neighbours": [
+        117,
+        145,
+        168,
+        190,
+        197,
+        208
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 54,
+      "name": "Lovelock",
+      "seatTile": 64740,
+      "tileCount": 377,
+      "neighbours": [
+        110,
+        134,
+        151,
+        152,
+        200,
+        265,
+        272
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 55,
+      "name": "Tionesta",
+      "seatTile": 54146,
+      "tileCount": 305,
+      "neighbours": [
+        112,
+        143,
+        148,
+        184
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 56,
+      "name": "Kennebec",
+      "seatTile": 38691,
+      "tileCount": 355,
+      "neighbours": [
+        108,
+        154,
+        185,
+        195,
+        232,
+        262
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 57,
+      "name": "Rock Springs",
+      "seatTile": 55683,
+      "tileCount": 319,
+      "neighbours": [
+        127,
+        128,
+        181,
+        187,
+        249
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 58,
+      "name": "McCall",
+      "seatTile": 31825,
+      "tileCount": 369,
+      "neighbours": [
+        87,
+        140,
+        141,
+        142,
+        201,
+        227,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 59,
+      "name": "Pennington",
+      "seatTile": 62121,
+      "tileCount": 291,
+      "neighbours": [
+        13,
+        102,
+        179,
+        203
+      ],
+      "coastal": true,
+      "seaLinks": [
+        177
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 60,
+      "name": "Oxford",
+      "seatTile": 80808,
+      "tileCount": 347,
+      "neighbours": [
+        130,
+        163,
+        167,
+        168,
+        211,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 61,
+      "name": "Dighton",
+      "seatTile": 72236,
+      "tileCount": 361,
+      "neighbours": [
+        94,
+        115,
+        163,
+        211,
+        229,
+        264
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 62,
+      "name": "Warm Springs",
+      "seatTile": 32988,
+      "tileCount": 288,
+      "neighbours": [
+        40,
+        116,
+        149,
+        160,
+        214,
+        256,
+        271
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 63,
+      "name": "Death Valley",
+      "seatTile": 87319,
+      "tileCount": 324,
+      "neighbours": [
+        114,
+        152,
+        159,
+        196,
+        220,
+        270,
+        272
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 64,
+      "name": "Mapleton",
+      "seatTile": 63585,
+      "tileCount": 382,
+      "neighbours": [
+        109,
+        136,
+        156,
+        165,
+        181,
+        249
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 65,
+      "name": "Oakdale",
+      "seatTile": 33880,
+      "tileCount": 297,
+      "neighbours": [
+        139,
+        150,
+        205,
+        218,
+        268
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 66,
+      "name": "Gatesville",
+      "seatTile": 85894,
+      "tileCount": 257,
+      "neighbours": [
+        36,
+        144,
+        236
+      ],
+      "coastal": true,
+      "seaLinks": [
+        179
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 67,
+      "name": "Fern Park",
+      "seatTile": 133426,
+      "tileCount": 214,
+      "neighbours": [
+        132,
+        137,
+        191,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 68,
+      "name": "Saint Johns",
+      "seatTile": 95934,
+      "tileCount": 304,
+      "neighbours": [
+        175,
+        188,
+        223,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 69,
+      "name": "Red Lodge",
+      "seatTile": 31280,
+      "tileCount": 282,
+      "neighbours": [
+        128,
+        166,
+        183,
+        219,
+        231,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 70,
+      "name": "Brooklet",
+      "seatTile": 111462,
+      "tileCount": 306,
+      "neighbours": [
+        23,
+        104,
+        132,
+        235,
+        263
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 71,
+      "name": "Bernice",
+      "seatTile": 108303,
+      "tileCount": 313,
+      "neighbours": [
+        117,
+        146,
+        216,
+        234,
+        246
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 72,
+      "name": "Nice",
+      "seatTile": 68352,
+      "tileCount": 294,
+      "neighbours": [
+        39,
+        107,
+        194
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 73,
+      "name": "Barneveld",
+      "seatTile": 46111,
+      "tileCount": 300,
+      "neighbours": [
+        131,
+        150,
+        172,
+        221,
+        252
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 74,
+      "name": "Maryville",
+      "seatTile": 63141,
+      "tileCount": 334,
+      "neighbours": [
+        86,
+        167,
+        230,
+        239,
+        248
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 75,
+      "name": "Plymouth",
+      "seatTile": 49835,
+      "tileCount": 177,
+      "neighbours": [
+        212,
+        247,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 76,
+      "name": "Laramie",
+      "seatTile": 56933,
+      "tileCount": 337,
+      "neighbours": [
+        127,
+        187,
+        193,
+        224,
+        226,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 77,
+      "name": "Taft Heights",
+      "seatTile": 93392,
+      "tileCount": 296,
+      "neighbours": [
+        6,
+        159,
+        196,
+        270
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 78,
+      "name": "Florala",
+      "seatTile": 118733,
+      "tileCount": 259,
+      "neighbours": [
+        162,
+        178,
+        245,
+        261
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 79,
+      "name": "Campton",
+      "seatTile": 77895,
+      "tileCount": 358,
+      "neighbours": [
+        25,
+        103,
+        173,
+        186,
+        222,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 80,
+      "name": "Post",
+      "seatTile": 105779,
+      "tileCount": 387,
+      "neighbours": [
+        9,
+        34,
+        133,
+        145,
+        170,
+        174,
+        217
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 81,
+      "name": "Church Point",
+      "seatTile": 122948,
+      "tileCount": 269,
+      "neighbours": [
+        123,
+        216,
+        246
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 82,
+      "name": "Stoneville",
+      "seatTile": 85861,
+      "tileCount": 326,
+      "neighbours": [
+        7,
+        43,
+        144,
+        173,
+        180,
+        228,
+        266
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 83,
+      "name": "Cathlamet",
+      "seatTile": 24426,
+      "tileCount": 199,
+      "neighbours": [
+        129,
+        256,
+        271
+      ],
+      "coastal": true,
+      "seaLinks": [
+        1
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 84,
+      "name": "Custer",
+      "seatTile": 41090,
+      "tileCount": 316,
+      "neighbours": [
+        15,
+        154,
+        171,
+        224,
+        251,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 85,
+      "name": "Page",
+      "seatTile": 80669,
+      "tileCount": 370,
+      "neighbours": [
+        18,
+        156,
+        157,
+        165,
+        223,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 86,
+      "name": "Sac City",
+      "seatTile": 49108,
+      "tileCount": 349,
+      "neighbours": [
+        10,
+        33,
+        74,
+        119,
+        139,
+        230,
+        239
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 87,
+      "name": "Dillon",
+      "seatTile": 33679,
+      "tileCount": 363,
+      "neighbours": [
+        8,
+        58,
+        142,
+        166,
+        227,
+        253
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 88,
+      "name": "Boise City",
+      "seatTile": 82581,
+      "tileCount": 350,
+      "neighbours": [
+        37,
+        51,
+        115,
+        170,
+        213,
+        229
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 89,
+      "name": "Miles City",
+      "seatTile": 22158,
+      "tileCount": 322,
+      "neighbours": [
+        21,
+        44,
+        99,
+        171,
+        219,
+        231
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 90,
+      "name": "Bethel",
+      "seatTile": 37760,
+      "tileCount": 309,
+      "neighbours": [
+        126,
+        176,
+        182,
+        210
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 91,
+      "name": "Thorndale",
+      "seatTile": 121678,
+      "tileCount": 289,
+      "neighbours": [
+        32,
+        135,
+        190,
+        206,
+        208,
+        242
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 92,
+      "name": "Wellton",
+      "seatTile": 106872,
+      "tileCount": 349,
+      "neighbours": [
+        3,
+        28,
+        47,
+        114,
+        164
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 93,
+      "name": "Stanley",
+      "seatTile": 13043,
+      "tileCount": 320,
+      "neighbours": [
+        4,
+        44,
+        99,
+        204
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 94,
+      "name": "Elwood",
+      "seatTile": 60653,
+      "tileCount": 324,
+      "neighbours": [
+        27,
+        61,
+        163,
+        185,
+        262,
+        264
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 95,
+      "name": "Park Rapids",
+      "seatTile": 21047,
+      "tileCount": 253,
+      "neighbours": [
+        20,
+        50,
+        209,
+        218,
+        240,
+        268
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 96,
+      "name": "Gardendale",
+      "seatTile": 133855,
+      "tileCount": 277,
+      "neighbours": [
+        12,
+        206,
+        242,
+        244
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 97,
+      "name": "Park Falls",
+      "seatTile": 28413,
+      "tileCount": 280,
+      "neighbours": [
+        29,
+        150,
+        205,
+        252,
+        260
+      ],
+      "coastal": true,
+      "seaLinks": [
+        153
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 98,
+      "name": "Mount Vernon",
+      "seatTile": 73571,
+      "tileCount": 350,
+      "neighbours": [
+        14,
+        48,
+        113,
+        198,
+        215
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 99,
+      "name": "Wolf Point",
+      "seatTile": 13629,
+      "tileCount": 341,
+      "neighbours": [
+        21,
+        44,
+        89,
+        93
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 100,
+      "name": "Santa Teresa",
+      "seatTile": 86202,
+      "tileCount": 347,
+      "neighbours": [
+        18,
+        175,
+        199,
+        213,
+        223,
+        237
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 101,
+      "name": "Fort Oglethorpe",
+      "seatTile": 94957,
+      "tileCount": 306,
+      "neighbours": [
+        45,
+        104,
+        125,
+        222,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 102,
+      "name": "New Paltz",
+      "seatTile": 53588,
+      "tileCount": 238,
+      "neighbours": [
+        13,
+        31,
+        59,
+        177,
+        250
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 103,
+      "name": "Shawnee Hills",
+      "seatTile": 66301,
+      "tileCount": 291,
+      "neighbours": [
+        25,
+        79,
+        186,
+        238,
+        247,
+        269
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 104,
+      "name": "McDonough",
+      "seatTile": 104119,
+      "tileCount": 370,
+      "neighbours": [
+        23,
+        45,
+        70,
+        101,
+        178,
+        222,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 105,
+      "name": "Valley City",
+      "seatTile": 21629,
+      "tileCount": 297,
+      "neighbours": [
+        50,
+        161,
+        195,
+        232,
+        240
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 106,
+      "name": "Newberry",
+      "seatTile": 26027,
+      "tileCount": 137,
+      "neighbours": [
+        225
+      ],
+      "coastal": true,
+      "seaLinks": [
+        5,
+        118
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 107,
+      "name": "Willow Creek",
+      "seatTile": 59195,
+      "tileCount": 280,
+      "neighbours": [
+        22,
+        39,
+        72,
+        241
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 108,
+      "name": "Timber Lake",
+      "seatTile": 31967,
+      "tileCount": 303,
+      "neighbours": [
+        56,
+        154,
+        195,
+        204,
+        251
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 109,
+      "name": "Wendover",
+      "seatTile": 62951,
+      "tileCount": 369,
+      "neighbours": [
+        16,
+        46,
+        64,
+        134,
+        136,
+        156,
+        200
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 110,
+      "name": "Kingsbury",
+      "seatTile": 70211,
+      "tileCount": 373,
+      "neighbours": [
+        6,
+        39,
+        54,
+        151,
+        159,
+        194,
+        272
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 111,
+      "name": "Roswell",
+      "seatTile": 105133,
+      "tileCount": 307,
+      "neighbours": [
+        19,
+        37,
+        42,
+        169,
+        174,
+        199,
+        217
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 112,
+      "name": "Meyersdale",
+      "seatTile": 65737,
+      "tileCount": 333,
+      "neighbours": [
+        36,
+        55,
+        143,
+        184,
+        228,
+        266
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 113,
+      "name": "Newport",
+      "seatTile": 65046,
+      "tileCount": 404,
+      "neighbours": [
+        14,
+        38,
+        48,
+        98,
+        131,
+        186,
+        238
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 114,
+      "name": "Needles",
+      "seatTile": 95881,
+      "tileCount": 387,
+      "neighbours": [
+        28,
+        47,
+        63,
+        92,
+        157,
+        196,
+        220
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 115,
+      "name": "Cheyenne Wells",
+      "seatTile": 70386,
+      "tileCount": 365,
+      "neighbours": [
+        15,
+        51,
+        61,
+        88,
+        193,
+        229,
+        264
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 116,
+      "name": "Lakeview",
+      "seatTile": 47024,
+      "tileCount": 360,
+      "neighbours": [
+        17,
+        39,
+        62,
+        151,
+        160,
+        214,
+        241
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 117,
+      "name": "Hughes Springs",
+      "seatTile": 106454,
+      "tileCount": 358,
+      "neighbours": [
+        24,
+        32,
+        53,
+        71,
+        190,
+        197,
+        216,
+        234
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 118,
+      "name": "Big Rapids",
+      "seatTile": 41274,
+      "tileCount": 317,
+      "neighbours": [
+        5,
+        38,
+        212,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [
+        106,
+        172,
+        225
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 119,
+      "name": "Yankton",
+      "seatTile": 46036,
+      "tileCount": 309,
+      "neighbours": [
+        27,
+        33,
+        86,
+        230,
+        232,
+        262
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 120,
+      "name": "Melbourne",
+      "seatTile": 88182,
+      "tileCount": 375,
+      "neighbours": [
+        24,
+        35,
+        49,
+        146,
+        189,
+        215,
+        234
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 121,
+      "name": "Louisville",
+      "seatTile": 107121,
+      "tileCount": 288,
+      "neighbours": [
+        0,
+        45,
+        146,
+        245,
+        257,
+        261
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 122,
+      "name": "Priest River",
+      "seatTile": 14122,
+      "tileCount": 280,
+      "neighbours": [
+        26,
+        201,
+        233,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 123,
+      "name": "Destrehan",
+      "seatTile": 125406,
+      "tileCount": 287,
+      "neighbours": [
+        0,
+        81,
+        245,
+        246
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 124,
+      "name": "Havre",
+      "seatTile": 12974,
+      "tileCount": 311,
+      "neighbours": [
+        21,
+        41,
+        183,
+        219
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 125,
+      "name": "Columbia",
+      "seatTile": 91279,
+      "tileCount": 329,
+      "neighbours": [
+        14,
+        45,
+        101,
+        198,
+        257,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 126,
+      "name": "Greenville",
+      "seatTile": 27404,
+      "tileCount": 213,
+      "neighbours": [
+        2,
+        90,
+        176,
+        267
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 127,
+      "name": "Gypsum",
+      "seatTile": 64237,
+      "tileCount": 344,
+      "neighbours": [
+        18,
+        57,
+        76,
+        187,
+        226,
+        237,
+        249
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 128,
+      "name": "Ethete",
+      "seatTile": 44092,
+      "tileCount": 344,
+      "neighbours": [
+        30,
+        57,
+        69,
+        181,
+        187,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 129,
+      "name": "Port Angeles",
+      "seatTile": 17102,
+      "tileCount": 161,
+      "neighbours": [
+        83
+      ],
+      "coastal": true,
+      "seaLinks": [
+        1,
+        271
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 130,
+      "name": "Erie",
+      "seatTile": 78389,
+      "tileCount": 289,
+      "neighbours": [
+        60,
+        167,
+        189,
+        248,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 131,
+      "name": "Montgomery",
+      "seatTile": 53446,
+      "tileCount": 333,
+      "neighbours": [
+        38,
+        48,
+        73,
+        113,
+        172,
+        221
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 132,
+      "name": "Hilliard",
+      "seatTile": 121828,
+      "tileCount": 230,
+      "neighbours": [
+        23,
+        67,
+        70,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 133,
+      "name": "Iraan",
+      "seatTile": 118581,
+      "tileCount": 336,
+      "neighbours": [
+        19,
+        34,
+        80,
+        174,
+        207,
+        244
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 134,
+      "name": "Elko",
+      "seatTile": 58050,
+      "tileCount": 341,
+      "neighbours": [
+        46,
+        54,
+        109,
+        141,
+        200,
+        265
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 135,
+      "name": "East Bernard",
+      "seatTile": 128399,
+      "tileCount": 260,
+      "neighbours": [
+        32,
+        91,
+        242
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 136,
+      "name": "Tremonton",
+      "seatTile": 54424,
+      "tileCount": 280,
+      "neighbours": [
+        8,
+        46,
+        64,
+        109,
+        181,
+        253
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 137,
+      "name": "Arcadia",
+      "seatTile": 141349,
+      "tileCount": 190,
+      "neighbours": [
+        11,
+        67,
+        191,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 138,
+      "name": "Brewster",
+      "seatTile": 13479,
+      "tileCount": 270,
+      "neighbours": [
+        1,
+        40,
+        149,
+        233
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 139,
+      "name": "Blue Earth",
+      "seatTile": 42410,
+      "tileCount": 318,
+      "neighbours": [
+        10,
+        33,
+        65,
+        86,
+        150,
+        218
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 140,
+      "name": "Baker City",
+      "seatTile": 34242,
+      "tileCount": 343,
+      "neighbours": [
+        17,
+        40,
+        58,
+        141,
+        160,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 141,
+      "name": "Murphy",
+      "seatTile": 44015,
+      "tileCount": 376,
+      "neighbours": [
+        17,
+        46,
+        58,
+        134,
+        140,
+        227,
+        265
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 142,
+      "name": "Clinton",
+      "seatTile": 23304,
+      "tileCount": 383,
+      "neighbours": [
+        26,
+        41,
+        58,
+        87,
+        158,
+        166,
+        201
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 143,
+      "name": "Milroy",
+      "seatTile": 59653,
+      "tileCount": 300,
+      "neighbours": [
+        13,
+        36,
+        55,
+        112,
+        148,
+        203
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 144,
+      "name": "Lawrenceville",
+      "seatTile": 84050,
+      "tileCount": 261,
+      "neighbours": [
+        7,
+        36,
+        66,
+        82,
+        236,
+        266
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 145,
+      "name": "Seymour",
+      "seatTile": 102749,
+      "tileCount": 352,
+      "neighbours": [
+        9,
+        34,
+        53,
+        80,
+        168,
+        208
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 146,
+      "name": "Cleveland",
+      "seatTile": 102223,
+      "tileCount": 378,
+      "neighbours": [
+        0,
+        35,
+        71,
+        120,
+        121,
+        234,
+        246,
+        257
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 147,
+      "name": "Canton",
+      "seatTile": 63176,
+      "tileCount": 344,
+      "neighbours": [
+        10,
+        48,
+        49,
+        215,
+        221,
+        239
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 148,
+      "name": "Nunda",
+      "seatTile": 48060,
+      "tileCount": 281,
+      "neighbours": [
+        13,
+        55,
+        143
+      ],
+      "coastal": true,
+      "seaLinks": [
+        192
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 149,
+      "name": "Tieton",
+      "seatTile": 22011,
+      "tileCount": 241,
+      "neighbours": [
+        1,
+        40,
+        62,
+        138,
+        271
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 150,
+      "name": "Rushford",
+      "seatTile": 40603,
+      "tileCount": 355,
+      "neighbours": [
+        10,
+        65,
+        73,
+        97,
+        139,
+        205,
+        221,
+        252
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 151,
+      "name": "Alturas",
+      "seatTile": 56186,
+      "tileCount": 344,
+      "neighbours": [
+        17,
+        39,
+        54,
+        110,
+        116,
+        265
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 152,
+      "name": "Tonopah",
+      "seatTile": 75124,
+      "tileCount": 306,
+      "neighbours": [
+        16,
+        54,
+        63,
+        200,
+        220,
+        272
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 153,
+      "name": "Ely",
+      "seatTile": 16207,
+      "tileCount": 160,
+      "neighbours": [
+        20,
+        205
+      ],
+      "coastal": true,
+      "seaLinks": [
+        97
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 154,
+      "name": "Martin",
+      "seatTile": 42941,
+      "tileCount": 333,
+      "neighbours": [
+        15,
+        56,
+        84,
+        108,
+        185,
+        251
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 155,
+      "name": "Lordsburg",
+      "seatTile": 111803,
+      "tileCount": 267,
+      "neighbours": [
+        3,
+        42,
+        188
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 156,
+      "name": "Beaver",
+      "seatTile": 72724,
+      "tileCount": 354,
+      "neighbours": [
+        16,
+        64,
+        85,
+        109,
+        157,
+        165
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 157,
+      "name": "Centennial Park",
+      "seatTile": 85528,
+      "tileCount": 401,
+      "neighbours": [
+        16,
+        47,
+        85,
+        114,
+        156,
+        220,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 158,
+      "name": "South Browning",
+      "seatTile": 12940,
+      "tileCount": 252,
+      "neighbours": [
+        26,
+        41,
+        142
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 159,
+      "name": "Auberry",
+      "seatTile": 81199,
+      "tileCount": 292,
+      "neighbours": [
+        6,
+        63,
+        77,
+        110,
+        270,
+        272
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 160,
+      "name": "John Day",
+      "seatTile": 36053,
+      "tileCount": 289,
+      "neighbours": [
+        17,
+        40,
+        62,
+        116,
+        140
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 161,
+      "name": "Devils Lake",
+      "seatTile": 13084,
+      "tileCount": 265,
+      "neighbours": [
+        4,
+        50,
+        105,
+        195
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 162,
+      "name": "Bristol",
+      "seatTile": 122410,
+      "tileCount": 249,
+      "neighbours": [
+        23,
+        78,
+        178
+      ],
+      "coastal": true,
+      "seaLinks": [
+        202
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 163,
+      "name": "Ellsworth",
+      "seatTile": 70426,
+      "tileCount": 341,
+      "neighbours": [
+        27,
+        60,
+        61,
+        94,
+        167,
+        211
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 164,
+      "name": "Sacaton",
+      "seatTile": 105672,
+      "tileCount": 310,
+      "neighbours": [
+        3,
+        47,
+        92,
+        188,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 165,
+      "name": "Moab",
+      "seatTile": 72138,
+      "tileCount": 309,
+      "neighbours": [
+        18,
+        64,
+        85,
+        156,
+        249
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 166,
+      "name": "Manhattan",
+      "seatTile": 28816,
+      "tileCount": 340,
+      "neighbours": [
+        8,
+        41,
+        69,
+        87,
+        142,
+        183,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 167,
+      "name": "Alma",
+      "seatTile": 70447,
+      "tileCount": 326,
+      "neighbours": [
+        27,
+        60,
+        74,
+        130,
+        163,
+        230
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 168,
+      "name": "Newcastle",
+      "seatTile": 93004,
+      "tileCount": 382,
+      "neighbours": [
+        9,
+        53,
+        60,
+        145,
+        197,
+        211,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 169,
+      "name": "Homestead Meadows North",
+      "seatTile": 112442,
+      "tileCount": 279,
+      "neighbours": [
+        19,
+        42,
+        111
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 170,
+      "name": "Amarillo",
+      "seatTile": 92352,
+      "tileCount": 331,
+      "neighbours": [
+        9,
+        37,
+        80,
+        88,
+        217,
+        229
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 171,
+      "name": "Broadus",
+      "seatTile": 31928,
+      "tileCount": 345,
+      "neighbours": [
+        30,
+        44,
+        84,
+        89,
+        231,
+        251,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 172,
+      "name": "Brothertown",
+      "seatTile": 40026,
+      "tileCount": 264,
+      "neighbours": [
+        29,
+        73,
+        131,
+        252
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118,
+        225
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 173,
+      "name": "Cedar Bluff",
+      "seatTile": 81573,
+      "tileCount": 299,
+      "neighbours": [
+        25,
+        43,
+        79,
+        82,
+        222,
+        228
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 174,
+      "name": "Eunice",
+      "seatTile": 110639,
+      "tileCount": 309,
+      "neighbours": [
+        19,
+        80,
+        111,
+        133,
+        217
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 175,
+      "name": "Grants",
+      "seatTile": 94731,
+      "tileCount": 312,
+      "neighbours": [
+        42,
+        68,
+        100,
+        188,
+        199,
+        223
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 176,
+      "name": "Benton",
+      "seatTile": 36554,
+      "tileCount": 199,
+      "neighbours": [
+        2,
+        90,
+        126
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 177,
+      "name": "New Fairfield",
+      "seatTile": 55425,
+      "tileCount": 97,
+      "neighbours": [
+        31,
+        102
+      ],
+      "coastal": true,
+      "seaLinks": [
+        59,
+        182
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 178,
+      "name": "Ladonia",
+      "seatTile": 111426,
+      "tileCount": 301,
+      "neighbours": [
+        23,
+        45,
+        78,
+        104,
+        162,
+        261
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 179,
+      "name": "Federalsburg",
+      "seatTile": 72482,
+      "tileCount": 166,
+      "neighbours": [
+        59,
+        203
+      ],
+      "coastal": true,
+      "seaLinks": [
+        36,
+        66
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 180,
+      "name": "Mineral Springs",
+      "seatTile": 95613,
+      "tileCount": 260,
+      "neighbours": [
+        7,
+        43,
+        82,
+        235,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 181,
+      "name": "Kemmerer",
+      "seatTile": 53225,
+      "tileCount": 373,
+      "neighbours": [
+        8,
+        57,
+        64,
+        128,
+        136,
+        249,
+        254
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 182,
+      "name": "Readville",
+      "seatTile": 50568,
+      "tileCount": 200,
+      "neighbours": [
+        31,
+        90
+      ],
+      "coastal": true,
+      "seaLinks": [
+        177
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 183,
+      "name": "Harlowton",
+      "seatTile": 22730,
+      "tileCount": 269,
+      "neighbours": [
+        41,
+        69,
+        124,
+        166,
+        219
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 184,
+      "name": "Lisbon",
+      "seatTile": 59621,
+      "tileCount": 321,
+      "neighbours": [
+        25,
+        55,
+        112,
+        228,
+        247
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 185,
+      "name": "Thedford",
+      "seatTile": 50274,
+      "tileCount": 316,
+      "neighbours": [
+        15,
+        56,
+        94,
+        154,
+        262,
+        264
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 186,
+      "name": "Bedford",
+      "seatTile": 72386,
+      "tileCount": 305,
+      "neighbours": [
+        14,
+        79,
+        103,
+        113,
+        238,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 187,
+      "name": "Rawlins",
+      "seatTile": 50208,
+      "tileCount": 289,
+      "neighbours": [
+        30,
+        57,
+        76,
+        127,
+        128,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 188,
+      "name": "Morenci",
+      "seatTile": 105083,
+      "tileCount": 288,
+      "neighbours": [
+        3,
+        42,
+        68,
+        155,
+        164,
+        175,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 189,
+      "name": "Nixa",
+      "seatTile": 82676,
+      "tileCount": 313,
+      "neighbours": [
+        24,
+        49,
+        120,
+        130,
+        248,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 190,
+      "name": "Palestine",
+      "seatTile": 114371,
+      "tileCount": 302,
+      "neighbours": [
+        32,
+        53,
+        91,
+        117,
+        208
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 191,
+      "name": "Taylor Creek",
+      "seatTile": 141972,
+      "tileCount": 150,
+      "neighbours": [
+        11,
+        67,
+        137
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 192,
+      "name": "Lowville",
+      "seatTile": 41985,
+      "tileCount": 249,
+      "neighbours": [
+        13,
+        52,
+        250
+      ],
+      "coastal": true,
+      "seaLinks": [
+        148
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 193,
+      "name": "Fort Morgan",
+      "seatTile": 63051,
+      "tileCount": 330,
+      "neighbours": [
+        15,
+        51,
+        76,
+        115,
+        224,
+        226
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 194,
+      "name": "Rio Vista",
+      "seatTile": 74463,
+      "tileCount": 304,
+      "neighbours": [
+        6,
+        39,
+        72,
+        110
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 195,
+      "name": "Napoleon",
+      "seatTile": 25882,
+      "tileCount": 335,
+      "neighbours": [
+        4,
+        56,
+        105,
+        108,
+        161,
+        204,
+        232
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 196,
+      "name": "Wrightwood",
+      "seatTile": 98294,
+      "tileCount": 319,
+      "neighbours": [
+        28,
+        63,
+        77,
+        114,
+        270
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 197,
+      "name": "Antlers",
+      "seatTile": 97903,
+      "tileCount": 300,
+      "neighbours": [
+        24,
+        53,
+        117,
+        168,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 198,
+      "name": "Murray",
+      "seatTile": 84555,
+      "tileCount": 304,
+      "neighbours": [
+        14,
+        35,
+        98,
+        125,
+        215,
+        257
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 199,
+      "name": "Estancia",
+      "seatTile": 97191,
+      "tileCount": 328,
+      "neighbours": [
+        37,
+        42,
+        100,
+        111,
+        175,
+        213
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 200,
+      "name": "Eureka",
+      "seatTile": 67814,
+      "tileCount": 282,
+      "neighbours": [
+        16,
+        54,
+        109,
+        134,
+        152
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 201,
+      "name": "Orofino",
+      "seatTile": 22063,
+      "tileCount": 247,
+      "neighbours": [
+        26,
+        58,
+        122,
+        142,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 202,
+      "name": "Williston Highlands",
+      "seatTile": 129144,
+      "tileCount": 192,
+      "neighbours": [
+        23,
+        67,
+        132,
+        137
+      ],
+      "coastal": true,
+      "seaLinks": [
+        162
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 203,
+      "name": "Lititz",
+      "seatTile": 63326,
+      "tileCount": 234,
+      "neighbours": [
+        13,
+        36,
+        59,
+        143,
+        179
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 204,
+      "name": "Beulah",
+      "seatTile": 22201,
+      "tileCount": 291,
+      "neighbours": [
+        4,
+        44,
+        93,
+        108,
+        195,
+        251
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 205,
+      "name": "Superior",
+      "seatTile": 24738,
+      "tileCount": 251,
+      "neighbours": [
+        20,
+        65,
+        97,
+        150,
+        153,
+        268
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 206,
+      "name": "Blanco",
+      "seatTile": 124713,
+      "tileCount": 292,
+      "neighbours": [
+        34,
+        91,
+        96,
+        208,
+        242,
+        244
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 207,
+      "name": "Alpine",
+      "seatTile": 125276,
+      "tileCount": 262,
+      "neighbours": [
+        19,
+        133
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 208,
+      "name": "Hico",
+      "seatTile": 112518,
+      "tileCount": 290,
+      "neighbours": [
+        34,
+        53,
+        91,
+        145,
+        190,
+        206
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 209,
+      "name": "Baudette",
+      "seatTile": 12510,
+      "tileCount": 216,
+      "neighbours": [
+        20,
+        50,
+        95
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 210,
+      "name": "Washington",
+      "seatTile": 39575,
+      "tileCount": 247,
+      "neighbours": [
+        31,
+        52,
+        90,
+        250
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 211,
+      "name": "Alva",
+      "seatTile": 82010,
+      "tileCount": 337,
+      "neighbours": [
+        9,
+        60,
+        61,
+        163,
+        168,
+        229
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 212,
+      "name": "Reese",
+      "seatTile": 43122,
+      "tileCount": 212,
+      "neighbours": [
+        5,
+        75,
+        118,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 213,
+      "name": "Angel Fire",
+      "seatTile": 85001,
+      "tileCount": 315,
+      "neighbours": [
+        37,
+        51,
+        88,
+        100,
+        199,
+        237
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 214,
+      "name": "Oakridge",
+      "seatTile": 40908,
+      "tileCount": 276,
+      "neighbours": [
+        22,
+        62,
+        116,
+        241,
+        256
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 215,
+      "name": "Bonne Terre",
+      "seatTile": 76604,
+      "tileCount": 375,
+      "neighbours": [
+        35,
+        48,
+        49,
+        98,
+        120,
+        147,
+        198
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 216,
+      "name": "New Llano",
+      "seatTile": 118055,
+      "tileCount": 283,
+      "neighbours": [
+        32,
+        71,
+        81,
+        117
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 217,
+      "name": "Morton",
+      "seatTile": 100883,
+      "tileCount": 266,
+      "neighbours": [
+        37,
+        80,
+        111,
+        170,
+        174
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 218,
+      "name": "Willmar",
+      "seatTile": 32640,
+      "tileCount": 280,
+      "neighbours": [
+        33,
+        65,
+        95,
+        139,
+        240,
+        268
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 219,
+      "name": "Winnett",
+      "seatTile": 22139,
+      "tileCount": 264,
+      "neighbours": [
+        21,
+        69,
+        89,
+        124,
+        183,
+        231
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 220,
+      "name": "Summerlin South",
+      "seatTile": 85505,
+      "tileCount": 309,
+      "neighbours": [
+        16,
+        63,
+        114,
+        152,
+        157
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 221,
+      "name": "Eldridge",
+      "seatTile": 53422,
+      "tileCount": 293,
+      "neighbours": [
+        10,
+        48,
+        73,
+        131,
+        147,
+        150
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 222,
+      "name": "Gatlinburg",
+      "seatTile": 90704,
+      "tileCount": 331,
+      "neighbours": [
+        43,
+        79,
+        101,
+        104,
+        173,
+        258,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 223,
+      "name": "Tsaile",
+      "seatTile": 86178,
+      "tileCount": 326,
+      "neighbours": [
+        18,
+        68,
+        85,
+        100,
+        175,
+        243
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 224,
+      "name": "Torrington",
+      "seatTile": 51459,
+      "tileCount": 276,
+      "neighbours": [
+        15,
+        76,
+        84,
+        193,
+        255
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 225,
+      "name": "K. I. Sawyer Air Force Base",
+      "seatTile": 26618,
+      "tileCount": 157,
+      "neighbours": [
+        29,
+        106,
+        260
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118,
+        172
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 226,
+      "name": "Bailey",
+      "seatTile": 67914,
+      "tileCount": 261,
+      "neighbours": [
+        51,
+        76,
+        127,
+        193,
+        237
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 227,
+      "name": "Sun Valley",
+      "seatTile": 40374,
+      "tileCount": 294,
+      "neighbours": [
+        46,
+        58,
+        87,
+        141,
+        253
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 228,
+      "name": "Webster Springs",
+      "seatTile": 74266,
+      "tileCount": 282,
+      "neighbours": [
+        25,
+        82,
+        112,
+        173,
+        184,
+        266
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 229,
+      "name": "Liberal",
+      "seatTile": 82600,
+      "tileCount": 328,
+      "neighbours": [
+        9,
+        61,
+        88,
+        115,
+        170,
+        211
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 230,
+      "name": "Waterloo",
+      "seatTile": 56417,
+      "tileCount": 275,
+      "neighbours": [
+        27,
+        74,
+        86,
+        119,
+        167
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 231,
+      "name": "Crow Agency",
+      "seatTile": 31297,
+      "tileCount": 271,
+      "neighbours": [
+        30,
+        69,
+        89,
+        171,
+        219
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 232,
+      "name": "Redfield",
+      "seatTile": 33828,
+      "tileCount": 362,
+      "neighbours": [
+        33,
+        56,
+        105,
+        119,
+        195,
+        240,
+        262
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 233,
+      "name": "Davenport",
+      "seatTile": 14716,
+      "tileCount": 305,
+      "neighbours": [
+        40,
+        122,
+        138,
+        273
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 234,
+      "name": "Sheridan",
+      "seatTile": 98544,
+      "tileCount": 317,
+      "neighbours": [
+        24,
+        71,
+        117,
+        120,
+        146
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 235,
+      "name": "Holly Hill",
+      "seatTile": 104767,
+      "tileCount": 268,
+      "neighbours": [
+        7,
+        70,
+        180,
+        263
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 236,
+      "name": "Trenton",
+      "seatTile": 93816,
+      "tileCount": 227,
+      "neighbours": [
+        7,
+        66,
+        144
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 237,
+      "name": "Saguache",
+      "seatTile": 75835,
+      "tileCount": 321,
+      "neighbours": [
+        18,
+        51,
+        100,
+        127,
+        213,
+        226
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 238,
+      "name": "Yorktown",
+      "seatTile": 62624,
+      "tileCount": 267,
+      "neighbours": [
+        38,
+        103,
+        113,
+        186,
+        269
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 239,
+      "name": "Corydon",
+      "seatTile": 60106,
+      "tileCount": 320,
+      "neighbours": [
+        10,
+        49,
+        74,
+        86,
+        147,
+        248
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 240,
+      "name": "Breckenridge",
+      "seatTile": 27134,
+      "tileCount": 278,
+      "neighbours": [
+        33,
+        50,
+        95,
+        105,
+        218,
+        232
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 241,
+      "name": "Montague",
+      "seatTile": 52498,
+      "tileCount": 281,
+      "neighbours": [
+        22,
+        39,
+        107,
+        116,
+        214
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 242,
+      "name": "Goliad",
+      "seatTile": 133874,
+      "tileCount": 279,
+      "neighbours": [
+        12,
+        91,
+        96,
+        135,
+        206
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 243,
+      "name": "LeChee",
+      "seatTile": 92868,
+      "tileCount": 351,
+      "neighbours": [
+        47,
+        68,
+        85,
+        157,
+        164,
+        188,
+        223
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 244,
+      "name": "Rocksprings",
+      "seatTile": 125304,
+      "tileCount": 264,
+      "neighbours": [
+        34,
+        96,
+        133,
+        206
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 245,
+      "name": "Leakesville",
+      "seatTile": 118715,
+      "tileCount": 247,
+      "neighbours": [
+        0,
+        78,
+        121,
+        123,
+        261
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 246,
+      "name": "Saint Joseph",
+      "seatTile": 113806,
+      "tileCount": 270,
+      "neighbours": [
+        0,
+        71,
+        81,
+        123,
+        146
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 247,
+      "name": "Lexington",
+      "seatTile": 60213,
+      "tileCount": 262,
+      "neighbours": [
+        25,
+        75,
+        103,
+        184,
+        269
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 248,
+      "name": "Warrensburg",
+      "seatTile": 71691,
+      "tileCount": 258,
+      "neighbours": [
+        49,
+        74,
+        130,
+        189,
+        239
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 249,
+      "name": "Rangely",
+      "seatTile": 64828,
+      "tileCount": 302,
+      "neighbours": [
+        18,
+        57,
+        64,
+        127,
+        165,
+        181
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 250,
+      "name": "Milton",
+      "seatTile": 45660,
+      "tileCount": 225,
+      "neighbours": [
+        13,
+        31,
+        52,
+        102,
+        192,
+        210
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 251,
+      "name": "Bison",
+      "seatTile": 32559,
+      "tileCount": 299,
+      "neighbours": [
+        44,
+        84,
+        108,
+        154,
+        171,
+        204
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 252,
+      "name": "Marshfield",
+      "seatTile": 35740,
+      "tileCount": 250,
+      "neighbours": [
+        29,
+        73,
+        97,
+        150,
+        172
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 253,
+      "name": "Aberdeen",
+      "seatTile": 44661,
+      "tileCount": 268,
+      "neighbours": [
+        8,
+        46,
+        87,
+        136,
+        227
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 254,
+      "name": "Cody",
+      "seatTile": 37370,
+      "tileCount": 274,
+      "neighbours": [
+        8,
+        69,
+        128,
+        166,
+        181
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 255,
+      "name": "Douglas",
+      "seatTile": 45345,
+      "tileCount": 257,
+      "neighbours": [
+        30,
+        76,
+        84,
+        171,
+        187,
+        224
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 256,
+      "name": "Monmouth",
+      "seatTile": 34187,
+      "tileCount": 241,
+      "neighbours": [
+        22,
+        62,
+        83,
+        214,
+        271
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 257,
+      "name": "Baldwyn",
+      "seatTile": 97364,
+      "tileCount": 309,
+      "neighbours": [
+        35,
+        45,
+        121,
+        125,
+        146,
+        198
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 258,
+      "name": "Albany",
+      "seatTile": 83978,
+      "tileCount": 329,
+      "neighbours": [
+        14,
+        79,
+        101,
+        125,
+        186,
+        222
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 259,
+      "name": "Verdigris",
+      "seatTile": 86922,
+      "tileCount": 297,
+      "neighbours": [
+        24,
+        60,
+        130,
+        168,
+        189,
+        197
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 260,
+      "name": "Baraga",
+      "seatTile": 23551,
+      "tileCount": 190,
+      "neighbours": [
+        29,
+        97,
+        225
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 261,
+      "name": "Uniontown",
+      "seatTile": 110186,
+      "tileCount": 248,
+      "neighbours": [
+        45,
+        78,
+        121,
+        178,
+        245
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 262,
+      "name": "O'Neill",
+      "seatTile": 49682,
+      "tileCount": 324,
+      "neighbours": [
+        27,
+        56,
+        94,
+        119,
+        185,
+        232
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 263,
+      "name": "McCormick",
+      "seatTile": 101697,
+      "tileCount": 297,
+      "neighbours": [
+        43,
+        70,
+        104,
+        180,
+        222,
+        235
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 264,
+      "name": "Imperial",
+      "seatTile": 61246,
+      "tileCount": 301,
+      "neighbours": [
+        15,
+        61,
+        94,
+        115,
+        185
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 265,
+      "name": "Winnemucca",
+      "seatTile": 53765,
+      "tileCount": 288,
+      "neighbours": [
+        17,
+        54,
+        134,
+        141,
+        151
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 266,
+      "name": "Crozet",
+      "seatTile": 76112,
+      "tileCount": 248,
+      "neighbours": [
+        36,
+        82,
+        112,
+        144,
+        228
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 267,
+      "name": "Presque Isle",
+      "seatTile": 23754,
+      "tileCount": 174,
+      "neighbours": [
+        2,
+        126
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 268,
+      "name": "Crosby",
+      "seatTile": 24721,
+      "tileCount": 235,
+      "neighbours": [
+        20,
+        65,
+        95,
+        205,
+        218
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 269,
+      "name": "West Unity",
+      "seatTile": 54705,
+      "tileCount": 265,
+      "neighbours": [
+        38,
+        75,
+        103,
+        118,
+        212,
+        238,
+        247
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 270,
+      "name": "Lake Isabella",
+      "seatTile": 90355,
+      "tileCount": 220,
+      "neighbours": [
+        63,
+        77,
+        159,
+        196
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 271,
+      "name": "Amboy",
+      "seatTile": 25658,
+      "tileCount": 213,
+      "neighbours": [
+        1,
+        62,
+        83,
+        149,
+        256
+      ],
+      "coastal": true,
+      "seaLinks": [
+        129
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 272,
+      "name": "Hawthorne",
+      "seatTile": 75109,
+      "tileCount": 236,
+      "neighbours": [
+        54,
+        63,
+        110,
+        152,
+        159
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 273,
+      "name": "Clarkston Heights-Vineland",
+      "seatTile": 25097,
+      "tileCount": 282,
+      "neighbours": [
+        40,
+        58,
+        122,
+        140,
+        201,
+        233
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    }
+  ],
+  "seaCrossings": [
+    {
+      "a": 5,
+      "b": 106,
+      "fromTile": 29081,
+      "toTile": 27861
+    },
+    {
+      "a": 59,
+      "b": 177,
+      "fromTile": 60298,
+      "toTile": 60300
+    },
+    {
+      "a": 36,
+      "b": 179,
+      "fromTile": 70035,
+      "toTile": 70037
+    },
+    {
+      "a": 129,
+      "b": 271,
+      "fromTile": 18942,
+      "toTile": 20165
+    },
+    {
+      "a": 172,
+      "b": 225,
+      "fromTile": 32109,
+      "toTile": 30277
+    },
+    {
+      "a": 66,
+      "b": 179,
+      "fromTile": 80406,
+      "toTile": 80410
+    },
+    {
+      "a": 1,
+      "b": 129,
+      "fromTile": 18336,
+      "toTile": 18942
+    },
+    {
+      "a": 1,
+      "b": 83,
+      "fromTile": 18336,
+      "toTile": 20163
+    },
+    {
+      "a": 162,
+      "b": 202,
+      "fromTile": 124860,
+      "toTile": 126084
+    },
+    {
+      "a": 177,
+      "b": 182,
+      "fromTile": 57878,
+      "toTile": 56052
+    },
+    {
+      "a": 97,
+      "b": 153,
+      "fromTile": 22309,
+      "toTile": 19257
+    },
+    {
+      "a": 148,
+      "b": 192,
+      "fromTile": 44411,
+      "toTile": 40758
+    },
+    {
+      "a": 106,
+      "b": 118,
+      "fromTile": 27850,
+      "toTile": 33343
+    },
+    {
+      "a": 118,
+      "b": 225,
+      "fromTile": 33951,
+      "toTile": 28457
+    },
+    {
+      "a": 118,
+      "b": 172,
+      "fromTile": 35778,
+      "toTile": 32719
+    }
+  ],
+  "mountainPasses": [],
+  "generatedAt": "2026-12-07T19:33:56.894Z"
+}

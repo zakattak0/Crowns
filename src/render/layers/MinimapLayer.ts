@@ -1,6 +1,7 @@
 import type { CountyMap } from '../../sim/realm/CountyMap';
 import { NO_COUNTY } from '../../sim/realm/CountyMap';
 import { UNCLAIMED } from '../../sim/realm/Realm';
+import { isLand } from '../../sim/TileMap';
 
 const MINIMAP_WIDTH = 220;
 const MINIMAP_HEIGHT = 160;
@@ -8,6 +9,8 @@ const MINIMAP_HEIGHT = 160;
 /** Unclaimed land and open water, in the minimap's own muted palette. */
 const OCEAN = [8, 13, 23] as const;
 const UNCLAIMED_LAND = [46, 52, 42] as const;
+/** Land beyond the playable map — another country entirely. Darker and greyer than any land that can be held. */
+const FOREIGN_LAND = [30, 31, 30] as const;
 
 /** Never explored at all — flat near-black, darker than any remembered tile can end up after dimming. */
 const UNSEEN = [9, 10, 14] as const;
@@ -30,8 +33,12 @@ export class MinimapLayer {
   private readonly map: CountyMap;
   private viewportRect: { x: number; y: number; width: number; height: number } | null = null;
 
-  constructor(map: CountyMap) {
+  /** Raw terrain, to tell land beyond the board apart from open sea; both have no county. */
+  private readonly terrain?: Uint8Array;
+
+  constructor(map: CountyMap, terrain?: Uint8Array) {
     this.map = map;
+    this.terrain = terrain;
     this.canvas = document.createElement('canvas');
     this.canvas.width = MINIMAP_WIDTH;
     this.canvas.height = MINIMAP_HEIGHT;
@@ -71,9 +78,10 @@ export class MinimapLayer {
         const pixel = (my * MINIMAP_WIDTH + mx) * 4;
 
         if (countyId === NO_COUNTY) {
-          data[pixel] = OCEAN[0];
-          data[pixel + 1] = OCEAN[1];
-          data[pixel + 2] = OCEAN[2];
+          const shade = this.terrain && isLand(this.terrain[tileY * mapWidth + tileX]) ? FOREIGN_LAND : OCEAN;
+          data[pixel] = shade[0];
+          data[pixel + 1] = shade[1];
+          data[pixel + 2] = shade[2];
           data[pixel + 3] = 255;
           continue;
         }
@@ -130,7 +138,13 @@ export class MinimapLayer {
     this.ctx.putImageData(this.image, 0, 0);
     if (!this.viewportRect) return;
 
-    const { x, y, width, height } = this.viewportRect;
+    // The camera can look out over the paper round the map; the box shows
+    // only the part of it that is map.
+    const x = Math.max(0, this.viewportRect.x);
+    const y = Math.max(0, this.viewportRect.y);
+    const width = Math.min(this.map.width, this.viewportRect.x + this.viewportRect.width) - x;
+    const height = Math.min(this.map.height, this.viewportRect.y + this.viewportRect.height) - y;
+    if (width <= 0 || height <= 0) return;
     const left = (x / this.map.width) * MINIMAP_WIDTH;
     const top = (y / this.map.height) * MINIMAP_HEIGHT;
     const w = (width / this.map.width) * MINIMAP_WIDTH;

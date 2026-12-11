@@ -1,33 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { PLAYER_ID } from '../../render/RealmSession';
-import { eraComplete } from '../../sim/realm/Technology';
-import { TICKS_PER_TURN } from '../../sim/realm/Turns';
-import { useRealmStore, type RealmStore } from '../state/realmStore';
-
-/**
- * Every player-owned unit presently idle, with no decision on record for
- * this turn yet — see `waitingArmies`/`waitingSettlers`. "Idle" excludes
- * anything already mid-commitment, not just a march: a worker raising a
- * Farm or Mine has somewhere to be, and so does an army holding ground that
- * isn't its owner's — standing there *is* the order, whether that's press
- * a siege, hold an occupation, or simply garrison land just taken. Only an
- * army sitting in its own (or nobody's contested) territory with nothing
- * underway is actually waiting on a decision.
- */
-function unitsNeedingOrders(state: RealmStore): number {
-  let count = 0;
-  for (const army of Object.values(state.armies)) {
-    if (army.ownerId !== PLAYER_ID || army.route.length > 0) continue;
-    if (state.countyState[army.countyId]?.owner !== army.ownerId) continue;
-    if (!state.waitingArmies.has(army.id)) count++;
-  }
-  for (const settler of Object.values(state.settlers)) {
-    if (settler.ownerId !== PLAYER_ID || settler.route.length > 0) continue;
-    if (settler.role === 'worker' && state.improvements[settler.countyId]) continue;
-    if (!state.waitingSettlers.has(settler.id)) count++;
-  }
-  return count;
-}
+import { STAT_ICON } from '../art';
+import { formatDate, GAME_SPEEDS, TICKS_PER_MONTH, type GameSpeed } from '../gameTime';
+import { ADMIN_FREE_COUNTIES, administrationEfficiency } from '../../sim/realm/RealmEconomy';
+import { useRealmStore } from '../state/realmStore';
+import { REIGN_TICKS } from '../../sim/realm/Victory';
+import { useTutorialTarget } from './Tutorial';
 
 /**
  * One figure in the top bar. Hovering (or, for touch/keyboard, focusing)
@@ -35,10 +13,26 @@ function unitsNeedingOrders(state: RealmStore): number {
  * the plain `title` attribute is kept alongside it purely as a screen-reader
  * and no-JS fallback, not as the thing a sighted player is meant to read.
  */
-function Stat({ icon, label, value, hint, detail }: { icon: string; label: string; value: string; hint?: string; detail: string }) {
+function Stat({
+  icon,
+  name,
+  label,
+  value,
+  hint,
+  detail,
+  className,
+}: {
+  icon: string;
+  name: string;
+  label: string;
+  value: string;
+  hint?: string;
+  detail: string;
+  className?: string;
+}) {
   return (
-    <div className="stat" title={label} tabIndex={0}>
-      <span className="stat__icon">{icon}</span>
+    <div className={className ? `stat ${className}` : 'stat'} title={label} tabIndex={0}>
+      <img className="stat__icon" src={icon} alt={name} width={22} height={22} />
       <span className="stat__value">{value}</span>
       {hint ? <span className="stat__max">{hint}</span> : null}
       <div className="stat__tooltip" role="tooltip">
@@ -52,49 +46,68 @@ function Stat({ icon, label, value, hint, detail }: { icon: string; label: strin
 /** The crown's standing: treasury, subjects, lands and men under arms. */
 export function RealmHud() {
   const stats = useRealmStore((s) => s.stats);
-  const perTurn = (value: number) => `${value >= 0 ? '+' : ''}${(value * TICKS_PER_TURN).toFixed(0)}/turn`;
+  const perMonth = (value: number) => `${value >= 0 ? '+' : ''}${(value * TICKS_PER_MONTH).toFixed(0)}/month`;
+  // Past ADMIN_FREE_COUNTIES the realm's learning and levies thin out, and
+  // land taken by force can rise against it — the simulation's own rule.
+  const administration = Math.round(administrationEfficiency(stats.countyCount) * 100);
+  const stretched = stats.countyCount > ADMIN_FREE_COUNTIES;
+  // What the tutorial is pointing at, if it's running — outlined in gold.
+  const point = {
+    bar: useTutorialTarget('resource-bar') ? ' tutorial-target' : '',
+    gold: useTutorialTarget('stat-gold') ? ' tutorial-target' : '',
+    counties: useTutorialTarget('stat-counties') ? ' tutorial-target' : '',
+    field: useTutorialTarget('stat-field') ? ' tutorial-target' : '',
+  };
 
   return (
-    <div className="resource-bar">
+    <div className={`resource-bar${point.bar}`}>
       <Stat
-        icon="🪙"
+        icon={STAT_ICON.gold}
+        name="Gold"
+        className={`stat--gold${point.gold}`}
         label="Treasury"
         value={Math.floor(stats.gold).toLocaleString()}
-        hint={perTurn(stats.income)}
+        hint={perMonth(stats.income)}
         detail="Gold on hand. Spent on settlements, buildings, castles, settlers, workers and the levy."
       />
       <Stat
-        icon="⛏️"
+        icon={STAT_ICON.iron}
+        name="Iron"
         label="Iron"
         value={Math.floor(stats.iron).toLocaleString()}
-        detail="A strategic ore, not a tax. Needed to raise Cavalry and Siege Engines — Infantry and Archers need none."
+        detail="A strategic ore, not a tax. Needed to raise Cavalry and Catapults — Infantry and Archers need none. Mines dig more of it."
       />
       <Stat
-        icon="📜"
-        label="Research"
-        value={Math.floor(stats.research).toLocaleString()}
-        detail="Spent on the tech tree, one technology at a time — pick a target from the chip in the corner or it goes to waste."
-      />
-      <Stat
-        icon="👤"
+        icon={STAT_ICON.subjects}
+        name="Subjects"
         label="Subjects"
         value={Math.round(stats.population).toLocaleString()}
         detail="Everyone living in your settlements. Training a settler or worker, or calling up a levy, draws on this."
       />
       <Stat
-        icon="🏳️"
+        icon={STAT_ICON.counties}
+        name="Counties"
+        className={point.counties || undefined}
         label="Counties held"
         value={stats.countyCount.toLocaleString()}
-        detail="Territory under your banner, settled or not. Hold enough of the map outright and the realm is yours."
+        hint={stretched ? `${administration}% levy` : undefined}
+        detail={`Territory under your banner, settled or not. Hold enough of the map outright and the realm is yours. Past ${ADMIN_FREE_COUNTIES} counties a realm is spread thin: ${
+          stretched
+            ? `yours raises ${administration}% of the men its people could, and`
+            : 'its levies fall off, and'
+        } land taken by force may rise back to its old crown unless troops or a manned castle hold it down.`}
       />
       <Stat
-        icon="⚔️"
+        icon={STAT_ICON.field}
+        name="In the field"
+        className={point.field || undefined}
         label="Men in the field"
         value={Math.round(stats.menInField).toLocaleString()}
-        detail="Everyone presently under arms, marching or standing. Each one costs upkeep in gold every turn."
+        detail="Everyone presently under arms, marching or standing. Each one costs upkeep in gold every month."
       />
       <Stat
-        icon="🛡️"
+        icon={STAT_ICON.levy}
+        name="Levy"
         label="Levy available"
         value={Math.round(stats.levyAvailable).toLocaleString()}
         detail="Men your settlements could still call up right now, before a muster actually draws on them."
@@ -143,98 +156,134 @@ export function PeaceOffers() {
   );
 }
 
-export function RealmFeed() {
+/**
+ * The notification center: wars, battles, peace offers and the like, newest
+ * first, just above the clock — and whatever stopped the clock, marked out,
+ * so a paused game always says why it paused.
+ */
+export function NotificationCenter() {
   const feed = useRealmStore((s) => s.feed);
+  const clearFeed = useRealmStore((s) => s.clearFeed);
   if (feed.length === 0) return null;
   return (
-    <div className="feed" aria-live="polite">
-      {feed.slice(0, 7).map((entry) => (
-        <div key={entry.id} className={`feed__line feed__line--${entry.tone}`}>
-          {entry.text}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/**
- * The turn clock: what turn it is, and the one button that moves the world —
- * everything else (orders, musters, marches) was already decided the instant
- * it was clicked, and only plays out once this is pressed.
- */
-export function TurnControls() {
-  const turn = useRealmStore((s) => s.turn);
-  const resolving = useRealmStore((s) => s.resolving);
-  const gameOver = useRealmStore((s) => s.gameOver);
-  const endTurn = useRealmStore((s) => s.endTurn);
-  const stats = useRealmStore((s) => s.stats);
-  const pendingUnits = useRealmStore(unitsNeedingOrders);
-  const [confirmSkip, setConfirmSkip] = useState(false);
-
-  const needsResearch = !stats.currentResearch && !eraComplete(stats.era, new Set(stats.researchedTechs));
-  const needsOrders = pendingUnits > 0;
-  const blocked = needsResearch || needsOrders;
-  // Once nothing's left outstanding, any armed confirmation from a moment
-  // ago is stale — don't let a leftover "are you sure" fire on a later,
-  // unrelated click.
-  useEffect(() => {
-    if (!blocked) setConfirmSkip(false);
-  }, [blocked]);
-
-  const handleClick = () => {
-    if (blocked && !confirmSkip) {
-      setConfirmSkip(true);
-      return;
-    }
-    setConfirmSkip(false);
-    endTurn();
-  };
-
-  const confirmLabel = needsOrders
-    ? `${pendingUnits} unit${pendingUnits === 1 ? '' : 's'} unordered — End Turn anyway?`
-    : 'No research chosen — End Turn anyway?';
-
-  return (
-    <div className="turn-controls">
-      <span key={turn} className="turn-controls__label turn-controls__label--pop">
-        Turn {turn}
-      </span>
-      <button
-        type="button"
-        className={`turn-controls__button${confirmSkip ? ' turn-controls__button--confirm' : ''}`}
-        disabled={resolving || Boolean(gameOver)}
-        onClick={handleClick}
-      >
-        {resolving ? 'Resolving…' : confirmSkip ? confirmLabel : 'End Turn ▶'}
+    <section className="notifications" aria-label="Notifications">
+      <ol className="notifications__list" aria-live="polite">
+        {feed.map((entry) => (
+          <li key={entry.id} className={`notifications__item notifications__item--${entry.tone}`}>
+            <span className="notifications__text">{entry.text}</span>
+            <span className="notifications__date">{formatDate(entry.tick)}</span>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="notifications__clear" onClick={clearFeed}>
+        Clear
       </button>
-    </div>
+    </section>
   );
 }
 
 /**
- * The unit equivalent of `ResearchWarning` — sits right above End Turn so
- * leaving a host or a settler standing idle without a real decision behind
- * it is something a player chooses to do, not something that just happens
- * because nobody noticed it was still there.
+ * The clock: today's date over one row of controls — pause on the far left,
+ * then 1×, 2× and 5×. Exactly one is lit: the pause button while the world
+ * is stopped, otherwise the speed it's running at. Orders can be given at
+ * any moment, paused or not; picking a speed also gets the clock going.
  */
-export function UnitOrdersWarning() {
-  const pending = useRealmStore(unitsNeedingOrders);
-  if (pending === 0) return null;
+export function TimeControls() {
+  const tick = useRealmStore((s) => s.tick);
+  const paused = useRealmStore((s) => s.paused);
+  const togglePause = useRealmStore((s) => s.togglePause);
+  const speed = useRealmStore((s) => s.speed);
+  const setSpeed = useRealmStore((s) => s.setSpeed);
+  const gameOver = useRealmStore((s) => s.gameOver);
+  const monthsLeft = Math.max(0, Math.ceil((REIGN_TICKS - tick) / TICKS_PER_MONTH));
+  const pointedAt = useTutorialTarget('time-controls');
+  const clockPointedAt = useTutorialTarget('reign-clock');
 
   return (
-    <div className="research-warning" role="alert">
-      🪖 {pending} unit{pending === 1 ? '' : 's'} still waiting on orders — move, disband, or choose Wait for each.
+    <div className="time-controls">
+      <span className="time-controls__date">{formatDate(tick)}</span>
+      <span
+        className={`time-controls__left${monthsLeft <= 12 ? ' time-controls__left--near' : ''}${clockPointedAt ? ' tutorial-target' : ''}`}
+        title="When the reign runs out, the crown holding the most land wins."
+      >
+        {monthsLeft > 0 ? `${monthsLeft} month${monthsLeft === 1 ? '' : 's'} left in the reign` : 'The reign is over'}
+      </span>
+      <div className={`time-controls__row${pointedAt ? ' tutorial-target' : ''}`} role="group" aria-label="Game speed">
+        <button
+          type="button"
+          className={`time-controls__button time-controls__pause${paused ? ' time-controls__button--active' : ''}`}
+          onClick={togglePause}
+          disabled={Boolean(gameOver)}
+          aria-pressed={paused}
+          aria-label={paused ? 'Resume' : 'Pause'}
+          title={`${paused ? 'Resume' : 'Pause'} (Space)`}
+        >
+          <span className="time-controls__pause-icon" aria-hidden="true" />
+        </button>
+        {GAME_SPEEDS.map((option, index) => (
+          <button
+            key={option.label}
+            type="button"
+            className={`time-controls__button${!paused && speed === index ? ' time-controls__button--active' : ''}`}
+            onClick={() => setSpeed(index as GameSpeed)}
+            disabled={Boolean(gameOver)}
+            aria-pressed={!paused && speed === index}
+            title={`${option.label} speed (key ${index + 1})`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      {paused ? <span className="time-controls__status">Paused</span> : null}
     </div>
   );
 }
+
+/** How long a notice stays up before it clears itself — long enough to read twice. */
+const NOTICE_MS = 6000;
 
 export function RealmNotice() {
   const notice = useRealmStore((s) => s.notice);
   const clear = useRealmStore((s) => s.clearNotice);
+  // A notice is about the moment it was given: it clears itself rather than
+  // lingering over the map, paused or not. Clicking it clears it sooner.
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(clear, NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [notice, clear]);
   if (!notice) return null;
   return (
     <button key={notice} type="button" className="notice-toast" onClick={clear}>
       {notice}
     </button>
+  );
+}
+
+/**
+ * Where the race to be crowned stands: your own coronation, and the
+ * furthest-along rival's — every crown is told, so the player is too. Shown
+ * only once someone has begun one.
+ */
+export function CoronationStatus() {
+  const coronations = useRealmStore((s) => s.coronations);
+  const kingdomName = useRealmStore((s) => s.kingdomName);
+  const share = (c: { progress: number; totalTicks: number }) => Math.min(100, Math.floor((c.progress / c.totalTicks) * 100));
+
+  const mine = coronations[PLAYER_ID];
+  const rival = Object.entries(coronations)
+    .filter(([id]) => Number(id) !== PLAYER_ID)
+    .sort(([, a], [, b]) => b.progress - a.progress)[0];
+  if (!mine && !rival) return null;
+
+  return (
+    <div className="coronation-status" title="Hold the coronation city to the end and the land is yours. Lose it and half the work burns.">
+      {mine ? <span>Your coronation · {share(mine)}%</span> : null}
+      {rival ? (
+        <span className="coronation-status__rival">
+          {kingdomName(Number(rival[0]))} · {share(rival[1])}%
+        </span>
+      ) : null}
+    </div>
   );
 }

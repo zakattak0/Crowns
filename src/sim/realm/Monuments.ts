@@ -1,14 +1,14 @@
-import { Era } from './Technology';
+import { SettlementTier } from './Realm';
 import { TICKS_PER_TURN } from './Turns';
 
 /**
- * The wonders of the age — one per era, each buildable by only one crown in
- * the whole world. Unlike a castle or a settlement, a monument isn't bought
+ * The wonders of the age — four, each buildable by only one crown in the
+ * whole world, and each needing a settlement grown far enough to raise it. Unlike a castle or a settlement, a monument isn't bought
  * outright: it is a long, visible project (see `RealmSimulation`'s
  * `monumentsInProgress`), and whichever crown finishes it first keeps its
  * bonus forever, even if the county it stands in is later lost. Everyone
- * else racing for the same wonder has simply wasted the gold and research
- * they put into it — the risk is the whole point of racing for one at all.
+ * else racing for the same wonder has simply wasted the gold they put into
+ * it — the risk is the whole point of racing for one at all.
  */
 export const MonumentId = {
   GreatZiggurat: 'great_ziggurat',
@@ -19,14 +19,13 @@ export const MonumentId = {
 export type MonumentId = (typeof MonumentId)[keyof typeof MonumentId];
 
 /**
- * Deliberately a smaller, flatter set of effects than `TechEffect` — a
- * monument is one big, simple, permanent bonus, not a composable system of
- * its own. `fieldStrength` applies uniformly to a kingdom's whole army
- * rather than per unit type, which is the one place this deliberately
- * doesn't mirror how a tech's `unitStrength` effect works.
+ * Deliberately a small, flat set of effects — a monument is one big,
+ * simple, permanent bonus, not a composable system of its own.
+ * `fieldStrength` applies uniformly to a kingdom's whole army rather than
+ * per unit type.
  */
 export type MonumentEffect =
-  | { kind: 'economy'; resource: 'gold' | 'research' | 'iron'; bonus: number }
+  | { kind: 'economy'; resource: 'gold' | 'iron'; bonus: number }
   | { kind: 'fieldStrength'; bonus: number }
   | { kind: 'castleGarrison'; bonus: number }
   | { kind: 'armyUpkeep'; reduction: number };
@@ -34,11 +33,10 @@ export type MonumentEffect =
 export interface Monument {
   id: MonumentId;
   name: string;
-  /** The era a crown has to have reached before this wonder may be started. */
-  era: Era;
+  /** The smallest settlement it may be raised in. */
+  tier: SettlementTier;
   description: string;
   goldCost: number;
-  researchCost: number;
   buildTicks: number;
   effect: MonumentEffect;
 }
@@ -47,40 +45,36 @@ export const MONUMENTS: Monument[] = [
   {
     id: MonumentId.GreatZiggurat,
     name: 'The Great Ziggurat',
-    era: Era.Ancient,
+    tier: SettlementTier.Village,
     description: 'A towering seat of the crown\'s wealth. +25% Gold income, forever.',
-    goldCost: 700,
-    researchCost: 100,
+    goldCost: 500,
     buildTicks: 10 * TICKS_PER_TURN,
     effect: { kind: 'economy', resource: 'gold', bonus: 0.25 },
   },
   {
     id: MonumentId.Colossus,
     name: 'The Colossus',
-    era: Era.Classical,
-    description: 'A wonder of the age, drawing scholars from everywhere. +30% Research income, forever.',
-    goldCost: 1100,
-    researchCost: 160,
+    tier: SettlementTier.Town,
+    description: 'A wonder of the age, its bronze worked from the realm\'s own ore. +30% Iron income, forever.',
+    goldCost: 1000,
     buildTicks: 12 * TICKS_PER_TURN,
-    effect: { kind: 'economy', resource: 'research', bonus: 0.3 },
+    effect: { kind: 'economy', resource: 'iron', bonus: 0.3 },
   },
   {
     id: MonumentId.GrandCathedral,
     name: 'The Grand Cathedral',
-    era: Era.Medieval,
+    tier: SettlementTier.City,
     description: 'Every castle in the realm stands behind it, in spirit if not in stone. +40% castle garrisons, forever.',
-    goldCost: 1600,
-    researchCost: 220,
+    goldCost: 1800,
     buildTicks: 14 * TICKS_PER_TURN,
     effect: { kind: 'castleGarrison', bonus: 0.4 },
   },
   {
     id: MonumentId.RoyalArmory,
     name: 'The Royal Armory',
-    era: Era.Renaissance,
+    tier: SettlementTier.City,
     description: 'Arms and drills every host the crown fields. +15% strength in every battle, forever.',
-    goldCost: 2200,
-    researchCost: 300,
+    goldCost: 2400,
     buildTicks: 16 * TICKS_PER_TURN,
     effect: { kind: 'fieldStrength', bonus: 0.15 },
   },
@@ -91,7 +85,7 @@ export function findMonument(id: string): Monument | undefined {
 }
 
 /** Combined bonus to a resource's income from every monument a kingdom has finished. */
-export function monumentEconomyBonus(built: ReadonlySet<string>, resource: 'gold' | 'research' | 'iron'): number {
+export function monumentEconomyBonus(built: ReadonlySet<string>, resource: 'gold' | 'iron'): number {
   let bonus = 0;
   for (const monument of MONUMENTS) {
     if (!built.has(monument.id)) continue;

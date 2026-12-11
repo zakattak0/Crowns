@@ -1,0 +1,7838 @@
+{
+  "id": "europe-l",
+  "displayName": "Europe (Large)",
+  "description": "The heart of Europe, tightly drawn. Short games with nowhere to hide.",
+  "format": "wcg-map-v2",
+  "width": 516,
+  "height": 312,
+  "bbox": {
+    "minLon": -11,
+    "maxLon": 32,
+    "minLat": 35,
+    "maxLat": 61
+  },
+  "projection": "equirectangular",
+  "totalTileCount": 160992,
+  "landTileCount": 93864,
+  "terrainCounts": {
+    "plains": 62889,
+    "highland": 22528,
+    "mountain": 8447
+  },
+  "mip": {
+    "scale": 4,
+    "width": 129,
+    "height": 78
+  },
+  "source": "Natural Earth 1:110m Cultural Vectors (public domain), via nvkelso/natural-earth-vector; county names from GeoNames.org (CC BY 4.0)",
+  "countryNames": [
+    "Albania",
+    "Algeria",
+    "Austria",
+    "Belarus",
+    "Belgium",
+    "Bosnia and Herzegovina",
+    "Bulgaria",
+    "Croatia",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Kosovo",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Moldova",
+    "Montenegro",
+    "Morocco",
+    "Netherlands",
+    "North Macedonia",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Republic of Serbia",
+    "Romania",
+    "Russia",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "Tunisia",
+    "Turkey",
+    "Ukraine",
+    "United Kingdom"
+  ],
+  "counties": [
+    {
+      "id": 0,
+      "name": "Bad Vilbel",
+      "seatTile": 66800,
+      "tileCount": 242,
+      "neighbours": [
+        173,
+        192,
+        279,
+        348,
+        391,
+        445
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 1,
+      "name": "Beyagac",
+      "seatTile": 147539,
+      "tileCount": 190,
+      "neighbours": [
+        224,
+        266,
+        310,
+        364,
+        448
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 2,
+      "name": "Garbolovo",
+      "seatTile": 4111,
+      "tileCount": 171,
+      "neighbours": [
+        199,
+        315,
+        373,
+        402
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 3,
+      "name": "Ourique",
+      "seatTile": 143479,
+      "tileCount": 195,
+      "neighbours": [
+        170,
+        278,
+        413
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 4,
+      "name": "Ballyhaunis",
+      "seatTile": 44402,
+      "tileCount": 196,
+      "neighbours": [
+        288,
+        321,
+        428
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 5,
+      "name": "Tebessa",
+      "seatTile": 157093,
+      "tileCount": 195,
+      "neighbours": [
+        269,
+        318,
+        367,
+        411
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 6,
+      "name": "Dubiecko",
+      "seatTile": 69544,
+      "tileCount": 270,
+      "neighbours": [
+        147,
+        162,
+        205,
+        253,
+        358,
+        425,
+        434,
+        443
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 7,
+      "name": "Hedemora",
+      "seatTile": 4451,
+      "tileCount": 228,
+      "neighbours": [
+        219,
+        264,
+        319,
+        332
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 8,
+      "name": "Velines",
+      "seatTile": 99721,
+      "tileCount": 247,
+      "neighbours": [
+        141,
+        213,
+        297,
+        325,
+        351,
+        360,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 9,
+      "name": "San Pancrazio Salentino",
+      "seatTile": 127798,
+      "tileCount": 83,
+      "neighbours": [
+        215
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 10,
+      "name": "Pokrovka",
+      "seatTile": 85133,
+      "tileCount": 227,
+      "neighbours": [
+        203,
+        257,
+        350,
+        423
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 11,
+      "name": "Granvin",
+      "seatTile": 3309,
+      "tileCount": 168,
+      "neighbours": [
+        245,
+        381,
+        450,
+        457
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 12,
+      "name": "Swineshead",
+      "seatTile": 49666,
+      "tileCount": 184,
+      "neighbours": [
+        194,
+        225,
+        237,
+        451
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 13,
+      "name": "Sfizef",
+      "seatTile": 158540,
+      "tileCount": 147,
+      "neighbours": [
+        286,
+        301,
+        382
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 14,
+      "name": "Lazzeretto",
+      "seatTile": 106558,
+      "tileCount": 246,
+      "neighbours": [
+        139,
+        241,
+        326,
+        365,
+        458
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 15,
+      "name": "Muurla",
+      "seatTile": 4023,
+      "tileCount": 152,
+      "neighbours": [
+        322,
+        453
+      ],
+      "coastal": true,
+      "seaLinks": [
+        298
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 16,
+      "name": "Ilja",
+      "seatTile": 41222,
+      "tileCount": 241,
+      "neighbours": [
+        230,
+        243,
+        255,
+        354,
+        417,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 17,
+      "name": "Hisarya",
+      "seatTile": 114979,
+      "tileCount": 229,
+      "neighbours": [
+        131,
+        220,
+        226,
+        313,
+        394,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 18,
+      "name": "Lubowo",
+      "seatTile": 45735,
+      "tileCount": 258,
+      "neighbours": [
+        184,
+        249,
+        277,
+        362
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 19,
+      "name": "Golspie",
+      "seatTile": 17625,
+      "tileCount": 215,
+      "neighbours": [
+        208,
+        222,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [
+        137
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 20,
+      "name": "Carrocera",
+      "seatTile": 112550,
+      "tileCount": 252,
+      "neighbours": [
+        177,
+        202,
+        282,
+        380,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 21,
+      "name": "Kohfidisch",
+      "seatTile": 85984,
+      "tileCount": 264,
+      "neighbours": [
+        171,
+        235,
+        236,
+        376,
+        454
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 22,
+      "name": "Bisacquino",
+      "seatTile": 144255,
+      "tileCount": 161,
+      "neighbours": [
+        151,
+        270
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 23,
+      "name": "Kardamyli",
+      "seatTile": 149007,
+      "tileCount": 160,
+      "neighbours": [
+        163,
+        353
+      ],
+      "coastal": true,
+      "seaLinks": [
+        174
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 24,
+      "name": "Kirke Hvalso",
+      "seatTile": 33814,
+      "tileCount": 199,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        161,
+        218,
+        317
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 25,
+      "name": "Plonevez-du-Faou",
+      "seatTile": 78517,
+      "tileCount": 180,
+      "neighbours": [
+        181,
+        399
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 26,
+      "name": "Nivolas-Vermelle",
+      "seatTile": 95655,
+      "tileCount": 262,
+      "neighbours": [
+        210,
+        214,
+        231,
+        232,
+        260,
+        328
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 27,
+      "name": "Bol'shakovo",
+      "seatTile": 38061,
+      "tileCount": 235,
+      "neighbours": [
+        187,
+        198,
+        212,
+        239,
+        372,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 28,
+      "name": "Alcala de la Vega",
+      "seatTile": 129629,
+      "tileCount": 280,
+      "neighbours": [
+        166,
+        193,
+        204,
+        250,
+        361,
+        447
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 29,
+      "name": "Goelkoey",
+      "seatTile": 125897,
+      "tileCount": 182,
+      "neighbours": [
+        209,
+        370
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 30,
+      "name": "Vanatori",
+      "seatTile": 84561,
+      "tileCount": 303,
+      "neighbours": [
+        159,
+        183,
+        185,
+        265,
+        268,
+        371
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 31,
+      "name": "Novaya Huta",
+      "seatTile": 55200,
+      "tileCount": 244,
+      "neighbours": [
+        211,
+        303,
+        314,
+        347,
+        449
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 32,
+      "name": "Wignehies",
+      "seatTile": 67775,
+      "tileCount": 221,
+      "neighbours": [
+        133,
+        254,
+        295,
+        299,
+        343,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 33,
+      "name": "Vladimirovac",
+      "seatTile": 99453,
+      "tileCount": 223,
+      "neighbours": [
+        178,
+        228,
+        293,
+        327,
+        334,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 34,
+      "name": "Penrhyndeudraeth",
+      "seatTile": 49619,
+      "tileCount": 179,
+      "neighbours": [
+        125,
+        180,
+        294
+      ],
+      "coastal": true,
+      "seaLinks": [
+        336
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 35,
+      "name": "Jebha",
+      "seatTile": 159519,
+      "tileCount": 82,
+      "neighbours": [
+        134,
+        341
+      ],
+      "coastal": true,
+      "seaLinks": [
+        323
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 36,
+      "name": "Hurdal",
+      "seatTile": 2845,
+      "tileCount": 208,
+      "neighbours": [
+        197,
+        206,
+        307
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 37,
+      "name": "Perstejn",
+      "seatTile": 65820,
+      "tileCount": 269,
+      "neighbours": [
+        216,
+        221,
+        246,
+        256,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 38,
+      "name": "Bou Saada",
+      "seatTile": 158077,
+      "tileCount": 210,
+      "neighbours": [
+        154,
+        252,
+        276,
+        280,
+        422
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 39,
+      "name": "General Toshevo",
+      "seatTile": 107279,
+      "tileCount": 171,
+      "neighbours": [
+        131,
+        200,
+        292,
+        420,
+        421
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 40,
+      "name": "Bonnanaro",
+      "seatTile": 126657,
+      "tileCount": 122,
+      "neighbours": [
+        324,
+        439
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 41,
+      "name": "Montefalcone nel Sannio",
+      "seatTile": 118471,
+      "tileCount": 142,
+      "neighbours": [
+        274,
+        379,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [
+        88
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 42,
+      "name": "Raepina",
+      "seatTile": 16971,
+      "tileCount": 212,
+      "neighbours": [
+        233,
+        248,
+        275,
+        311,
+        390
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 43,
+      "name": "Muntanyola",
+      "seatTile": 118321,
+      "tileCount": 216,
+      "neighbours": [
+        148,
+        302,
+        331
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 44,
+      "name": "Schroecken",
+      "seatTile": 84877,
+      "tileCount": 297,
+      "neighbours": [
+        173,
+        189,
+        320,
+        357,
+        377,
+        403,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 45,
+      "name": "Loknya",
+      "seatTile": 26815,
+      "tileCount": 233,
+      "neighbours": [
+        149,
+        188,
+        272,
+        335,
+        369,
+        385
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 46,
+      "name": "Saint-Denis-sur-Sarthon",
+      "seatTile": 77531,
+      "tileCount": 246,
+      "neighbours": [
+        141,
+        144,
+        273,
+        296,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 47,
+      "name": "Dohnany",
+      "seatTile": 73622,
+      "tileCount": 272,
+      "neighbours": [
+        171,
+        229,
+        285,
+        340,
+        414,
+        455
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 48,
+      "name": "Boremel",
+      "seatTile": 64934,
+      "tileCount": 262,
+      "neighbours": [
+        159,
+        162,
+        227,
+        283,
+        333,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 49,
+      "name": "Nevesinje",
+      "seatTile": 109742,
+      "tileCount": 261,
+      "neighbours": [
+        178,
+        247,
+        259,
+        342,
+        412
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 50,
+      "name": "Vasiliki",
+      "seatTile": 132488,
+      "tileCount": 200,
+      "neighbours": [
+        163,
+        251,
+        281,
+        300,
+        435
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 51,
+      "name": "Sever do Vouga",
+      "seatTile": 125420,
+      "tileCount": 238,
+      "neighbours": [
+        170,
+        202,
+        238,
+        278,
+        387
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 52,
+      "name": "Danisment",
+      "seatTile": 130495,
+      "tileCount": 140,
+      "neighbours": [
+        316,
+        344,
+        366
+      ],
+      "coastal": true,
+      "seaLinks": [
+        200,
+        289
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 53,
+      "name": "Nieuwehorne",
+      "seatTile": 49740,
+      "tileCount": 178,
+      "neighbours": [
+        305,
+        308,
+        392,
+        398
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 54,
+      "name": "Cabeza del Buey",
+      "seatTile": 137323,
+      "tileCount": 220,
+      "neighbours": [
+        223,
+        290,
+        346,
+        396,
+        427,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 55,
+      "name": "Vislanda",
+      "seatTile": 26620,
+      "tileCount": 224,
+      "neighbours": [
+        161,
+        218,
+        234,
+        383,
+        406
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 56,
+      "name": "Struer",
+      "seatTile": 27583,
+      "tileCount": 131,
+      "neighbours": [
+        191,
+        261,
+        401
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 57,
+      "name": "Majano",
+      "seatTile": 91620,
+      "tileCount": 272,
+      "neighbours": [
+        139,
+        153,
+        190,
+        284,
+        377
+      ],
+      "coastal": true,
+      "seaLinks": [
+        326
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 58,
+      "name": "Semenivka",
+      "seatTile": 69105,
+      "tileCount": 252,
+      "neighbours": [
+        158,
+        185,
+        211,
+        287,
+        339,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 59,
+      "name": "Kastelli",
+      "seatTile": 159880,
+      "tileCount": 76,
+      "neighbours": [
+        174
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 60,
+      "name": "Jumprava",
+      "seatTile": 27263,
+      "tileCount": 230,
+      "neighbours": [
+        138,
+        248,
+        329,
+        338,
+        433
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 61,
+      "name": "Bodzanow",
+      "seatTile": 53003,
+      "tileCount": 211,
+      "neighbours": [
+        217,
+        337,
+        388,
+        405,
+        442
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 62,
+      "name": "Gerardmer",
+      "seatTile": 80194,
+      "tileCount": 264,
+      "neighbours": [
+        172,
+        192,
+        232,
+        349,
+        374,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 63,
+      "name": "Bucsenesti",
+      "seatTile": 97436,
+      "tileCount": 229,
+      "neighbours": [
+        207,
+        268,
+        386,
+        446,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 64,
+      "name": "Partaloa",
+      "seatTile": 145617,
+      "tileCount": 211,
+      "neighbours": [
+        186,
+        262,
+        361,
+        415
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 65,
+      "name": "Bocki",
+      "seatTile": 52009,
+      "tileCount": 276,
+      "neighbours": [
+        187,
+        227,
+        239,
+        309,
+        405,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 66,
+      "name": "Desertines",
+      "seatTile": 90463,
+      "tileCount": 295,
+      "neighbours": [
+        201,
+        231,
+        260,
+        267,
+        304,
+        351
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 67,
+      "name": "Gasteiz / Vitoria",
+      "seatTile": 112073,
+      "tileCount": 270,
+      "neighbours": [
+        177,
+        193,
+        213,
+        312,
+        409
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 68,
+      "name": "Ozzano Monferrato",
+      "seatTile": 98272,
+      "tileCount": 273,
+      "neighbours": [
+        189,
+        210,
+        241,
+        258,
+        320,
+        374
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 69,
+      "name": "Rochester",
+      "seatTile": 35192,
+      "tileCount": 176,
+      "neighbours": [
+        164,
+        291,
+        336,
+        437
+      ],
+      "coastal": true,
+      "seaLinks": [
+        137
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 70,
+      "name": "Sucullu",
+      "seatTile": 140341,
+      "tileCount": 225,
+      "neighbours": [
+        165,
+        224,
+        310,
+        370,
+        404
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 71,
+      "name": "Feroleto della Chiesa",
+      "seatTile": 139644,
+      "tileCount": 73,
+      "neighbours": [
+        306
+      ],
+      "coastal": true,
+      "seaLinks": [
+        151,
+        157,
+        270
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 72,
+      "name": "Nindorf",
+      "seatTile": 43069,
+      "tileCount": 185,
+      "neighbours": [
+        191,
+        261,
+        407,
+        438,
+        456
+      ],
+      "coastal": true,
+      "seaLinks": [
+        305
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 73,
+      "name": "Okrisky",
+      "seatTile": 72561,
+      "tileCount": 304,
+      "neighbours": [
+        171,
+        196,
+        236,
+        246,
+        285,
+        363
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 74,
+      "name": "Kilmington",
+      "seatTile": 60992,
+      "tileCount": 179,
+      "neighbours": [
+        240,
+        294,
+        444,
+        452
+      ],
+      "coastal": true,
+      "seaLinks": [
+        144
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 75,
+      "name": "Mellerud",
+      "seatTile": 14730,
+      "tileCount": 233,
+      "neighbours": [
+        197,
+        206,
+        218,
+        355,
+        356,
+        383
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 76,
+      "name": "Ylaemaa",
+      "seatTile": 2018,
+      "tileCount": 126,
+      "neighbours": [
+        199,
+        352
+      ],
+      "coastal": true,
+      "seaLinks": [
+        156,
+        390
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 77,
+      "name": "Oban",
+      "seatTile": 28964,
+      "tileCount": 189,
+      "neighbours": [
+        208,
+        222,
+        429
+      ],
+      "coastal": true,
+      "seaLinks": [
+        143
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 78,
+      "name": "Bo",
+      "seatTile": 9527,
+      "tileCount": 231,
+      "neighbours": [
+        242,
+        245,
+        271,
+        307,
+        381
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 79,
+      "name": "Vitina",
+      "seatTile": 115971,
+      "tileCount": 237,
+      "neighbours": [
+        169,
+        281,
+        293,
+        400,
+        440
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 80,
+      "name": "Carpin",
+      "seatTile": 47763,
+      "tileCount": 265,
+      "neighbours": [
+        184,
+        216,
+        263,
+        345,
+        359
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 81,
+      "name": "Bilyn",
+      "seatTile": 79887,
+      "tileCount": 259,
+      "neighbours": [
+        159,
+        205,
+        207,
+        253,
+        333,
+        371,
+        424
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 82,
+      "name": "Sidi el Hani",
+      "seatTile": 157635,
+      "tileCount": 167,
+      "neighbours": [
+        269,
+        330,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 83,
+      "name": "Les Brouzils",
+      "seatTile": 87319,
+      "tileCount": 182,
+      "neighbours": [
+        141,
+        181,
+        273,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 84,
+      "name": "Tierz",
+      "seatTile": 116743,
+      "tileCount": 249,
+      "neighbours": [
+        193,
+        204,
+        213,
+        302,
+        325
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 85,
+      "name": "Sukosd",
+      "seatTile": 91175,
+      "tileCount": 264,
+      "neighbours": [
+        195,
+        228,
+        229,
+        235,
+        259,
+        334
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 86,
+      "name": "Vesela Dolyna",
+      "seatTile": 91815,
+      "tileCount": 284,
+      "neighbours": [
+        183,
+        257,
+        265,
+        292,
+        423
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 87,
+      "name": "Aveze",
+      "seatTile": 105437,
+      "tileCount": 277,
+      "neighbours": [
+        201,
+        214,
+        231,
+        331
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 88,
+      "name": "Camerino",
+      "seatTile": 110713,
+      "tileCount": 197,
+      "neighbours": [
+        140,
+        274,
+        326,
+        365
+      ],
+      "coastal": true,
+      "seaLinks": [
+        41
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 89,
+      "name": "Ortigosa del Monte",
+      "seatTile": 124437,
+      "tileCount": 272,
+      "neighbours": [
+        177,
+        250,
+        282,
+        290,
+        312,
+        346
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 90,
+      "name": "Tonstad",
+      "seatTile": 14660,
+      "tileCount": 178,
+      "neighbours": [
+        179,
+        242,
+        245,
+        450
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 91,
+      "name": "Thomastown",
+      "seatTile": 52161,
+      "tileCount": 147,
+      "neighbours": [
+        145,
+        321,
+        395
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 92,
+      "name": "Pukkila",
+      "seatTile": 2501,
+      "tileCount": 131,
+      "neighbours": [
+        322,
+        352
+      ],
+      "coastal": true,
+      "seaLinks": [
+        130,
+        233
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 93,
+      "name": "Dueren",
+      "seatTile": 63161,
+      "tileCount": 215,
+      "neighbours": [
+        172,
+        192,
+        295,
+        308,
+        348,
+        398
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 94,
+      "name": "Aktsyabrski",
+      "seatTile": 53108,
+      "tileCount": 256,
+      "neighbours": [
+        127,
+        211,
+        243,
+        303,
+        339,
+        417
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 95,
+      "name": "Monastyrshchina",
+      "seatTile": 41790,
+      "tileCount": 179,
+      "neighbours": [
+        314,
+        335,
+        368
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 96,
+      "name": "Ulasli",
+      "seatTile": 126392,
+      "tileCount": 225,
+      "neighbours": [
+        209,
+        344,
+        404
+      ],
+      "coastal": true,
+      "seaLinks": [
+        200
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 97,
+      "name": "Subkowy",
+      "seatTile": 43184,
+      "tileCount": 205,
+      "neighbours": [
+        212,
+        217,
+        249,
+        337
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 98,
+      "name": "Malung",
+      "seatTile": 2875,
+      "tileCount": 210,
+      "neighbours": [
+        197,
+        319,
+        356
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 99,
+      "name": "Aups",
+      "seatTile": 107534,
+      "tileCount": 215,
+      "neighbours": [
+        214,
+        258,
+        328
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 100,
+      "name": "Uehrde",
+      "seatTile": 55473,
+      "tileCount": 257,
+      "neighbours": [
+        175,
+        216,
+        221,
+        244,
+        279,
+        345,
+        438
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 101,
+      "name": "Donji Lapac",
+      "seatTile": 101974,
+      "tileCount": 250,
+      "neighbours": [
+        190,
+        342,
+        376
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 102,
+      "name": "Saevja",
+      "seatTile": 7055,
+      "tileCount": 186,
+      "neighbours": [
+        219,
+        264
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 103,
+      "name": "Dubrovka",
+      "seatTile": 28854,
+      "tileCount": 252,
+      "neighbours": [
+        230,
+        272,
+        275,
+        311,
+        354,
+        385
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 104,
+      "name": "Wiesenthau",
+      "seatTile": 69925,
+      "tileCount": 282,
+      "neighbours": [
+        221,
+        256,
+        279,
+        357,
+        391,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 105,
+      "name": "Jankow Przygodzki",
+      "seatTile": 58137,
+      "tileCount": 229,
+      "neighbours": [
+        196,
+        217,
+        277,
+        340,
+        442,
+        455
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 106,
+      "name": "Alytus",
+      "seatTile": 40668,
+      "tileCount": 216,
+      "neighbours": [
+        198,
+        239,
+        309,
+        338,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 107,
+      "name": "El Attaf",
+      "seatTile": 153921,
+      "tileCount": 171,
+      "neighbours": [
+        252,
+        276,
+        286,
+        382
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 108,
+      "name": "Natternbach",
+      "seatTile": 78212,
+      "tileCount": 285,
+      "neighbours": [
+        153,
+        236,
+        246,
+        256,
+        284
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 109,
+      "name": "Curtis",
+      "seatTile": 110458,
+      "tileCount": 231,
+      "neighbours": [
+        202,
+        238,
+        380
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 110,
+      "name": "Bobrytsia",
+      "seatTile": 69136,
+      "tileCount": 215,
+      "neighbours": [
+        203,
+        287,
+        347,
+        350,
+        449
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 111,
+      "name": "Chatillon-sur-Seine",
+      "seatTile": 81714,
+      "tileCount": 248,
+      "neighbours": [
+        232,
+        260,
+        267,
+        343,
+        349,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 112,
+      "name": "Grarem",
+      "seatTile": 151912,
+      "tileCount": 200,
+      "neighbours": [
+        154,
+        280,
+        318,
+        367
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 113,
+      "name": "Marconnelle",
+      "seatTile": 65687,
+      "tileCount": 182,
+      "neighbours": [
+        254,
+        296,
+        299
+      ],
+      "coastal": true,
+      "seaLinks": [
+        182
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 114,
+      "name": "Ciperez",
+      "seatTile": 123897,
+      "tileCount": 218,
+      "neighbours": [
+        202,
+        282,
+        290,
+        387,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 115,
+      "name": "Felsotarkany",
+      "seatTile": 80872,
+      "tileCount": 263,
+      "neighbours": [
+        228,
+        229,
+        358,
+        384,
+        414,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 116,
+      "name": "Stende",
+      "seatTile": 24135,
+      "tileCount": 202,
+      "neighbours": [
+        329,
+        372,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 117,
+      "name": "Gaziemir",
+      "seatTile": 140808,
+      "tileCount": 173,
+      "neighbours": [
+        266,
+        316,
+        364,
+        366
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 118,
+      "name": "Corte",
+      "seatTile": 116340,
+      "tileCount": 151,
+      "neighbours": [],
+      "coastal": true,
+      "seaLinks": [
+        14,
+        40,
+        439
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 119,
+      "name": "Ankarsrum",
+      "seatTile": 19934,
+      "tileCount": 181,
+      "neighbours": [
+        219,
+        234,
+        332,
+        406
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 120,
+      "name": "Chacewater",
+      "seatTile": 66118,
+      "tileCount": 67,
+      "neighbours": [
+        432
+      ],
+      "coastal": true,
+      "seaLinks": [
+        180
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 121,
+      "name": "Huevar del Aljarafe",
+      "seatTile": 146084,
+      "tileCount": 181,
+      "neighbours": [
+        223,
+        323,
+        396,
+        413
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 122,
+      "name": "Avram Iancu",
+      "seatTile": 90705,
+      "tileCount": 235,
+      "neighbours": [
+        205,
+        327,
+        384,
+        386,
+        410,
+        424
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 123,
+      "name": "Jasien",
+      "seatTile": 57587,
+      "tileCount": 205,
+      "neighbours": [
+        196,
+        359,
+        362,
+        363,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 124,
+      "name": "Sermaises",
+      "seatTile": 78591,
+      "tileCount": 232,
+      "neighbours": [
+        267,
+        299,
+        304,
+        408,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 125,
+      "name": "Holmes Chapel",
+      "seatTile": 48091,
+      "tileCount": 242,
+      "neighbours": [
+        34,
+        194,
+        225,
+        294,
+        336,
+        437,
+        444
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 126,
+      "name": "Amaru",
+      "seatTile": 99523,
+      "tileCount": 222,
+      "neighbours": [
+        183,
+        268,
+        420,
+        421,
+        446
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 127,
+      "name": "Berezove",
+      "seatTile": 58251,
+      "tileCount": 272,
+      "neighbours": [
+        94,
+        128,
+        243,
+        283,
+        339,
+        426,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 128,
+      "name": "Tsyelyakhany",
+      "seatTile": 52040,
+      "tileCount": 267,
+      "neighbours": [
+        127,
+        227,
+        243,
+        309,
+        397,
+        419,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 129,
+      "name": "Arnaia",
+      "seatTile": 126834,
+      "tileCount": 177,
+      "neighbours": [
+        169,
+        394,
+        435
+      ],
+      "coastal": true,
+      "seaLinks": [
+        220,
+        300
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 130,
+      "name": "Vaendra",
+      "seatTile": 13849,
+      "tileCount": 219,
+      "neighbours": [
+        233,
+        248,
+        298,
+        433
+      ],
+      "coastal": true,
+      "seaLinks": [
+        92,
+        322
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 131,
+      "name": "Yambol",
+      "seatTile": 115518,
+      "tileCount": 275,
+      "neighbours": [
+        17,
+        39,
+        200,
+        220,
+        226,
+        289,
+        421
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 132,
+      "name": "Belynichi",
+      "seatTile": 42800,
+      "tileCount": 217,
+      "neighbours": [
+        230,
+        272,
+        303,
+        368,
+        417
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 133,
+      "name": "Huijbergen",
+      "seatTile": 59008,
+      "tileCount": 226,
+      "neighbours": [
+        32,
+        254,
+        295,
+        308,
+        392
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 134,
+      "name": "Dar Kebdani",
+      "seatTile": 160053,
+      "tileCount": 72,
+      "neighbours": [
+        35,
+        301
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 135,
+      "name": "Sult",
+      "seatTile": 124728,
+      "tileCount": 294,
+      "neighbours": [
+        247,
+        251,
+        281,
+        400
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 136,
+      "name": "Hjallerup",
+      "seatTile": 23473,
+      "tileCount": 94,
+      "neighbours": [
+        317,
+        401
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 137,
+      "name": "Alford",
+      "seatTile": 23320,
+      "tileCount": 138,
+      "neighbours": [
+        291,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [
+        19,
+        69
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 138,
+      "name": "Ilukste",
+      "seatTile": 30375,
+      "tileCount": 268,
+      "neighbours": [
+        60,
+        248,
+        255,
+        311,
+        338,
+        354
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 139,
+      "name": "Alonte",
+      "seatTile": 96761,
+      "tileCount": 255,
+      "neighbours": [
+        14,
+        57,
+        241,
+        326,
+        377,
+        403
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 140,
+      "name": "Casal de' Pazzi",
+      "seatTile": 117930,
+      "tileCount": 197,
+      "neighbours": [
+        88,
+        274,
+        365,
+        458
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 141,
+      "name": "Lencloitre",
+      "seatTile": 87339,
+      "tileCount": 271,
+      "neighbours": [
+        8,
+        46,
+        83,
+        273,
+        304,
+        351,
+        360,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 142,
+      "name": "Simav",
+      "seatTile": 136187,
+      "tileCount": 185,
+      "neighbours": [
+        310,
+        316,
+        344,
+        364,
+        404
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 143,
+      "name": "Moy",
+      "seatTile": 40300,
+      "tileCount": 216,
+      "neighbours": [
+        288,
+        395
+      ],
+      "coastal": true,
+      "seaLinks": [
+        77,
+        429
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 144,
+      "name": "Hambye",
+      "seatTile": 74421,
+      "tileCount": 209,
+      "neighbours": [
+        46,
+        181,
+        273,
+        296,
+        399
+      ],
+      "coastal": true,
+      "seaLinks": [
+        74
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 145,
+      "name": "Courtbrack",
+      "seatTile": 55238,
+      "tileCount": 164,
+      "neighbours": [
+        91,
+        321,
+        428
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 146,
+      "name": "Erythres",
+      "seatTile": 141280,
+      "tileCount": 120,
+      "neighbours": [
+        300,
+        353
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 147,
+      "name": "Policzna",
+      "seatTile": 59217,
+      "tileCount": 201,
+      "neighbours": [
+        6,
+        388,
+        405,
+        425,
+        443
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 148,
+      "name": "Gardouch",
+      "seatTile": 109028,
+      "tileCount": 242,
+      "neighbours": [
+        43,
+        201,
+        302,
+        325,
+        331,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 149,
+      "name": "Pankovka",
+      "seatTile": 17019,
+      "tileCount": 233,
+      "neighbours": [
+        45,
+        188,
+        369,
+        373,
+        402
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 150,
+      "name": "Laitila",
+      "seatTile": 1425,
+      "tileCount": 51,
+      "neighbours": [
+        453
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 151,
+      "name": "Grammichele",
+      "seatTile": 147367,
+      "tileCount": 136,
+      "neighbours": [
+        22,
+        270
+      ],
+      "coastal": true,
+      "seaLinks": [
+        71
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 152,
+      "name": "Salcia",
+      "seatTile": 104638,
+      "tileCount": 223,
+      "neighbours": [
+        293,
+        313,
+        327,
+        386,
+        440,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 153,
+      "name": "Sankt Ulrich am Pillersee",
+      "seatTile": 83358,
+      "tileCount": 261,
+      "neighbours": [
+        57,
+        108,
+        256,
+        284,
+        357,
+        377
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 154,
+      "name": "N'Gaous",
+      "seatTile": 158096,
+      "tileCount": 181,
+      "neighbours": [
+        38,
+        112,
+        280,
+        318
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 155,
+      "name": "Laxa",
+      "seatTile": 12691,
+      "tileCount": 216,
+      "neighbours": [
+        319,
+        332,
+        356,
+        383,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 156,
+      "name": "Kingisepp",
+      "seatTile": 11832,
+      "tileCount": 232,
+      "neighbours": [
+        188,
+        199,
+        275,
+        390,
+        402
+      ],
+      "coastal": true,
+      "seaLinks": [
+        76
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 157,
+      "name": "Casalbuono",
+      "seatTile": 128804,
+      "tileCount": 178,
+      "neighbours": [
+        215,
+        306,
+        379,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [
+        71
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 158,
+      "name": "Kryzhopil",
+      "seatTile": 78394,
+      "tileCount": 275,
+      "neighbours": [
+        58,
+        185,
+        203,
+        265,
+        287,
+        423
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 159,
+      "name": "Tovste",
+      "seatTile": 75261,
+      "tileCount": 278,
+      "neighbours": [
+        30,
+        48,
+        81,
+        185,
+        283,
+        333,
+        371
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 160,
+      "name": "Beja",
+      "seatTile": 149367,
+      "tileCount": 138,
+      "neighbours": [
+        330,
+        367,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 161,
+      "name": "Hoeoer",
+      "seatTile": 31253,
+      "tileCount": 217,
+      "neighbours": [
+        55,
+        218
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 162,
+      "name": "Tyszowce",
+      "seatTile": 64399,
+      "tileCount": 273,
+      "neighbours": [
+        6,
+        48,
+        227,
+        253,
+        333,
+        425
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 163,
+      "name": "Royitika",
+      "seatTile": 141259,
+      "tileCount": 218,
+      "neighbours": [
+        23,
+        50,
+        251,
+        300,
+        353
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 164,
+      "name": "Moffat",
+      "seatTile": 34660,
+      "tileCount": 190,
+      "neighbours": [
+        69,
+        222,
+        291,
+        336,
+        429
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 165,
+      "name": "Derebucak",
+      "seatTile": 147054,
+      "tileCount": 177,
+      "neighbours": [
+        70,
+        224
+      ],
+      "coastal": true,
+      "seaLinks": [
+        448
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 166,
+      "name": "Sumacarcer",
+      "seatTile": 135316,
+      "tileCount": 216,
+      "neighbours": [
+        28,
+        204,
+        262,
+        361
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 167,
+      "name": "Michalowice",
+      "seatTile": 66935,
+      "tileCount": 218,
+      "neighbours": [
+        340,
+        358,
+        388,
+        414,
+        443
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 168,
+      "name": "Emsdetten",
+      "seatTile": 54402,
+      "tileCount": 186,
+      "neighbours": [
+        305,
+        348,
+        398,
+        445,
+        456
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 169,
+      "name": "Oraovica",
+      "seatTile": 119598,
+      "tileCount": 238,
+      "neighbours": [
+        79,
+        129,
+        281,
+        313,
+        394,
+        435,
+        440
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 170,
+      "name": "Ponte de Sor",
+      "seatTile": 134713,
+      "tileCount": 245,
+      "neighbours": [
+        3,
+        51,
+        223,
+        278,
+        387,
+        413,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 171,
+      "name": "Jablonove",
+      "seatTile": 78769,
+      "tileCount": 302,
+      "neighbours": [
+        21,
+        47,
+        73,
+        229,
+        235,
+        236,
+        285
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 172,
+      "name": "Volmerange-les-Mines",
+      "seatTile": 71413,
+      "tileCount": 249,
+      "neighbours": [
+        62,
+        93,
+        192,
+        295,
+        343,
+        349
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 173,
+      "name": "Dusslingen",
+      "seatTile": 77640,
+      "tileCount": 242,
+      "neighbours": [
+        0,
+        44,
+        189,
+        192,
+        391,
+        393,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 174,
+      "name": "Armenoi",
+      "seatTile": 158833,
+      "tileCount": 50,
+      "neighbours": [
+        59
+      ],
+      "coastal": true,
+      "seaLinks": [
+        23
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 175,
+      "name": "Wittenburg",
+      "seatTile": 46188,
+      "tileCount": 194,
+      "neighbours": [
+        100,
+        263,
+        345,
+        407,
+        438
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 176,
+      "name": "Villanueva del Trabuco",
+      "seatTile": 148172,
+      "tileCount": 160,
+      "neighbours": [
+        323,
+        396,
+        415,
+        427
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 177,
+      "name": "Hontanas",
+      "seatTile": 115667,
+      "tileCount": 214,
+      "neighbours": [
+        20,
+        67,
+        89,
+        282,
+        312,
+        409
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 178,
+      "name": "Pozega",
+      "seatTile": 106667,
+      "tileCount": 272,
+      "neighbours": [
+        33,
+        49,
+        247,
+        259,
+        293,
+        334,
+        400
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 179,
+      "name": "Olen",
+      "seatTile": 8456,
+      "tileCount": 136,
+      "neighbours": [
+        90,
+        450,
+        457
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 180,
+      "name": "Abernant",
+      "seatTile": 56323,
+      "tileCount": 136,
+      "neighbours": [
+        34,
+        240,
+        294
+      ],
+      "coastal": true,
+      "seaLinks": [
+        120,
+        432
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 181,
+      "name": "Pluherlin",
+      "seatTile": 82147,
+      "tileCount": 180,
+      "neighbours": [
+        25,
+        83,
+        144,
+        273,
+        399
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 182,
+      "name": "East Peckham",
+      "seatTile": 60508,
+      "tileCount": 168,
+      "neighbours": [
+        237,
+        451,
+        452
+      ],
+      "coastal": true,
+      "seaLinks": [
+        113,
+        296
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 183,
+      "name": "Certesti",
+      "seatTile": 92827,
+      "tileCount": 261,
+      "neighbours": [
+        30,
+        86,
+        126,
+        265,
+        268,
+        292,
+        420
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 184,
+      "name": "Maszewo",
+      "seatTile": 46236,
+      "tileCount": 215,
+      "neighbours": [
+        18,
+        80,
+        359,
+        362
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 185,
+      "name": "Murovani Kurylivtsi",
+      "seatTile": 75797,
+      "tileCount": 311,
+      "neighbours": [
+        30,
+        58,
+        158,
+        159,
+        265,
+        283,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 186,
+      "name": "Castellar de Santiago",
+      "seatTile": 138896,
+      "tileCount": 188,
+      "neighbours": [
+        64,
+        346,
+        361,
+        415,
+        427,
+        447
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 187,
+      "name": "Lyse",
+      "seatTile": 46831,
+      "tileCount": 253,
+      "neighbours": [
+        27,
+        65,
+        212,
+        239,
+        337,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 188,
+      "name": "Sol'tsy",
+      "seatTile": 18036,
+      "tileCount": 213,
+      "neighbours": [
+        45,
+        149,
+        156,
+        275,
+        385,
+        402
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 189,
+      "name": "Bauen",
+      "seatTile": 86923,
+      "tileCount": 234,
+      "neighbours": [
+        44,
+        68,
+        173,
+        320,
+        374,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 190,
+      "name": "Cabar",
+      "seatTile": 95766,
+      "tileCount": 268,
+      "neighbours": [
+        57,
+        101,
+        284,
+        376,
+        454
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 191,
+      "name": "Christiansfeld",
+      "seatTile": 34816,
+      "tileCount": 168,
+      "neighbours": [
+        56,
+        72,
+        261,
+        317,
+        401,
+        407
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 192,
+      "name": "Bann",
+      "seatTile": 71947,
+      "tileCount": 272,
+      "neighbours": [
+        0,
+        62,
+        93,
+        172,
+        173,
+        348,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 193,
+      "name": "Trasobares",
+      "seatTile": 119824,
+      "tileCount": 294,
+      "neighbours": [
+        28,
+        67,
+        84,
+        204,
+        213,
+        250,
+        312
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 194,
+      "name": "Eastrington",
+      "seatTile": 44498,
+      "tileCount": 193,
+      "neighbours": [
+        12,
+        125,
+        225,
+        437
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 195,
+      "name": "Kaptol",
+      "seatTile": 96320,
+      "tileCount": 270,
+      "neighbours": [
+        85,
+        235,
+        259,
+        342,
+        376,
+        412
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 196,
+      "name": "Udanin",
+      "seatTile": 61732,
+      "tileCount": 284,
+      "neighbours": [
+        73,
+        105,
+        123,
+        277,
+        285,
+        362,
+        363,
+        455
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 197,
+      "name": "Kongsvinger",
+      "seatTile": 4924,
+      "tileCount": 246,
+      "neighbours": [
+        36,
+        75,
+        98,
+        206,
+        356
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 198,
+      "name": "Ariogala",
+      "seatTile": 35499,
+      "tileCount": 198,
+      "neighbours": [
+        27,
+        106,
+        239,
+        329,
+        338,
+        375
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 199,
+      "name": "Korobitsyno",
+      "seatTile": 3582,
+      "tileCount": 199,
+      "neighbours": [
+        2,
+        76,
+        156,
+        402
+      ],
+      "coastal": true,
+      "seaLinks": [
+        390
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 200,
+      "name": "Vize",
+      "seatTile": 120693,
+      "tileCount": 218,
+      "neighbours": [
+        39,
+        131,
+        289
+      ],
+      "coastal": true,
+      "seaLinks": [
+        52,
+        96,
+        344
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 201,
+      "name": "Saint-Mamet-la-Salvetat",
+      "seatTile": 99747,
+      "tileCount": 272,
+      "neighbours": [
+        66,
+        87,
+        148,
+        231,
+        351,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 202,
+      "name": "Rios",
+      "seatTile": 117694,
+      "tileCount": 260,
+      "neighbours": [
+        20,
+        51,
+        109,
+        114,
+        238,
+        380,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 203,
+      "name": "Perehonivka",
+      "seatTile": 77383,
+      "tileCount": 234,
+      "neighbours": [
+        10,
+        110,
+        158,
+        287,
+        350,
+        423
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 204,
+      "name": "Palanques",
+      "seatTile": 125517,
+      "tileCount": 294,
+      "neighbours": [
+        28,
+        84,
+        166,
+        193,
+        302
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 205,
+      "name": "Tiszabecs",
+      "seatTile": 80385,
+      "tileCount": 250,
+      "neighbours": [
+        6,
+        81,
+        122,
+        253,
+        384,
+        424,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 206,
+      "name": "Skjeberg",
+      "seatTile": 10588,
+      "tileCount": 236,
+      "neighbours": [
+        36,
+        75,
+        197,
+        307,
+        355
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 207,
+      "name": "Hodosa",
+      "seatTile": 89181,
+      "tileCount": 226,
+      "neighbours": [
+        63,
+        81,
+        268,
+        371,
+        386,
+        424
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 208,
+      "name": "Ullapool",
+      "seatTile": 21224,
+      "tileCount": 212,
+      "neighbours": [
+        19,
+        77,
+        222
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 209,
+      "name": "Saricakaya",
+      "seatTile": 129500,
+      "tileCount": 178,
+      "neighbours": [
+        29,
+        96,
+        370,
+        404
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 210,
+      "name": "Valgrisenche",
+      "seatTile": 95159,
+      "tileCount": 264,
+      "neighbours": [
+        26,
+        68,
+        232,
+        258,
+        328,
+        374
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 211,
+      "name": "Krasiatychi",
+      "seatTile": 60344,
+      "tileCount": 245,
+      "neighbours": [
+        31,
+        58,
+        94,
+        287,
+        303,
+        339,
+        449
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 212,
+      "name": "Bagrationovsk",
+      "seatTile": 41142,
+      "tileCount": 222,
+      "neighbours": [
+        27,
+        97,
+        187,
+        337
+      ],
+      "coastal": true,
+      "seaLinks": [
+        372
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 213,
+      "name": "Saint-Palais",
+      "seatTile": 108995,
+      "tileCount": 275,
+      "neighbours": [
+        8,
+        67,
+        84,
+        193,
+        297,
+        325
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 214,
+      "name": "Orange",
+      "seatTile": 104421,
+      "tileCount": 275,
+      "neighbours": [
+        26,
+        87,
+        99,
+        231,
+        328
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 215,
+      "name": "Matera",
+      "seatTile": 125720,
+      "tileCount": 147,
+      "neighbours": [
+        9,
+        157,
+        306,
+        379
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 216,
+      "name": "Piesteritz",
+      "seatTile": 56527,
+      "tileCount": 273,
+      "neighbours": [
+        37,
+        80,
+        100,
+        221,
+        345,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 217,
+      "name": "Solec Kujawski",
+      "seatTile": 49371,
+      "tileCount": 239,
+      "neighbours": [
+        61,
+        97,
+        105,
+        249,
+        277,
+        337,
+        442
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 218,
+      "name": "Torup",
+      "seatTile": 24023,
+      "tileCount": 225,
+      "neighbours": [
+        55,
+        75,
+        161,
+        355,
+        383
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 219,
+      "name": "Akers Styckebruk",
+      "seatTile": 10655,
+      "tileCount": 206,
+      "neighbours": [
+        7,
+        102,
+        119,
+        264,
+        332
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 220,
+      "name": "Kardzhali",
+      "seatTile": 120665,
+      "tileCount": 242,
+      "neighbours": [
+        17,
+        131,
+        289,
+        394
+      ],
+      "coastal": true,
+      "seaLinks": [
+        129
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 221,
+      "name": "Lobeda",
+      "seatTile": 62707,
+      "tileCount": 264,
+      "neighbours": [
+        37,
+        100,
+        104,
+        216,
+        279
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 222,
+      "name": "Aberfeldy",
+      "seatTile": 26912,
+      "tileCount": 177,
+      "neighbours": [
+        19,
+        77,
+        164,
+        208,
+        291,
+        429,
+        431
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 223,
+      "name": "Salvaleon",
+      "seatTile": 139370,
+      "tileCount": 212,
+      "neighbours": [
+        54,
+        121,
+        170,
+        413,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 224,
+      "name": "Kizilkaya",
+      "seatTile": 147041,
+      "tileCount": 170,
+      "neighbours": [
+        1,
+        70,
+        165,
+        310,
+        448
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 225,
+      "name": "Crick",
+      "seatTile": 53266,
+      "tileCount": 210,
+      "neighbours": [
+        12,
+        125,
+        194,
+        444,
+        451,
+        452
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 226,
+      "name": "Svishtov",
+      "seatTile": 108796,
+      "tileCount": 247,
+      "neighbours": [
+        17,
+        131,
+        421,
+        446,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 227,
+      "name": "Samary",
+      "seatTile": 57185,
+      "tileCount": 273,
+      "neighbours": [
+        48,
+        65,
+        128,
+        162,
+        309,
+        425,
+        426
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 228,
+      "name": "Szentes",
+      "seatTile": 88611,
+      "tileCount": 256,
+      "neighbours": [
+        33,
+        85,
+        115,
+        229,
+        334,
+        384,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 229,
+      "name": "Pilisszentkereszt",
+      "seatTile": 82402,
+      "tileCount": 288,
+      "neighbours": [
+        47,
+        85,
+        115,
+        171,
+        228,
+        235,
+        414
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 230,
+      "name": "Lyepyel'",
+      "seatTile": 38143,
+      "tileCount": 222,
+      "neighbours": [
+        16,
+        103,
+        132,
+        272,
+        354,
+        417
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 231,
+      "name": "Fontannes",
+      "seatTile": 97184,
+      "tileCount": 261,
+      "neighbours": [
+        26,
+        66,
+        87,
+        201,
+        214,
+        260
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 232,
+      "name": "Salins-les-Bains",
+      "seatTile": 87406,
+      "tileCount": 296,
+      "neighbours": [
+        26,
+        62,
+        111,
+        210,
+        260,
+        349,
+        374
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 233,
+      "name": "Rakke",
+      "seatTile": 12315,
+      "tileCount": 211,
+      "neighbours": [
+        42,
+        130,
+        248,
+        390
+      ],
+      "coastal": true,
+      "seaLinks": [
+        92,
+        352
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 234,
+      "name": "Emmaboda",
+      "seatTile": 26635,
+      "tileCount": 184,
+      "neighbours": [
+        55,
+        119,
+        406
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 235,
+      "name": "Zanka",
+      "seatTile": 87548,
+      "tileCount": 257,
+      "neighbours": [
+        21,
+        85,
+        171,
+        195,
+        229,
+        376
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 236,
+      "name": "Sankt Georgen an der Leys",
+      "seatTile": 80294,
+      "tileCount": 280,
+      "neighbours": [
+        21,
+        73,
+        108,
+        171,
+        246,
+        284,
+        454
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 237,
+      "name": "Bacton",
+      "seatTile": 53808,
+      "tileCount": 159,
+      "neighbours": [
+        12,
+        182,
+        451
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 238,
+      "name": "Moncao",
+      "seatTile": 116646,
+      "tileCount": 201,
+      "neighbours": [
+        51,
+        109,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 239,
+      "name": "Raczki",
+      "seatTile": 43749,
+      "tileCount": 235,
+      "neighbours": [
+        27,
+        65,
+        106,
+        187,
+        198,
+        309
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 240,
+      "name": "Dulverton",
+      "seatTile": 61494,
+      "tileCount": 171,
+      "neighbours": [
+        74,
+        180,
+        294,
+        432
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 241,
+      "name": "Pellegrino Parmense",
+      "seatTile": 100870,
+      "tileCount": 278,
+      "neighbours": [
+        14,
+        68,
+        139,
+        320,
+        403
+      ],
+      "coastal": true,
+      "seaLinks": [
+        258
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 242,
+      "name": "Evje",
+      "seatTile": 14160,
+      "tileCount": 166,
+      "neighbours": [
+        78,
+        90,
+        245
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 243,
+      "name": "Slutsk",
+      "seatTile": 49996,
+      "tileCount": 237,
+      "neighbours": [
+        16,
+        94,
+        127,
+        128,
+        417,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 244,
+      "name": "Ottenstein",
+      "seatTile": 55972,
+      "tileCount": 223,
+      "neighbours": [
+        100,
+        279,
+        438,
+        445,
+        456
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 245,
+      "name": "Hovden",
+      "seatTile": 8993,
+      "tileCount": 163,
+      "neighbours": [
+        11,
+        78,
+        90,
+        242,
+        381,
+        450
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 246,
+      "name": "Krasna Hora nad Vltavou",
+      "seatTile": 70478,
+      "tileCount": 278,
+      "neighbours": [
+        37,
+        73,
+        108,
+        236,
+        256,
+        363,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 247,
+      "name": "Spuz",
+      "seatTile": 114399,
+      "tileCount": 204,
+      "neighbours": [
+        49,
+        135,
+        178,
+        400
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 248,
+      "name": "Valka",
+      "seatTile": 21084,
+      "tileCount": 246,
+      "neighbours": [
+        42,
+        60,
+        130,
+        138,
+        233,
+        311,
+        433
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 249,
+      "name": "Tuchomie",
+      "seatTile": 42652,
+      "tileCount": 248,
+      "neighbours": [
+        18,
+        97,
+        217,
+        277
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 250,
+      "name": "Budia",
+      "seatTile": 126002,
+      "tileCount": 234,
+      "neighbours": [
+        28,
+        89,
+        193,
+        312,
+        346,
+        447
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 251,
+      "name": "Rodotopi",
+      "seatTile": 132476,
+      "tileCount": 210,
+      "neighbours": [
+        50,
+        135,
+        163,
+        281
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 252,
+      "name": "Ksar Chellala",
+      "seatTile": 158574,
+      "tileCount": 157,
+      "neighbours": [
+        38,
+        107,
+        276,
+        286
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 253,
+      "name": "Skhidnytsia",
+      "seatTile": 73168,
+      "tileCount": 221,
+      "neighbours": [
+        6,
+        81,
+        162,
+        205,
+        333
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 254,
+      "name": "Halluin",
+      "seatTile": 63121,
+      "tileCount": 201,
+      "neighbours": [
+        32,
+        113,
+        133,
+        299
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 255,
+      "name": "Pabrade",
+      "seatTile": 37593,
+      "tileCount": 243,
+      "neighbours": [
+        16,
+        138,
+        338,
+        354,
+        397,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 256,
+      "name": "Falkenstein",
+      "seatTile": 73553,
+      "tileCount": 271,
+      "neighbours": [
+        37,
+        104,
+        108,
+        153,
+        246,
+        357
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 257,
+      "name": "Vynohradar",
+      "seatTile": 88216,
+      "tileCount": 176,
+      "neighbours": [
+        10,
+        86,
+        423
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 258,
+      "name": "Roaschia",
+      "seatTile": 103421,
+      "tileCount": 225,
+      "neighbours": [
+        68,
+        99,
+        210,
+        328
+      ],
+      "coastal": true,
+      "seaLinks": [
+        241
+      ],
+      "terrain": "mountain"
+    },
+    {
+      "id": 259,
+      "name": "Teocak",
+      "seatTile": 101495,
+      "tileCount": 236,
+      "neighbours": [
+        49,
+        85,
+        178,
+        195,
+        334,
+        412
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 260,
+      "name": "Charolles",
+      "seatTile": 89967,
+      "tileCount": 255,
+      "neighbours": [
+        26,
+        66,
+        111,
+        231,
+        232,
+        267
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 261,
+      "name": "Andrup",
+      "seatTile": 33774,
+      "tileCount": 125,
+      "neighbours": [
+        56,
+        72,
+        191
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 262,
+      "name": "Lorqui",
+      "seatTile": 141501,
+      "tileCount": 174,
+      "neighbours": [
+        64,
+        166,
+        361
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 263,
+      "name": "Laage",
+      "seatTile": 44140,
+      "tileCount": 183,
+      "neighbours": [
+        80,
+        175,
+        345
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 264,
+      "name": "Forsbacka",
+      "seatTile": 2916,
+      "tileCount": 161,
+      "neighbours": [
+        7,
+        102,
+        219
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 265,
+      "name": "Tuzara",
+      "seatTile": 85610,
+      "tileCount": 265,
+      "neighbours": [
+        30,
+        86,
+        158,
+        183,
+        185,
+        423
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 266,
+      "name": "Milas",
+      "seatTile": 147009,
+      "tileCount": 163,
+      "neighbours": [
+        1,
+        117,
+        364
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 267,
+      "name": "Donzy",
+      "seatTile": 83762,
+      "tileCount": 227,
+      "neighbours": [
+        66,
+        111,
+        124,
+        260,
+        304,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 268,
+      "name": "Turia",
+      "seatTile": 92292,
+      "tileCount": 261,
+      "neighbours": [
+        30,
+        63,
+        126,
+        183,
+        207,
+        371,
+        446
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 269,
+      "name": "Sbeitla",
+      "seatTile": 158654,
+      "tileCount": 129,
+      "neighbours": [
+        5,
+        82,
+        411
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 270,
+      "name": "Maniace",
+      "seatTile": 143241,
+      "tileCount": 103,
+      "neighbours": [
+        22,
+        151
+      ],
+      "coastal": true,
+      "seaLinks": [
+        71
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 271,
+      "name": "Nesbyen",
+      "seatTile": 2820,
+      "tileCount": 160,
+      "neighbours": [
+        78,
+        307,
+        381
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 272,
+      "name": "Gorodok",
+      "seatTile": 33513,
+      "tileCount": 254,
+      "neighbours": [
+        45,
+        103,
+        132,
+        230,
+        335,
+        368,
+        385
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 273,
+      "name": "Noyant-la-Gravoyere",
+      "seatTile": 82164,
+      "tileCount": 191,
+      "neighbours": [
+        46,
+        83,
+        141,
+        144,
+        181
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 274,
+      "name": "Collarmele",
+      "seatTile": 117427,
+      "tileCount": 198,
+      "neighbours": [
+        41,
+        88,
+        140,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 275,
+      "name": "Pskov",
+      "seatTile": 20083,
+      "tileCount": 236,
+      "neighbours": [
+        42,
+        103,
+        156,
+        188,
+        311,
+        385,
+        390
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 276,
+      "name": "Ouzera",
+      "seatTile": 152904,
+      "tileCount": 170,
+      "neighbours": [
+        38,
+        107,
+        252,
+        422
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 277,
+      "name": "Kobylnica",
+      "seatTile": 52968,
+      "tileCount": 224,
+      "neighbours": [
+        18,
+        105,
+        196,
+        217,
+        249,
+        362
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 278,
+      "name": "Ota",
+      "seatTile": 135216,
+      "tileCount": 207,
+      "neighbours": [
+        3,
+        51,
+        170
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 279,
+      "name": "Heringen",
+      "seatTile": 62688,
+      "tileCount": 250,
+      "neighbours": [
+        0,
+        100,
+        104,
+        221,
+        244,
+        391,
+        445
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 280,
+      "name": "Bougaa",
+      "seatTile": 152929,
+      "tileCount": 163,
+      "neighbours": [
+        38,
+        112,
+        154,
+        422
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 281,
+      "name": "Dolno Orizari",
+      "seatTile": 123712,
+      "tileCount": 215,
+      "neighbours": [
+        50,
+        79,
+        135,
+        169,
+        251,
+        435
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 282,
+      "name": "Benafarces",
+      "seatTile": 119780,
+      "tileCount": 219,
+      "neighbours": [
+        20,
+        89,
+        114,
+        177,
+        290
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 283,
+      "name": "Bilohorodka",
+      "seatTile": 68046,
+      "tileCount": 263,
+      "neighbours": [
+        48,
+        127,
+        159,
+        185,
+        426,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 284,
+      "name": "Sankt Georgen ob Murau",
+      "seatTile": 86473,
+      "tileCount": 267,
+      "neighbours": [
+        57,
+        108,
+        153,
+        190,
+        236,
+        454
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 285,
+      "name": "Mohelnice",
+      "seatTile": 69479,
+      "tileCount": 215,
+      "neighbours": [
+        47,
+        73,
+        171,
+        196,
+        455
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 286,
+      "name": "Tiaret",
+      "seatTile": 158557,
+      "tileCount": 133,
+      "neighbours": [
+        13,
+        107,
+        252,
+        382
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 287,
+      "name": "Volodarka",
+      "seatTile": 71183,
+      "tileCount": 231,
+      "neighbours": [
+        58,
+        110,
+        158,
+        203,
+        211,
+        449
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 288,
+      "name": "Enniskillen",
+      "seatTile": 40803,
+      "tileCount": 206,
+      "neighbours": [
+        4,
+        143,
+        321,
+        395
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 289,
+      "name": "Hacikoey",
+      "seatTile": 124291,
+      "tileCount": 219,
+      "neighbours": [
+        131,
+        200,
+        220
+      ],
+      "coastal": true,
+      "seaLinks": [
+        52,
+        366
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 290,
+      "name": "Pueblonuevo de Miramontes",
+      "seatTile": 129583,
+      "tileCount": 227,
+      "neighbours": [
+        54,
+        89,
+        114,
+        282,
+        346,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 291,
+      "name": "Auchtermuchty",
+      "seatTile": 28989,
+      "tileCount": 128,
+      "neighbours": [
+        69,
+        137,
+        164,
+        222,
+        431
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 292,
+      "name": "Frecatei",
+      "seatTile": 98515,
+      "tileCount": 233,
+      "neighbours": [
+        39,
+        86,
+        183,
+        420
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 293,
+      "name": "Paracin",
+      "seatTile": 106168,
+      "tileCount": 233,
+      "neighbours": [
+        33,
+        79,
+        152,
+        178,
+        327,
+        400,
+        440
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 294,
+      "name": "Penybont",
+      "seatTile": 53756,
+      "tileCount": 173,
+      "neighbours": [
+        34,
+        74,
+        125,
+        180,
+        240,
+        444
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 295,
+      "name": "Marchin",
+      "seatTile": 65210,
+      "tileCount": 219,
+      "neighbours": [
+        32,
+        93,
+        133,
+        172,
+        308,
+        343
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 296,
+      "name": "Le Trait",
+      "seatTile": 71349,
+      "tileCount": 211,
+      "neighbours": [
+        46,
+        113,
+        144,
+        299,
+        408
+      ],
+      "coastal": true,
+      "seaLinks": [
+        182
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 297,
+      "name": "Marcheprime",
+      "seatTile": 100741,
+      "tileCount": 183,
+      "neighbours": [
+        8,
+        213,
+        360
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 298,
+      "name": "Taebla",
+      "seatTile": 13320,
+      "tileCount": 158,
+      "neighbours": [
+        130,
+        433
+      ],
+      "coastal": true,
+      "seaLinks": [
+        15,
+        322
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 299,
+      "name": "Maignelay-Montigny",
+      "seatTile": 70854,
+      "tileCount": 207,
+      "neighbours": [
+        32,
+        113,
+        124,
+        254,
+        296,
+        408,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 300,
+      "name": "Stylida",
+      "seatTile": 136111,
+      "tileCount": 180,
+      "neighbours": [
+        50,
+        146,
+        163,
+        353,
+        435
+      ],
+      "coastal": true,
+      "seaLinks": [
+        129
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 301,
+      "name": "Beni Saf",
+      "seatTile": 159043,
+      "tileCount": 96,
+      "neighbours": [
+        13,
+        134
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 302,
+      "name": "Cubells",
+      "seatTile": 118307,
+      "tileCount": 273,
+      "neighbours": [
+        43,
+        84,
+        148,
+        204,
+        325
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 303,
+      "name": "Zhlobin",
+      "seatTile": 50543,
+      "tileCount": 230,
+      "neighbours": [
+        31,
+        94,
+        132,
+        211,
+        314,
+        368,
+        417
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 304,
+      "name": "Contres",
+      "seatTile": 84257,
+      "tileCount": 239,
+      "neighbours": [
+        66,
+        124,
+        141,
+        267,
+        351,
+        408
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 305,
+      "name": "Petkum",
+      "seatTile": 47691,
+      "tileCount": 166,
+      "neighbours": [
+        53,
+        168,
+        398,
+        456
+      ],
+      "coastal": true,
+      "seaLinks": [
+        72
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 306,
+      "name": "Serra Pedace",
+      "seatTile": 134489,
+      "tileCount": 143,
+      "neighbours": [
+        71,
+        157,
+        215
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 307,
+      "name": "Honefoss",
+      "seatTile": 5412,
+      "tileCount": 220,
+      "neighbours": [
+        36,
+        78,
+        206,
+        271
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 308,
+      "name": "Zeeland",
+      "seatTile": 57475,
+      "tileCount": 179,
+      "neighbours": [
+        53,
+        93,
+        133,
+        295,
+        392,
+        398
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 309,
+      "name": "Vaukavysk",
+      "seatTile": 48927,
+      "tileCount": 221,
+      "neighbours": [
+        65,
+        106,
+        128,
+        227,
+        239,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 310,
+      "name": "Karayahsilar",
+      "seatTile": 141872,
+      "tileCount": 181,
+      "neighbours": [
+        1,
+        70,
+        142,
+        224,
+        364,
+        404
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 311,
+      "name": "Balvi",
+      "seatTile": 24711,
+      "tileCount": 244,
+      "neighbours": [
+        42,
+        103,
+        138,
+        248,
+        275,
+        354
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 312,
+      "name": "Casarejos",
+      "seatTile": 118775,
+      "tileCount": 203,
+      "neighbours": [
+        67,
+        89,
+        177,
+        193,
+        250
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 313,
+      "name": "Sofia",
+      "seatTile": 113416,
+      "tileCount": 225,
+      "neighbours": [
+        17,
+        152,
+        169,
+        394,
+        440,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 314,
+      "name": "Lyubovsho",
+      "seatTile": 49012,
+      "tileCount": 200,
+      "neighbours": [
+        31,
+        95,
+        303,
+        368
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 315,
+      "name": "Borisova Griva",
+      "seatTile": 3090,
+      "tileCount": 135,
+      "neighbours": [
+        2,
+        373
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 316,
+      "name": "Sueleymanli",
+      "seatTile": 136173,
+      "tileCount": 148,
+      "neighbours": [
+        52,
+        117,
+        142,
+        344,
+        364,
+        366
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 317,
+      "name": "Trige",
+      "seatTile": 29150,
+      "tileCount": 95,
+      "neighbours": [
+        136,
+        191,
+        401
+      ],
+      "coastal": true,
+      "seaLinks": [
+        24
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 318,
+      "name": "Kais",
+      "seatTile": 157596,
+      "tileCount": 179,
+      "neighbours": [
+        5,
+        112,
+        154,
+        367
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 319,
+      "name": "Nyhammar",
+      "seatTile": 4438,
+      "tileCount": 227,
+      "neighbours": [
+        7,
+        98,
+        155,
+        332,
+        356
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 320,
+      "name": "Lierna",
+      "seatTile": 93123,
+      "tileCount": 210,
+      "neighbours": [
+        44,
+        68,
+        189,
+        241,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 321,
+      "name": "Nenagh Bridge",
+      "seatTile": 49571,
+      "tileCount": 168,
+      "neighbours": [
+        4,
+        91,
+        145,
+        288,
+        395,
+        428
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 322,
+      "name": "Karkkila",
+      "seatTile": 3004,
+      "tileCount": 145,
+      "neighbours": [
+        15,
+        92
+      ],
+      "coastal": true,
+      "seaLinks": [
+        130,
+        298
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 323,
+      "name": "Jimena de la Frontera",
+      "seatTile": 151253,
+      "tileCount": 181,
+      "neighbours": [
+        121,
+        176,
+        396
+      ],
+      "coastal": true,
+      "seaLinks": [
+        35,
+        341,
+        413
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 324,
+      "name": "Furtei",
+      "seatTile": 132851,
+      "tileCount": 140,
+      "neighbours": [
+        40,
+        439
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 325,
+      "name": "Trie-sur-Baise",
+      "seatTile": 109528,
+      "tileCount": 244,
+      "neighbours": [
+        8,
+        84,
+        148,
+        213,
+        302,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 326,
+      "name": "Cotignola",
+      "seatTile": 102959,
+      "tileCount": 168,
+      "neighbours": [
+        14,
+        88,
+        139,
+        365
+      ],
+      "coastal": true,
+      "seaLinks": [
+        57
+      ],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 327,
+      "name": "Verendin",
+      "seatTile": 98954,
+      "tileCount": 220,
+      "neighbours": [
+        33,
+        122,
+        152,
+        293,
+        386,
+        410
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 328,
+      "name": "Saint-Bonnet-en-Champsaur",
+      "seatTile": 100825,
+      "tileCount": 190,
+      "neighbours": [
+        26,
+        99,
+        210,
+        214,
+        258
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 329,
+      "name": "Vilce",
+      "seatTile": 28278,
+      "tileCount": 209,
+      "neighbours": [
+        60,
+        116,
+        198,
+        338,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [
+        433
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 330,
+      "name": "Borj Cedria",
+      "seatTile": 150928,
+      "tileCount": 111,
+      "neighbours": [
+        82,
+        160,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 331,
+      "name": "Saint-Paul-de-Fenouillet",
+      "seatTile": 111619,
+      "tileCount": 177,
+      "neighbours": [
+        43,
+        87,
+        148
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 332,
+      "name": "Vingaker",
+      "seatTile": 13222,
+      "tileCount": 195,
+      "neighbours": [
+        7,
+        119,
+        155,
+        219,
+        319,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 333,
+      "name": "Rohatyn",
+      "seatTile": 71635,
+      "tileCount": 217,
+      "neighbours": [
+        48,
+        81,
+        159,
+        162,
+        253
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 334,
+      "name": "Temerin",
+      "seatTile": 96346,
+      "tileCount": 203,
+      "neighbours": [
+        33,
+        85,
+        178,
+        228,
+        259
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 335,
+      "name": "Velizh",
+      "seatTile": 33532,
+      "tileCount": 227,
+      "neighbours": [
+        45,
+        95,
+        272,
+        368,
+        369
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 336,
+      "name": "Ambleside",
+      "seatTile": 40345,
+      "tileCount": 154,
+      "neighbours": [
+        69,
+        125,
+        164,
+        437
+      ],
+      "coastal": true,
+      "seaLinks": [
+        34
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 337,
+      "name": "Gierzwald",
+      "seatTile": 46295,
+      "tileCount": 216,
+      "neighbours": [
+        61,
+        97,
+        187,
+        212,
+        217,
+        405
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 338,
+      "name": "Anyksciai",
+      "seatTile": 33968,
+      "tileCount": 215,
+      "neighbours": [
+        60,
+        106,
+        138,
+        198,
+        255,
+        329
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 339,
+      "name": "Luhyny",
+      "seatTile": 60846,
+      "tileCount": 211,
+      "neighbours": [
+        58,
+        94,
+        127,
+        211,
+        430
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 340,
+      "name": "Konopiska",
+      "seatTile": 63827,
+      "tileCount": 237,
+      "neighbours": [
+        47,
+        105,
+        167,
+        388,
+        414,
+        442,
+        455
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 341,
+      "name": "Karia",
+      "seatTile": 158475,
+      "tileCount": 98,
+      "neighbours": [
+        35
+      ],
+      "coastal": true,
+      "seaLinks": [
+        323
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 342,
+      "name": "Orguz",
+      "seatTile": 106113,
+      "tileCount": 213,
+      "neighbours": [
+        49,
+        101,
+        195,
+        376,
+        412
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 343,
+      "name": "Sainte-Menehould",
+      "seatTile": 73461,
+      "tileCount": 216,
+      "neighbours": [
+        32,
+        111,
+        172,
+        295,
+        349,
+        441
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 344,
+      "name": "Caltilibuek",
+      "seatTile": 130508,
+      "tileCount": 154,
+      "neighbours": [
+        52,
+        96,
+        142,
+        316
+      ],
+      "coastal": true,
+      "seaLinks": [
+        200
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 345,
+      "name": "Goldbeck",
+      "seatTile": 51357,
+      "tileCount": 194,
+      "neighbours": [
+        80,
+        100,
+        175,
+        216,
+        263
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 346,
+      "name": "Ventas con Pena Aguilera",
+      "seatTile": 133210,
+      "tileCount": 233,
+      "neighbours": [
+        54,
+        89,
+        186,
+        250,
+        290,
+        427,
+        447
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 347,
+      "name": "Vertiyivka",
+      "seatTile": 60883,
+      "tileCount": 158,
+      "neighbours": [
+        31,
+        110,
+        449
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 348,
+      "name": "Asbach",
+      "seatTile": 63689,
+      "tileCount": 210,
+      "neighbours": [
+        0,
+        93,
+        168,
+        192,
+        398,
+        445
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 349,
+      "name": "Bulgneville",
+      "seatTile": 79148,
+      "tileCount": 191,
+      "neighbours": [
+        62,
+        111,
+        172,
+        232,
+        343
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 350,
+      "name": "Mala Vyska",
+      "seatTile": 76363,
+      "tileCount": 159,
+      "neighbours": [
+        10,
+        110,
+        203
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 351,
+      "name": "Le Palais-sur-Vienne",
+      "seatTile": 93543,
+      "tileCount": 249,
+      "neighbours": [
+        8,
+        66,
+        141,
+        201,
+        304,
+        416
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 352,
+      "name": "Anjala",
+      "seatTile": 2000,
+      "tileCount": 104,
+      "neighbours": [
+        76,
+        92
+      ],
+      "coastal": true,
+      "seaLinks": [
+        233
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 353,
+      "name": "Lyrkeia",
+      "seatTile": 144367,
+      "tileCount": 135,
+      "neighbours": [
+        23,
+        146,
+        163,
+        300
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 354,
+      "name": "Miory",
+      "seatTile": 34002,
+      "tileCount": 218,
+      "neighbours": [
+        16,
+        103,
+        138,
+        230,
+        255,
+        311
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 355,
+      "name": "Hammarkullen",
+      "seatTile": 19884,
+      "tileCount": 150,
+      "neighbours": [
+        75,
+        206,
+        218
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 356,
+      "name": "Karlstad",
+      "seatTile": 10097,
+      "tileCount": 210,
+      "neighbours": [
+        75,
+        98,
+        155,
+        197,
+        319,
+        383
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 357,
+      "name": "Grobenzell",
+      "seatTile": 79216,
+      "tileCount": 248,
+      "neighbours": [
+        44,
+        104,
+        153,
+        256,
+        377,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 358,
+      "name": "Muszyna",
+      "seatTile": 72105,
+      "tileCount": 214,
+      "neighbours": [
+        6,
+        115,
+        167,
+        414,
+        434,
+        443
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 359,
+      "name": "Neulewin",
+      "seatTile": 51387,
+      "tileCount": 211,
+      "neighbours": [
+        80,
+        123,
+        184,
+        362,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 360,
+      "name": "Saint-Jean-d'Angely",
+      "seatTile": 92489,
+      "tileCount": 198,
+      "neighbours": [
+        8,
+        83,
+        141,
+        297
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 361,
+      "name": "Penas de San Pedro",
+      "seatTile": 137879,
+      "tileCount": 182,
+      "neighbours": [
+        28,
+        64,
+        166,
+        186,
+        262,
+        447
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 362,
+      "name": "Zbaszynek",
+      "seatTile": 53985,
+      "tileCount": 205,
+      "neighbours": [
+        18,
+        123,
+        184,
+        196,
+        277,
+        359
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 363,
+      "name": "Dolni Bousov",
+      "seatTile": 65329,
+      "tileCount": 232,
+      "neighbours": [
+        73,
+        123,
+        196,
+        246,
+        378
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 364,
+      "name": "Asagiyakacik",
+      "seatTile": 141856,
+      "tileCount": 145,
+      "neighbours": [
+        1,
+        117,
+        142,
+        266,
+        310,
+        316
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 365,
+      "name": "Lisciano Niccone",
+      "seatTile": 109669,
+      "tileCount": 158,
+      "neighbours": [
+        14,
+        88,
+        140,
+        326,
+        458
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 366,
+      "name": "Goemec",
+      "seatTile": 133581,
+      "tileCount": 113,
+      "neighbours": [
+        52,
+        117,
+        316
+      ],
+      "coastal": true,
+      "seaLinks": [
+        289
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 367,
+      "name": "Drean",
+      "seatTile": 150895,
+      "tileCount": 167,
+      "neighbours": [
+        5,
+        112,
+        160,
+        318,
+        411
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 368,
+      "name": "Dubrowna",
+      "seatTile": 40231,
+      "tileCount": 204,
+      "neighbours": [
+        95,
+        132,
+        272,
+        303,
+        314,
+        335
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 369,
+      "name": "Kholm",
+      "seatTile": 24246,
+      "tileCount": 179,
+      "neighbours": [
+        45,
+        149,
+        335
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 370,
+      "name": "Sivrihisar",
+      "seatTile": 134154,
+      "tileCount": 170,
+      "neighbours": [
+        29,
+        70,
+        209,
+        404
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 371,
+      "name": "Vatra Moldovitei",
+      "seatTile": 82998,
+      "tileCount": 216,
+      "neighbours": [
+        30,
+        81,
+        159,
+        207,
+        268
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 372,
+      "name": "Skuodas",
+      "seatTile": 29802,
+      "tileCount": 176,
+      "neighbours": [
+        27,
+        116,
+        375
+      ],
+      "coastal": true,
+      "seaLinks": [
+        212
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 373,
+      "name": "Lyuban'",
+      "seatTile": 10313,
+      "tileCount": 169,
+      "neighbours": [
+        2,
+        149,
+        315,
+        402
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 374,
+      "name": "Blumenstein",
+      "seatTile": 88457,
+      "tileCount": 252,
+      "neighbours": [
+        62,
+        68,
+        189,
+        210,
+        232,
+        393
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 375,
+      "name": "Telsiai",
+      "seatTile": 31877,
+      "tileCount": 159,
+      "neighbours": [
+        27,
+        116,
+        198,
+        329,
+        372
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 376,
+      "name": "Martinska Ves",
+      "seatTile": 95272,
+      "tileCount": 252,
+      "neighbours": [
+        21,
+        101,
+        190,
+        195,
+        235,
+        342,
+        454
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 377,
+      "name": "Funes - Villnoess",
+      "seatTile": 89023,
+      "tileCount": 232,
+      "neighbours": [
+        44,
+        57,
+        139,
+        153,
+        357,
+        403
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 378,
+      "name": "Ortrand",
+      "seatTile": 59637,
+      "tileCount": 226,
+      "neighbours": [
+        37,
+        123,
+        216,
+        246,
+        359,
+        363
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 379,
+      "name": "Carapelle",
+      "seatTile": 121579,
+      "tileCount": 167,
+      "neighbours": [
+        41,
+        157,
+        215,
+        389
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 380,
+      "name": "San Antolin",
+      "seatTile": 110474,
+      "tileCount": 165,
+      "neighbours": [
+        20,
+        109,
+        202
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 381,
+      "name": "Geilo",
+      "seatTile": 3323,
+      "tileCount": 162,
+      "neighbours": [
+        11,
+        78,
+        245,
+        271
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 382,
+      "name": "Djidiouia",
+      "seatTile": 154939,
+      "tileCount": 107,
+      "neighbours": [
+        13,
+        107,
+        286
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 383,
+      "name": "Mullsjoe",
+      "seatTile": 18874,
+      "tileCount": 218,
+      "neighbours": [
+        55,
+        75,
+        155,
+        218,
+        356,
+        406
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 384,
+      "name": "Biharkeresztes",
+      "seatTile": 85532,
+      "tileCount": 245,
+      "neighbours": [
+        115,
+        122,
+        205,
+        228,
+        410,
+        434
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 385,
+      "name": "Novorzhev",
+      "seatTile": 24738,
+      "tileCount": 181,
+      "neighbours": [
+        45,
+        103,
+        188,
+        272,
+        275
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 386,
+      "name": "Carpinis",
+      "seatTile": 97423,
+      "tileCount": 232,
+      "neighbours": [
+        63,
+        122,
+        152,
+        207,
+        327,
+        424,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 387,
+      "name": "Guarda",
+      "seatTile": 126464,
+      "tileCount": 192,
+      "neighbours": [
+        51,
+        114,
+        170,
+        202,
+        436
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 388,
+      "name": "Opoczno",
+      "seatTile": 59716,
+      "tileCount": 230,
+      "neighbours": [
+        61,
+        147,
+        167,
+        340,
+        405,
+        442,
+        443
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 389,
+      "name": "Santa Maria A Vico",
+      "seatTile": 123629,
+      "tileCount": 137,
+      "neighbours": [
+        41,
+        157,
+        274,
+        379
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 390,
+      "name": "Slantsy",
+      "seatTile": 12334,
+      "tileCount": 170,
+      "neighbours": [
+        42,
+        156,
+        233,
+        275
+      ],
+      "coastal": true,
+      "seaLinks": [
+        76,
+        199
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 391,
+      "name": "Tauberbischofsheim",
+      "seatTile": 70424,
+      "tileCount": 201,
+      "neighbours": [
+        0,
+        104,
+        173,
+        279,
+        418
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 392,
+      "name": "Halfweg",
+      "seatTile": 52307,
+      "tileCount": 154,
+      "neighbours": [
+        53,
+        133,
+        308
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 393,
+      "name": "Gutach im Breisgau",
+      "seatTile": 79692,
+      "tileCount": 200,
+      "neighbours": [
+        62,
+        173,
+        189,
+        192,
+        374
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 394,
+      "name": "Hadzhidimovo",
+      "seatTile": 121164,
+      "tileCount": 202,
+      "neighbours": [
+        17,
+        129,
+        169,
+        220,
+        313
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 395,
+      "name": "Kilcock",
+      "seatTile": 47007,
+      "tileCount": 174,
+      "neighbours": [
+        91,
+        143,
+        288,
+        321
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 396,
+      "name": "Palma del Rio",
+      "seatTile": 144032,
+      "tileCount": 166,
+      "neighbours": [
+        54,
+        121,
+        176,
+        323,
+        427
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 397,
+      "name": "Lida",
+      "seatTile": 44294,
+      "tileCount": 196,
+      "neighbours": [
+        106,
+        128,
+        255,
+        309,
+        419
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 398,
+      "name": "Neede",
+      "seatTile": 54907,
+      "tileCount": 157,
+      "neighbours": [
+        53,
+        93,
+        168,
+        305,
+        308,
+        348
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 399,
+      "name": "Pommeret",
+      "seatTile": 77500,
+      "tileCount": 146,
+      "neighbours": [
+        25,
+        144,
+        181
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 400,
+      "name": "Junik",
+      "seatTile": 114927,
+      "tileCount": 202,
+      "neighbours": [
+        79,
+        135,
+        178,
+        247,
+        293
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 401,
+      "name": "Alestrup",
+      "seatTile": 27077,
+      "tileCount": 120,
+      "neighbours": [
+        56,
+        136,
+        191,
+        317
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 402,
+      "name": "Kobrinskoye",
+      "seatTile": 10298,
+      "tileCount": 186,
+      "neighbours": [
+        2,
+        149,
+        156,
+        188,
+        199,
+        373
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 403,
+      "name": "Saviore",
+      "seatTile": 92621,
+      "tileCount": 210,
+      "neighbours": [
+        44,
+        139,
+        241,
+        320,
+        377
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 404,
+      "name": "Altintas",
+      "seatTile": 135169,
+      "tileCount": 176,
+      "neighbours": [
+        70,
+        96,
+        142,
+        209,
+        310,
+        370
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 405,
+      "name": "Dabrowka",
+      "seatTile": 53019,
+      "tileCount": 200,
+      "neighbours": [
+        61,
+        65,
+        147,
+        187,
+        337,
+        388
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 406,
+      "name": "OEsterbymo",
+      "seatTile": 19920,
+      "tileCount": 182,
+      "neighbours": [
+        55,
+        119,
+        155,
+        234,
+        332,
+        383
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 407,
+      "name": "Bordesholm",
+      "seatTile": 42048,
+      "tileCount": 145,
+      "neighbours": [
+        72,
+        175,
+        191,
+        438
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 408,
+      "name": "Senonches",
+      "seatTile": 77029,
+      "tileCount": 181,
+      "neighbours": [
+        46,
+        124,
+        141,
+        296,
+        299,
+        304
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 409,
+      "name": "Polentinos",
+      "seatTile": 111018,
+      "tileCount": 183,
+      "neighbours": [
+        20,
+        67,
+        177
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 410,
+      "name": "Masloc",
+      "seatTile": 92753,
+      "tileCount": 195,
+      "neighbours": [
+        33,
+        122,
+        228,
+        327,
+        384
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 411,
+      "name": "Sidi Bou Rouis",
+      "seatTile": 153494,
+      "tileCount": 137,
+      "neighbours": [
+        5,
+        82,
+        160,
+        269,
+        330,
+        367
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 412,
+      "name": "Travnik",
+      "seatTile": 103544,
+      "tileCount": 177,
+      "neighbours": [
+        49,
+        195,
+        259,
+        342
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 413,
+      "name": "Alcoutim",
+      "seatTile": 145037,
+      "tileCount": 170,
+      "neighbours": [
+        3,
+        121,
+        170,
+        223
+      ],
+      "coastal": true,
+      "seaLinks": [
+        323
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 414,
+      "name": "Liptovske Sliace",
+      "seatTile": 74669,
+      "tileCount": 239,
+      "neighbours": [
+        47,
+        115,
+        167,
+        229,
+        340,
+        358
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 415,
+      "name": "Marchal",
+      "seatTile": 146637,
+      "tileCount": 169,
+      "neighbours": [
+        64,
+        176,
+        186,
+        427
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 416,
+      "name": "Puy-l'Eveque",
+      "seatTile": 102313,
+      "tileCount": 202,
+      "neighbours": [
+        8,
+        148,
+        201,
+        325,
+        351
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain",
+      "resource": "wheat"
+    },
+    {
+      "id": 417,
+      "name": "Cervien",
+      "seatTile": 45366,
+      "tileCount": 223,
+      "neighbours": [
+        16,
+        94,
+        132,
+        230,
+        243,
+        303
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 418,
+      "name": "Asselfingen",
+      "seatTile": 77138,
+      "tileCount": 185,
+      "neighbours": [
+        44,
+        104,
+        173,
+        357,
+        391
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 419,
+      "name": "Korelichi",
+      "seatTile": 45856,
+      "tileCount": 190,
+      "neighbours": [
+        16,
+        128,
+        243,
+        255,
+        397
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 420,
+      "name": "Marculesti",
+      "seatTile": 102114,
+      "tileCount": 169,
+      "neighbours": [
+        39,
+        126,
+        183,
+        292,
+        421
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 421,
+      "name": "Samuil",
+      "seatTile": 108813,
+      "tileCount": 218,
+      "neighbours": [
+        39,
+        126,
+        131,
+        226,
+        420,
+        446
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 422,
+      "name": "Tizi-n-Tleta",
+      "seatTile": 151885,
+      "tileCount": 122,
+      "neighbours": [
+        38,
+        276,
+        280
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 423,
+      "name": "Mardarivka",
+      "seatTile": 83049,
+      "tileCount": 202,
+      "neighbours": [
+        10,
+        86,
+        158,
+        203,
+        257,
+        265
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 424,
+      "name": "Dabaca",
+      "seatTile": 87104,
+      "tileCount": 210,
+      "neighbours": [
+        81,
+        122,
+        205,
+        207,
+        386
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 425,
+      "name": "Ostrow Lubelski",
+      "seatTile": 58713,
+      "tileCount": 214,
+      "neighbours": [
+        6,
+        65,
+        147,
+        162,
+        227
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 426,
+      "name": "Volodymyrets",
+      "seatTile": 59268,
+      "tileCount": 227,
+      "neighbours": [
+        48,
+        127,
+        128,
+        227,
+        283
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 427,
+      "name": "Montoro",
+      "seatTile": 141464,
+      "tileCount": 172,
+      "neighbours": [
+        54,
+        176,
+        186,
+        346,
+        396,
+        415
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 428,
+      "name": "Newmarket on Fergus",
+      "seatTile": 51107,
+      "tileCount": 102,
+      "neighbours": [
+        4,
+        145,
+        321
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 429,
+      "name": "Patna",
+      "seatTile": 35165,
+      "tileCount": 136,
+      "neighbours": [
+        77,
+        164,
+        222
+      ],
+      "coastal": true,
+      "seaLinks": [
+        143
+      ],
+      "terrain": "highland"
+    },
+    {
+      "id": 430,
+      "name": "Polianka",
+      "seatTile": 67028,
+      "tileCount": 200,
+      "neighbours": [
+        58,
+        127,
+        185,
+        283,
+        339
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland",
+      "resource": "wheat"
+    },
+    {
+      "id": 431,
+      "name": "Grantown on Spey",
+      "seatTile": 23309,
+      "tileCount": 116,
+      "neighbours": [
+        19,
+        137,
+        222,
+        291
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 432,
+      "name": "Boyton",
+      "seatTile": 63548,
+      "tileCount": 109,
+      "neighbours": [
+        120,
+        240
+      ],
+      "coastal": true,
+      "seaLinks": [
+        180
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 433,
+      "name": "Aloja",
+      "seatTile": 20553,
+      "tileCount": 173,
+      "neighbours": [
+        60,
+        130,
+        248,
+        298
+      ],
+      "coastal": true,
+      "seaLinks": [
+        329
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 434,
+      "name": "Trebisov",
+      "seatTile": 77275,
+      "tileCount": 206,
+      "neighbours": [
+        6,
+        115,
+        205,
+        358,
+        384
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 435,
+      "name": "Meliki",
+      "seatTile": 126820,
+      "tileCount": 156,
+      "neighbours": [
+        50,
+        129,
+        169,
+        281,
+        300
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 436,
+      "name": "Arroyo de la Luz",
+      "seatTile": 132665,
+      "tileCount": 197,
+      "neighbours": [
+        54,
+        114,
+        170,
+        223,
+        290,
+        387
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 437,
+      "name": "Bedale",
+      "seatTile": 41391,
+      "tileCount": 196,
+      "neighbours": [
+        69,
+        125,
+        194,
+        336
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 438,
+      "name": "Bispingen",
+      "seatTile": 49271,
+      "tileCount": 192,
+      "neighbours": [
+        72,
+        100,
+        175,
+        244,
+        407,
+        456
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 439,
+      "name": "Oliena",
+      "seatTile": 128213,
+      "tileCount": 100,
+      "neighbours": [
+        40,
+        324
+      ],
+      "coastal": true,
+      "seaLinks": [
+        118
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 440,
+      "name": "Vlasotince",
+      "seatTile": 111338,
+      "tileCount": 184,
+      "neighbours": [
+        79,
+        152,
+        169,
+        293,
+        313
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 441,
+      "name": "Esternay",
+      "seatTile": 75510,
+      "tileCount": 207,
+      "neighbours": [
+        32,
+        111,
+        124,
+        267,
+        299,
+        343
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 442,
+      "name": "Grabow",
+      "seatTile": 55055,
+      "tileCount": 193,
+      "neighbours": [
+        61,
+        105,
+        217,
+        340,
+        388
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 443,
+      "name": "Polaniec",
+      "seatTile": 65404,
+      "tileCount": 197,
+      "neighbours": [
+        6,
+        147,
+        167,
+        358,
+        388
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 444,
+      "name": "Kempsey",
+      "seatTile": 54801,
+      "tileCount": 162,
+      "neighbours": [
+        74,
+        125,
+        225,
+        294,
+        452
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 445,
+      "name": "Warstein",
+      "seatTile": 59056,
+      "tileCount": 187,
+      "neighbours": [
+        0,
+        168,
+        244,
+        279,
+        348,
+        456
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 446,
+      "name": "Odobesti",
+      "seatTile": 101574,
+      "tileCount": 203,
+      "neighbours": [
+        63,
+        126,
+        226,
+        268,
+        421,
+        459
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 447,
+      "name": "El Pedernoso",
+      "seatTile": 133226,
+      "tileCount": 167,
+      "neighbours": [
+        28,
+        186,
+        250,
+        346,
+        361
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 448,
+      "name": "Tekkekoey",
+      "seatTile": 151162,
+      "tileCount": 138,
+      "neighbours": [
+        1,
+        224
+      ],
+      "coastal": true,
+      "seaLinks": [
+        165
+      ],
+      "terrain": "plains"
+    },
+    {
+      "id": 449,
+      "name": "Litky",
+      "seatTile": 63451,
+      "tileCount": 192,
+      "neighbours": [
+        31,
+        110,
+        211,
+        287,
+        347
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 450,
+      "name": "Sand",
+      "seatTile": 9496,
+      "tileCount": 109,
+      "neighbours": [
+        11,
+        90,
+        179,
+        245
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "mountain"
+    },
+    {
+      "id": 451,
+      "name": "Newport",
+      "seatTile": 55861,
+      "tileCount": 148,
+      "neighbours": [
+        12,
+        182,
+        225,
+        237,
+        452
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains",
+      "resource": "wheat"
+    },
+    {
+      "id": 452,
+      "name": "Basingstoke",
+      "seatTile": 60490,
+      "tileCount": 184,
+      "neighbours": [
+        74,
+        182,
+        225,
+        444,
+        451
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 453,
+      "name": "Aura",
+      "seatTile": 2466,
+      "tileCount": 82,
+      "neighbours": [
+        15,
+        150
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 454,
+      "name": "Ribnica na Pohorju",
+      "seatTile": 89583,
+      "tileCount": 205,
+      "neighbours": [
+        21,
+        190,
+        236,
+        284,
+        376
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 455,
+      "name": "Strzeleczki",
+      "seatTile": 65361,
+      "tileCount": 190,
+      "neighbours": [
+        47,
+        105,
+        196,
+        285,
+        340
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 456,
+      "name": "Gross Ippener",
+      "seatTile": 49770,
+      "tileCount": 203,
+      "neighbours": [
+        72,
+        168,
+        244,
+        305,
+        438,
+        445
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 457,
+      "name": "Dale",
+      "seatTile": 2264,
+      "tileCount": 128,
+      "neighbours": [
+        11,
+        179
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "highland"
+    },
+    {
+      "id": 458,
+      "name": "Semproniano",
+      "seatTile": 113273,
+      "tileCount": 152,
+      "neighbours": [
+        14,
+        140,
+        365
+      ],
+      "coastal": true,
+      "seaLinks": [],
+      "terrain": "plains"
+    },
+    {
+      "id": 459,
+      "name": "Ocolna",
+      "seatTile": 106201,
+      "tileCount": 235,
+      "neighbours": [
+        17,
+        63,
+        152,
+        226,
+        313,
+        386,
+        446
+      ],
+      "coastal": false,
+      "seaLinks": [],
+      "terrain": "highland"
+    }
+  ],
+  "seaCrossings": [
+    {
+      "a": 24,
+      "b": 161,
+      "fromTile": 32791,
+      "toTile": 31761
+    },
+    {
+      "a": 40,
+      "b": 118,
+      "fromTile": 122534,
+      "toTile": 120986
+    },
+    {
+      "a": 71,
+      "b": 270,
+      "fromTile": 141188,
+      "toTile": 141185
+    },
+    {
+      "a": 323,
+      "b": 341,
+      "fromTile": 154867,
+      "toTile": 156415
+    },
+    {
+      "a": 96,
+      "b": 200,
+      "fromTile": 123290,
+      "toTile": 122255
+    },
+    {
+      "a": 180,
+      "b": 432,
+      "fromTile": 58388,
+      "toTile": 60452
+    },
+    {
+      "a": 52,
+      "b": 289,
+      "fromTile": 127911,
+      "toTile": 125846
+    },
+    {
+      "a": 329,
+      "b": 433,
+      "fromTile": 25187,
+      "toTile": 23642
+    },
+    {
+      "a": 41,
+      "b": 88,
+      "fromTile": 113822,
+      "toTile": 112271
+    },
+    {
+      "a": 24,
+      "b": 218,
+      "fromTile": 30724,
+      "toTile": 28663
+    },
+    {
+      "a": 289,
+      "b": 366,
+      "fromTile": 127903,
+      "toTile": 129970
+    },
+    {
+      "a": 118,
+      "b": 439,
+      "fromTile": 120986,
+      "toTile": 123567
+    },
+    {
+      "a": 76,
+      "b": 156,
+      "fromTile": 4604,
+      "toTile": 7186
+    },
+    {
+      "a": 35,
+      "b": 323,
+      "fromTile": 156934,
+      "toTile": 154352
+    },
+    {
+      "a": 24,
+      "b": 317,
+      "fromTile": 32255,
+      "toTile": 30187
+    },
+    {
+      "a": 113,
+      "b": 182,
+      "fromTile": 62072,
+      "toTile": 60004
+    },
+    {
+      "a": 212,
+      "b": 372,
+      "fromTile": 37018,
+      "toTile": 34442
+    },
+    {
+      "a": 34,
+      "b": 336,
+      "fromTile": 47047,
+      "toTile": 44988
+    },
+    {
+      "a": 129,
+      "b": 300,
+      "fromTile": 128376,
+      "toTile": 130952
+    },
+    {
+      "a": 57,
+      "b": 326,
+      "fromTile": 95742,
+      "toTile": 98835
+    },
+    {
+      "a": 52,
+      "b": 200,
+      "fromTile": 127914,
+      "toTile": 124302
+    },
+    {
+      "a": 72,
+      "b": 305,
+      "fromTile": 44610,
+      "toTile": 45119
+    },
+    {
+      "a": 200,
+      "b": 344,
+      "fromTile": 123285,
+      "toTile": 126898
+    },
+    {
+      "a": 130,
+      "b": 322,
+      "fromTile": 9715,
+      "toTile": 6100
+    },
+    {
+      "a": 71,
+      "b": 157,
+      "fromTile": 137064,
+      "toTile": 133449
+    },
+    {
+      "a": 298,
+      "b": 322,
+      "fromTile": 10226,
+      "toTile": 6098
+    },
+    {
+      "a": 69,
+      "b": 137,
+      "fromTile": 31576,
+      "toTile": 27448
+    },
+    {
+      "a": 92,
+      "b": 130,
+      "fromTile": 5078,
+      "toTile": 9207
+    },
+    {
+      "a": 76,
+      "b": 390,
+      "fromTile": 4602,
+      "toTile": 8728
+    },
+    {
+      "a": 15,
+      "b": 298,
+      "fromTile": 6608,
+      "toTile": 10738
+    },
+    {
+      "a": 19,
+      "b": 137,
+      "fromTile": 17633,
+      "toTile": 20735
+    },
+    {
+      "a": 199,
+      "b": 390,
+      "fromTile": 5121,
+      "toTile": 8728
+    },
+    {
+      "a": 165,
+      "b": 448,
+      "fromTile": 150660,
+      "toTile": 152716
+    },
+    {
+      "a": 92,
+      "b": 233,
+      "fromTile": 4566,
+      "toTile": 9211
+    },
+    {
+      "a": 71,
+      "b": 151,
+      "fromTile": 142736,
+      "toTile": 145825
+    },
+    {
+      "a": 77,
+      "b": 143,
+      "fromTile": 34637,
+      "toTile": 38760
+    },
+    {
+      "a": 143,
+      "b": 429,
+      "fromTile": 39795,
+      "toTile": 36707
+    },
+    {
+      "a": 241,
+      "b": 258,
+      "fromTile": 103441,
+      "toTile": 104463
+    },
+    {
+      "a": 182,
+      "b": 296,
+      "fromTile": 63090,
+      "toTile": 68254
+    },
+    {
+      "a": 129,
+      "b": 220,
+      "fromTile": 128907,
+      "toTile": 124269
+    },
+    {
+      "a": 323,
+      "b": 413,
+      "fromTile": 151244,
+      "toTile": 148139
+    },
+    {
+      "a": 233,
+      "b": 352,
+      "fromTile": 9218,
+      "toTile": 3542
+    },
+    {
+      "a": 120,
+      "b": 180,
+      "fromTile": 63540,
+      "toTile": 57864
+    },
+    {
+      "a": 74,
+      "b": 144,
+      "fromTile": 64093,
+      "toTile": 69769
+    },
+    {
+      "a": 174,
+      "b": 23,
+      "fromTile": 157280,
+      "toTile": 152113
+    },
+    {
+      "a": 118,
+      "b": 14,
+      "fromTile": 111700,
+      "toTile": 109132
+    }
+  ],
+  "mountainPasses": [
+    {
+      "a": 9,
+      "b": 135
+    },
+    {
+      "a": 242,
+      "b": 56
+    },
+    {
+      "a": 67,
+      "b": 297
+    }
+  ],
+  "generatedAt": "2026-12-07T19:33:54.855Z"
+}

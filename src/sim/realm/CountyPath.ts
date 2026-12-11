@@ -94,13 +94,16 @@ function retrace(cameFrom: Map<number, number>, from: number, to: number): numbe
  * control in `RealmSimulation.step`). Such a county still gets a time of its
  * own, so it can be chosen as a target; nothing beyond it is reached through
  * it. `origin` itself is never treated as a halt.
+ *
+ * `within` stops the sweep at that many ticks, for questions that only care
+ * about the neighbourhood.
  */
 export function countyTravelTicks(
   map: CountyMap,
   origin: number,
-  options: { direction?: 'from' | 'to'; passable?: Passable; halts?: Passable } = {},
+  options: { direction?: 'from' | 'to'; passable?: Passable; halts?: Passable; within?: number } = {},
 ): Map<number, number> {
-  const { direction = 'from', passable, halts } = options;
+  const { direction = 'from', passable, halts, within = Infinity } = options;
   const time = new Map<number, number>([[origin, 0]]);
   const settled = new Set<number>();
   const frontier: number[] = [origin];
@@ -119,6 +122,7 @@ export function countyTravelTicks(
       if (passable && !passable(neighbour)) continue;
       const leg = direction === 'from' ? legTicks(map, current, neighbour) : legTicks(map, neighbour, current);
       const next = time.get(current)! + leg;
+      if (next > within) continue;
       const known = time.get(neighbour);
       if (known !== undefined && known <= next) continue;
       if (known === undefined) frontier.push(neighbour);

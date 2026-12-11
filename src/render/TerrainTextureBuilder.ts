@@ -1,4 +1,5 @@
 import { BufferImageSource, Texture } from 'pixi.js';
+import { NO_COUNTY } from '../sim/realm/CountyMap';
 import { isLand, Terrain } from '../sim/TileMap';
 
 type Rgb = readonly [number, number, number];
@@ -81,7 +82,18 @@ const FLECK_STRENGTH: Record<number, number> = {
  * it as a single GPU texture -- the perf-critical path for rendering a large
  * per-pixel grid without one sprite per tile.
  */
-export function buildTerrainTexture(terrain: Uint8Array, width: number, height: number): Texture {
+/** How far land outside the playable map is pulled toward grey, and darkened — it frames the board without inviting anyone onto it. */
+const FOREIGN_GREY_MIX = 0.7;
+const FOREIGN_DARKEN = 0.6;
+const FOREIGN_HATCH_SPACING = 4;
+const FOREIGN_HATCH_DARKEN = 0.45;
+
+/**
+ * Paints the terrain. With `countyIds`, land that belongs to no county —
+ * the neighbouring countries around a one-nation map — is drawn greyed and
+ * dark, so it reads plainly as off the board.
+ */
+export function buildTerrainTexture(terrain: Uint8Array, width: number, height: number, countyIds?: Uint16Array): Texture {
   const rgba = new Uint8Array(width * height * 4);
   const distance = distanceToCoast(terrain, width, height);
 
@@ -111,6 +123,22 @@ export function buildTerrainTexture(terrain: Uint8Array, width: number, height: 
         r += tr;
         g += tg;
         b += tb;
+      }
+    }
+
+    if (countyIds && isLand(type) && countyIds[i] === NO_COUNTY) {
+      const grey = r * 0.299 + g * 0.587 + b * 0.114;
+      r = (r * (1 - FOREIGN_GREY_MIX) + grey * FOREIGN_GREY_MIX) * FOREIGN_DARKEN;
+      g = (g * (1 - FOREIGN_GREY_MIX) + grey * FOREIGN_GREY_MIX) * FOREIGN_DARKEN;
+      b = (b * (1 - FOREIGN_GREY_MIX) + grey * FOREIGN_GREY_MIX) * FOREIGN_DARKEN;
+      // A diagonal hatch, the mapmaker's mark for "not part of the territory" —
+      // so it reads as off the board even beside fogged land that's darker still.
+      const x = i % width;
+      const y = (i - x) / width;
+      if ((x + y) % FOREIGN_HATCH_SPACING === 0) {
+        r *= FOREIGN_HATCH_DARKEN;
+        g *= FOREIGN_HATCH_DARKEN;
+        b *= FOREIGN_HATCH_DARKEN;
       }
     }
 

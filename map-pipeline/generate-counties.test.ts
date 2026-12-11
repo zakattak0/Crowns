@@ -23,11 +23,11 @@ describe('generateCounties terrain and resources', () => {
     expect(counties.length).toBeGreaterThan(0);
 
     for (const county of counties) {
-      // Every county here is either entirely in the mountain half or the
-      // plains half (counties are contiguous blobs, and the terrain split is
-      // a hard vertical line), so the tag should never be ambiguous.
-      expect(['mountain', 'plains']).not.toContain(undefined);
-      expect(county.terrain === Terrain.Mountain || county.terrain === Terrain.Plains).toBe(true);
+      // Counties wholly on one side of the hard plains/mountain line take
+      // that side's terrain. One straddling the line with its seat out on the
+      // plains is foothill country — Highland, not an impassable range.
+      expect([Terrain.Mountain, Terrain.Plains, Terrain.Highland]).toContain(county.terrain);
+      if (county.terrain === Terrain.Highland) expect(terrain[county.seatTile]).toBe(Terrain.Plains);
     }
 
     const mountainCounties = counties.filter((c) => c.terrain === Terrain.Mountain);

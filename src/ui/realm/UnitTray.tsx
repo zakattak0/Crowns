@@ -1,5 +1,15 @@
 import { PLAYER_ID } from '../../render/RealmSession';
-import { useRealmStore } from '../state/realmStore';
+import { UNIT_TYPES, type UnitType } from '../../sim/realm/UnitTypes';
+import { UNIT_ICON } from '../art';
+import { useRealmStore, type ArmyView } from '../state/realmStore';
+import { useTutorialTarget } from './Tutorial';
+
+/** The troop type a host is mostly made of — what its chip shows. Plain Infantry when the mix isn't known. */
+function mainType(army: ArmyView): UnitType {
+  const composition = army.composition;
+  if (!composition) return 'infantry';
+  return UNIT_TYPES.reduce((best, type) => ((composition[type] ?? 0) > (composition[best] ?? 0) ? type : best), 'infantry' as UnitType);
+}
 
 /**
  * Every one of the crown's own units, armies and colonists alike, in one
@@ -13,12 +23,11 @@ export function UnitTray() {
   const settlers = useRealmStore((s) => s.settlers);
   const selectedArmy = useRealmStore((s) => s.selectedArmy);
   const selectedSettler = useRealmStore((s) => s.selectedSettler);
-  const waitingArmies = useRealmStore((s) => s.waitingArmies);
-  const waitingSettlers = useRealmStore((s) => s.waitingSettlers);
   const selectArmy = useRealmStore((s) => s.selectArmy);
   const selectSettler = useRealmStore((s) => s.selectSettler);
   const selectCounty = useRealmStore((s) => s.selectCounty);
   const panToCounty = useRealmStore((s) => s.panToCounty);
+  const pointedAt = useTutorialTarget('unit-tray');
 
   const ownArmies = Object.values(armies)
     .filter((army) => army.ownerId === PLAYER_ID)
@@ -35,48 +44,51 @@ export function UnitTray() {
   };
 
   return (
-    <div className="unit-tray">
+    <div className={`unit-tray${pointedAt ? ' tutorial-target' : ''}`}>
       {ownArmies.map((army) => {
         const marching = army.route.length > 0;
-        const waiting = waitingArmies.has(army.id);
         return (
           <button
             key={`army-${army.id}`}
             type="button"
             className={`unit-tray__chip${selectedArmy === army.id ? ' unit-tray__chip--selected' : ''}`}
-            title={`${Math.round(army.men)} men${marching ? ' · marching' : waiting ? ' · waiting' : ''}`}
+            title={`${Math.round(army.men)} men${marching ? ' · marching' : ''}`}
             onClick={() => {
               selectArmy(army.id);
               jumpTo(army.countyId);
             }}
           >
-            <span className="unit-tray__icon">⚔️</span>
+            <img className="unit-tray__icon" src={UNIT_ICON[mainType(army)]} alt="Host" width={26} height={26} />
             <span className="unit-tray__label">{Math.round(army.men)}</span>
-            {marching ? <span className="unit-tray__badge">➜</span> : waiting ? <span className="unit-tray__badge">✓</span> : null}
+            <StatusDot marching={marching} />
           </button>
         );
       })}
       {ownSettlers.map((settler) => {
         const marching = settler.route.length > 0;
-        const waiting = waitingSettlers.has(settler.id);
         const isWorker = settler.role === 'worker';
         return (
           <button
             key={`settler-${settler.id}`}
             type="button"
             className={`unit-tray__chip${selectedSettler === settler.id ? ' unit-tray__chip--selected' : ''}`}
-            title={`${isWorker ? 'Worker' : 'Settlers'}${marching ? ' · marching' : waiting ? ' · waiting' : ''}`}
+            title={`${isWorker ? 'Worker' : 'Settlers'}${marching ? ' · marching' : ''}`}
             onClick={() => {
               selectSettler(settler.id);
               jumpTo(settler.countyId);
             }}
           >
-            <span className="unit-tray__icon">{isWorker ? '🛠️' : '🧑‍🌾'}</span>
-            <span className="unit-tray__label">{isWorker ? 'Worker' : 'Settlers'}</span>
-            {marching ? <span className="unit-tray__badge">➜</span> : waiting ? <span className="unit-tray__badge">✓</span> : null}
+            <img className="unit-tray__icon" src={UNIT_ICON[isWorker ? 'worker' : 'settlers']} alt="" width={26} height={26} />
+            <span className="unit-tray__label unit-tray__label--word">{isWorker ? 'Worker' : 'Settlers'}</span>
+            <StatusDot marching={marching} />
           </button>
         );
       })}
     </div>
   );
+}
+
+/** A gold dot for a unit on the road; nothing for one standing still. */
+function StatusDot({ marching }: { marching: boolean }) {
+  return marching ? <span className="unit-tray__badge unit-tray__badge--marching" /> : null;
 }

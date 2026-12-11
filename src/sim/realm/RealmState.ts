@@ -1,6 +1,6 @@
 import type { PlayerId } from '../Game';
 import type { CountyMap } from './CountyMap';
-import { type CountyState, type Kingdom, UNCLAIMED } from './Realm';
+import { type CountyState, type Kingdom, type SettlementTier, TIER_ORDER, UNCLAIMED } from './Realm';
 
 /**
  * Who holds what, and what stands on it. Ownership lives on the county, and
@@ -73,6 +73,30 @@ export class RealmState {
   }
 
   /** Settlements a kingdom administers, founded or conquered. */
+  /** How many of a crown's settlements stand at this tier or above — what makes its next one that big dearer. */
+  settlementsAtLeast(playerId: PlayerId, tier: SettlementTier): number {
+    const rank = TIER_ORDER.indexOf(tier);
+    let count = 0;
+    for (const countyId of this.countiesOf(playerId)) {
+      const settlement = this.county(countyId)?.settlement;
+      if (settlement && TIER_ORDER.indexOf(settlement.tier) >= rank) count++;
+    }
+    return count;
+  }
+
+  /**
+   * A settlement on land bordering this county, if any — anyone's. A new
+   * village needs open country around it: settlements can't stand cheek by
+   * jowl, so where to plant one is a real choice and the map never fills
+   * up with them.
+   */
+  neighbouringSettlement(countyId: number): number | undefined {
+    for (const neighbour of this.map.info(countyId)?.neighbours ?? []) {
+      if (this.county(neighbour)?.settlement) return neighbour;
+    }
+    return undefined;
+  }
+
   settlementCount(playerId: PlayerId): number {
     let total = 0;
     for (const countyId of this.countiesOf(playerId)) {

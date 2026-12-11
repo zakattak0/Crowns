@@ -1,9 +1,9 @@
-import { Era, ERA_ORDER } from './Technology';
+import { SettlementTier, tierAtLeast } from './Realm';
 import { TICKS_PER_TURN } from './Turns';
 
 /**
- * The ordinary buildings a settlement raises for itself as its crown moves
- * through the eras — one per era, unlike a wonder: any number of a crown's
+ * The ordinary buildings a settlement raises for itself, more of them open
+ * to it as it grows from village to town to city — unlike a wonder: any number of a crown's
  * settlements may each raise their own copy, and any number of crowns may
  * raise the same one. Gold alone, like a castle, and it takes several turns
  * the same way raising a castle or a wonder does.
@@ -17,14 +17,15 @@ export const BuildingId = {
 export type BuildingId = (typeof BuildingId)[keyof typeof BuildingId];
 
 /**
- * Deliberately a flatter set of effects than a tech's, the same way a
+ * Deliberately a flat set of effects, the same way a
  * monument's is — one simple, permanent bonus to *this* county alone, not a
  * kingdom-wide one. `siegeDefense` is distinct from a castle's garrison
- * bonus (from Fortification or the Grand Cathedral): it doesn't make the
+ * bonus (from the Grand Cathedral): it doesn't make the
  * garrison bigger, it makes a siege wear it down slower.
  */
 export type BuildingEffect =
-  | { kind: 'growth'; bonus: number }
+  /** Faster growth, and room for more people — a Granary pays off at once, even in a full settlement. */
+  | { kind: 'growth'; bonus: number; capacityBonus: number }
   | { kind: 'tax'; bonus: number }
   | { kind: 'siegeDefense'; bonus: number }
   | { kind: 'production'; bonus: number };
@@ -32,8 +33,8 @@ export type BuildingEffect =
 export interface BuildingDef {
   id: BuildingId;
   name: string;
-  /** The era a crown has to have reached before this building may be raised. */
-  era: Era;
+  /** The smallest settlement that may raise it. */
+  tier: SettlementTier;
   description: string;
   goldCost: number;
   buildTicks: number;
@@ -44,16 +45,16 @@ export const BUILDINGS: BuildingDef[] = [
   {
     id: BuildingId.Granary,
     name: 'Granary',
-    era: Era.Ancient,
-    description: 'Stores against a lean season. +35% population growth here, forever.',
+    tier: SettlementTier.Village,
+    description: 'Stores against a lean season. Room for 25% more people here, and +35% population growth, forever.',
     goldCost: 140,
     buildTicks: 5 * TICKS_PER_TURN,
-    effect: { kind: 'growth', bonus: 0.35 },
+    effect: { kind: 'growth', bonus: 0.35, capacityBonus: 0.25 },
   },
   {
     id: BuildingId.Marketplace,
     name: 'Marketplace',
-    era: Era.Classical,
+    tier: SettlementTier.Town,
     description: 'Trade drawn through the settlement itself. +30% tax income here, forever.',
     goldCost: 220,
     buildTicks: 6 * TICKS_PER_TURN,
@@ -62,7 +63,7 @@ export const BUILDINGS: BuildingDef[] = [
   {
     id: BuildingId.Walls,
     name: 'Walls',
-    era: Era.Medieval,
+    tier: SettlementTier.City,
     description: 'Stone raised around the settlement itself, not just the castle. A siege here wears the garrison down 40% slower.',
     goldCost: 300,
     buildTicks: 7 * TICKS_PER_TURN,
@@ -71,8 +72,8 @@ export const BUILDINGS: BuildingDef[] = [
   {
     id: BuildingId.Workshop,
     name: 'Workshop',
-    era: Era.Renaissance,
-    description: 'Tools and trades organized under one roof. +50% Production here, forever.',
+    tier: SettlementTier.Town,
+    description: 'Tools and trades organized under one roof. +50% Production here, forever, and a Town with one may muster Catapults.',
     goldCost: 380,
     buildTicks: 8 * TICKS_PER_TURN,
     effect: { kind: 'production', bonus: 0.5 },
@@ -83,10 +84,9 @@ export function findBuilding(id: string): BuildingDef | undefined {
   return BUILDINGS.find((building) => building.id === id);
 }
 
-/** Every building a crown that has reached this era may raise. */
-export function buildingsAvailableIn(era: Era): BuildingDef[] {
-  const eraIndex = ERA_ORDER.indexOf(era);
-  return BUILDINGS.filter((building) => ERA_ORDER.indexOf(building.era) <= eraIndex);
+/** Every building a settlement of this tier may raise. */
+export function buildingsAvailableIn(tier: SettlementTier | undefined): BuildingDef[] {
+  return BUILDINGS.filter((building) => tierAtLeast(tier, building.tier));
 }
 
 /** Combined population-growth bonus from whatever a county's settlement has built. */
@@ -95,6 +95,16 @@ export function growthBonusFrom(buildings?: ReadonlySet<string>): number {
   let bonus = 0;
   for (const building of BUILDINGS) {
     if (buildings.has(building.id) && building.effect.kind === 'growth') bonus += building.effect.bonus;
+  }
+  return bonus;
+}
+
+/** Combined extra population capacity from whatever a county's settlement has built, as a share of its tier's own. */
+export function capacityBonusFrom(buildings?: ReadonlySet<string>): number {
+  if (!buildings) return 0;
+  let bonus = 0;
+  for (const building of BUILDINGS) {
+    if (buildings.has(building.id) && building.effect.kind === 'growth') bonus += building.effect.capacityBonus;
   }
   return bonus;
 }
@@ -127,4 +137,14 @@ export function productionBonusFrom(buildings?: ReadonlySet<string>): number {
     if (buildings.has(building.id) && building.effect.kind === 'production') bonus += building.effect.bonus;
   }
   return bonus;
+}
+
+/**
+ * How many people a settlement can hold: its tier's capacity, plus whatever
+ * its buildings add (a Granary). Growth fills toward this; the bar for
+ * raising it a tier stays the tier's own capacity, so a Granary also gets a
+ * settlement there sooner.
+ */
+export function populationCapOf(tierCap: number, buildings?: ReadonlySet<string>): number {
+  return tierCap * (1 + capacityBonusFrom(buildings));
 }

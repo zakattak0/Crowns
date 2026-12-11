@@ -25,3 +25,5 @@ map-pipeline/.cache
 *.njsproj
 *.sln
 *.sw?
+CLAUDE.md
+.gitignore

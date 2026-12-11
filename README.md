@@ -1,8 +1,9 @@
 # Crowns
 
 A single-player, browser-based medieval strategy game. You take one county,
-raise a village in it, and try to make a kingdom out of the result — turn by
-turn, against rival crowns who play by exactly the same rules you do.
+raise a village in it, and try to make a kingdom out of the result — in
+pausable real time, against rival crowns who play by exactly the same rules
+you do.
 
 ## Running it
 
@@ -15,56 +16,64 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Dev server |
-| `npm run build` | Typecheck + production build |
+| `npm run build` | Typecheck + production build into `dist/` (static files; host anywhere — set `base` in `vite.config.ts` if served from a subpath) |
 | `npm test` | Unit tests (Vitest) |
 | `npm run lint` | Lint (oxlint) |
 | `npm run build-maps` | Recompile the maps and their counties |
+| `npm run balance-probe` | Play AI-only games and print the averages (see [Balance probe](#balance-probe)) |
 
 ## Playing
 
-1. **Choose your seat.** Click any county (mountains excepted — see
-   [Terrain](#terrain)). It becomes yours, with a **village** already standing
-   in it, and every rival's starting village appears at the same moment —
-   nothing waits for a turn to end before it's shown.
-2. **Govern.** Selecting a county opens its panel. In your own lands you can
-   found a village on empty ground (a settler has to be standing on it first —
-   see [Settlers & Workers](#settlers--workers)), raise a village to a **town**
-   and a town to a **city**, build a **castle**, raise a **wonder** (see
-   [Monuments](#monuments)), or summon the levy.
-3. **Research.** A chip in the top banner names your crown's era and what it's
-   researching. Pick a tech every turn you can — Research accumulates whether
-   you've chosen a target or not, and goes to waste if you haven't. A warning
-   appears above the End Turn button, and ending a turn with nothing chosen
-   asks you to confirm it.
+1. **Choose a map and your realm.** Europe, the United States or Japan, in three
+   sizes, then your realm's name, banner colour and how many rival crowns.
+2. **Choose your seat.** Click any county (mountains excepted — see
+   [Terrain](#terrain)). It becomes yours, with a **village** of 500 people
+   and 250 gold. Rivals are seated at the same moment, each with about the
+   same open land within reach. The game starts paused.
+3. **Govern.** Selecting a county opens its panel. In your own lands you can
+   raise a village to a **town** and a town to a **city**, raise buildings and
+   **wonders**, build a **castle**, train settlers and workers, or summon the
+   levy.
 4. **Muster.** An army is people who have stopped farming: the levy comes out
-   of your settlements' population, costs gold to call up, and costs more gold
-   every turn it stays in the field. Choose how many men to raise and how to
-   split them across unit types (see [Unit types](#unit-types)) — then wait,
-   because they have to gather in from the villages.
-5. **March.** **Click an army** on the map to pick it up — clicking anywhere in
-   the county it stands in works too, so you never have to hunt for a marker —
-   then **right-click** wherever you want it. It finds its own road and draws
-   it immediately, dashed, with the destination ringed; hovering shows the
-   road before you commit to it. Clicking a county with several of your hosts
-   cycles through them (up to three may stand together before they fold down
-   into fewer, larger hosts). Armies cross water only at the **straits** drawn
-   on the map and never enter a **mountain** county at all, so a route with
-   neither answers with *"no road leads there"* however close it looks.
-6. **End the turn.** Nothing the world does happens until you do — orders you
-   give take effect the instant you give them, but armies only march, sieges
-   only grind on, and settlements only grow once you press **End Turn**.
-7. **Make war.** You cannot march into another crown's land until you declare
-   war on them, from the panel of any county they hold. A war you start is
-   yours to end: nobody can call it off without your agreement.
-8. **Win.** Hold the greater part of the map, or outlast every rival.
+   of your settlements' population, costs gold to call up, and costs gold
+   every month it stays in the field. Choose how many men, and how many of
+   them are Cavalry or Catapults where the settlement can raise those (see
+   [Unit types](#unit-types)) — then wait, because they have to gather.
+5. **March.** **Click an army** to pick it up, then **right-click** where you
+   want it. It finds its own road and draws it, dashed, with the destination
+   ringed; hovering shows the road before you commit. Armies cross water only
+   at the **straits** drawn on the map and never enter a **mountain** county.
+   Marching into unclaimed open land claims it.
+6. **Make war.** You cannot march into another crown's land until you declare
+   war on them, from the panel of any county they hold.
+7. **Win.** Hold 30% of the map's open land, outlast every rival, or hold
+   the most land when the reign's 150 months run out (see
+   [Winning](#winning)).
+
+New players can take the **tutorial** from the start screen: a guided first
+reign on small Europe that asks for one thing at a time — raise an army,
+march it into open land to claim it, then train a settler and found a second
+village — outlines exactly where on screen to do each, and moves on as soon
+as it's done. It's offered prominently until it has been played or skipped once.
 
 A **debug mode** (the backtick key, or a checkbox in the pause menu) lifts fog
-of war and lets you inspect the whole map freely, for testing.
+of war and adds gold and iron grants to the pause menu, for testing. It exists
+only in the dev server (`npm run dev`); production builds leave it out.
+
+### Time
+
+Play is real time with pause. **Space** pauses and resumes; **1**, **2** and
+**3** set the speed: 1×, 2× and 5×. At 1× a game month takes 15 seconds, so a
+march leg or a battle can be watched and answered; 5× (a month in 3 seconds)
+is for the quiet stretches. A 150-month match runs about 35–40 minutes at 1×.
+Orders take effect the instant you give them, paused or not.
+A month is 36 simulation ticks — about how long one march leg takes. Rival
+crowns decide their orders once a month, at the month's end.
 
 ### Counties
 
 Territory is owned by the **county**, never by the pixel. A map is carved
-offline into a few hundred counties of broadly similar size — Europe (Small)
+offline into a few hundred counties of broadly similar size — Europe at Normal size
 has 276 — by growing a Voronoi partition over land with multi-source BFS and
 then relaxing it so the sizes even out. Growing them by BFS is what keeps
 every county a single connected blob rather than a scatter of tiles.
@@ -79,18 +88,16 @@ it, one across a strait, or one across a mountain pass.
 Every county is **Plains**, **Highland**, or **Mountain**, decided by the
 actual mix of tiles underneath it, with real mountain ranges — the Alps, the
 Pyrenees, the Carpathians, and others — biasing where the rugged ground
-actually falls. A few counties also sit on real farmland (the Po Valley, the
-Paris Basin, East Anglia, and others), marked with a wheat icon: **+30%**
-population growth.
+falls. A few counties also sit on real farmland (the Po Valley, the Paris
+Basin, East Anglia, and others), marked with a wheat icon: a Worker can raise
+a **Farm** there.
 
-Highland slows a march to **1.5×** the ordinary time. Mountain is a wall, not
-a slow road: no army or settler may ever enter one, found a settlement there,
-or start a game there. Making a whole county impassable risks the same thing
-sea gaps once did — a region walled off from the rest of the map for good —
-so wherever a mountain range would otherwise cut the map in two, a **pass** is
-carved automatically: a direct link between the two counties on either side,
-bypassing the mountain itself, so the range narrows the map instead of
-dividing it. The mountain county stays genuinely unenterable either way.
+Highland slows a march to **1.5×** the ordinary time and feeds fewer men (see
+[Supply](#supply)). Mountain is a wall, not a slow road: no army or settler
+may ever enter one, found a settlement there, or start a game there. Wherever
+a mountain range would otherwise cut the map in two, a **pass** is carved
+automatically: a direct link between the two counties on either side, so the
+range narrows the map instead of dividing it.
 
 ### Straits
 
@@ -115,248 +122,217 @@ Ferrying a host over takes close to twice as long as marching the same step, so
 a strait is a real obstacle rather than another road -- and a shore facing a
 hostile crossing counts as a frontier, worth walling.
 
-### Turns
-
-Play is turn-based. Orders — founding, mustering, marching, research, building
-— take effect the instant you give them, which is also the instant you're told
-about it; nothing waits for a tick to confirm it happened. Pressing **End
-Turn** is what advances the world itself: 36 ticks resolve at once, which is
-roughly how long a march leg takes, so most orders play out over about a
-turn. An unwalled county falls to occupation after about **two turns** held
-down; breaking a castle's walls under siege takes roughly four.
-
-Every rival crown decides its own orders partway through the same batch of
-ticks your turn resolves, so ending a turn is "everyone acts, then you see the
-result" rather than a separate AI phase.
-
 ### Resources
 
-A crown banks three things: **Gold**, taxed from its settlements and spent on
-everything from founding a village to raising a wonder; **Research**, spent on
-the tech tree; and **Iron**, a mined strategic material only Cavalry and Siege
-Engines need to be armed with at all. There is deliberately no shelf of
-building materials — every building runs on gold alone, so Research and Iron
-stay the answer to "what makes one army different to raise," not one more
-thing to budget for every village.
+A crown banks two things: **Gold**, taxed from its settlements and spent on
+almost everything; and **Iron**, a mined strategic material only Cavalry and
+Catapults need. Its **people** are the third resource: they pay the taxes
+and they are the levy. There is no research and no tech tree — what a
+settlement can do depends on its size.
+
+Keeping men under arms costs gold every month, and each man costs more the
+bigger your armies already are, so gold buys a great realm somewhat more men,
+not vastly more.
 
 ### Settlements
 
-| Tier | Holds | Pays | To raise |
+| Tier | Holds | To raise | Opens |
 | --- | --- | --- | --- |
-| Village | 900 | lowest tax per head | founded — see below |
-| Town | 2,600 | better | 220g |
-| City | 7,000 | best | 640g |
+| Village | 900 | founded by a Settler | Granary, Infantry, Archers, the Great Ziggurat |
+| Town | 2,600 | 220g, 3 months | Marketplace, Workshop, Cavalry, the Colossus |
+| City | 7,000 | 640g, 5 months | Walls, Catapults, the Grand Cathedral, the Royal Armory |
 
-Population grows on a logistic curve toward the tier's ceiling, so a settlement
-fills up and then stalls until you raise it — faster still on ground the map
-marks as fertile farmland. Bigger settlements are richer *per head* as well as
-larger, and furnish a bigger levy.
+Population grows toward the tier's ceiling and then stalls until you raise the
+settlement, which it must be nearly full to do. Each Town or City you already
+hold makes the next one **50% dearer**; the button shows the real price.
 
-Founding a village gets **dearer with every settlement you already administer**
-— conquered ones included. The first costs 140g and the tenth well over a
-thousand, so a wide realm cannot simply paper the map in villages, and raising
-the settlements you have becomes a real alternative to founding more. Founding
-also always needs a **Settler** physically standing on the ground, whether it's
-unclaimed or already yours — gold alone was never enough.
+Buildings are raised by the settlement itself, for gold alone:
+
+| Building | Needs | Effect |
+| --- | --- | --- |
+| Granary | Village | Faster growth, room for 25% more people |
+| Marketplace | Town | +30% tax here |
+| Workshop | Town | +50% Production here; lets a Town muster Catapults |
+| Walls | City | A siege wears the garrison down 40% slower |
 
 ### Settlers & Workers
 
-Trained in a settlement, the same way a levy is raised: paid for and drawn
-from the population up front, only actually appearing once training finishes.
-A **Settler** walks to wherever you send it and is spent the moment it founds
-a village there. A **Worker** is never spent — it raises a county's own
-Production permanently (+50%) over several turns, then is free to walk off and
-improve somewhere else.
+Trained in a settlement: paid for and drawn from the population up front,
+appearing once training finishes. A **Settler** (120g, 60 people) walks to
+open land — unclaimed or your own, with open land between it and any other
+settlement — and is spent founding a village there. A **Worker** (90g, 40
+people) improves open land: a **Farm** on wheat (more income), a **Mine** in
+highland (more iron), a **Lumber Yard** elsewhere (more Production for a
+settlement next door). A Worker is also what raises a **castle**, and is spent
+doing it. An enemy army that catches your settlers or workers takes them.
 
 ### Unit types
 
-A levy need not be plain Infantry. Four types, each strong somewhere and weak
-somewhere else:
+| Unit | Mustered in | Cost per man | Good at |
+| --- | --- | --- | --- |
+| Infantry | any settlement | 0.16g | the baseline |
+| Archers | any settlement | 0.16g | holding a fight; decent against walls |
+| Cavalry | a Town or bigger | 0.6g + 0.3 iron | fast, strong in the field, poor at sieges |
+| Catapults | a City, or a Town with a Workshop | 2.5g + 1.5 iron | breaking castles; weak and slow otherwise |
 
-- **Infantry** — the baseline; free beyond the ordinary gold-and-population
-  cost of a levy.
-- **Cavalry** — marches fast and hits hard in the open field, but is nearly
-  useless breaking a siege, and needs Iron to arm. Unlocked by researching
-  Animal Husbandry.
-- **Archers** — hold their own in a fight better than plain foot and are
-  decent at forcing a wall — the other type that costs nothing beyond gold.
-- **Siege Engines** — the only real answer to a castle's walls, but fragile in
-  the open field, slow the whole host down to their pace, and the most
-  Iron-hungry type to raise. Unlocked by researching Siege Craft.
+It is the settlement doing the mustering that counts, so where you call your
+men up is part of the choice. A battle is decided by each side's effective
+strength — composition weighted by what each type is worth — though the
+numbers shown and the men lost are always real counts.
 
-A battle is decided by each side's effective strength — composition weighted
-by what each type is actually worth — not raw head count, though the numbers
-shown and the men actually lost are always real counts.
+### Wonders
 
-### Technology & eras
+Four wonders, each raised only once in the whole world, for gold alone:
 
-Each crown researches independently, racing through four eras — **Ancient**,
-**Classical**, **Medieval**, **Renaissance** — on its own clock. There is one
-research track at a time: the Research stockpile itself is the progress bar
-for whatever tech is currently chosen, and an era turns over automatically
-once every tech in it is researched. A tech's effect is a flat, composable
-bonus — more gold, more research, a unit type unlocked, a combat edge, a
-bigger castle garrison, cheaper upkeep — so a new tech is never a special case
-bolted onto the rules elsewhere.
+| Wonder | Needs | Cost | Bonus, forever |
+| --- | --- | --- | --- |
+| The Great Ziggurat | Village | 500g | +25% gold |
+| The Colossus | Town | 1,000g | +30% iron |
+| The Grand Cathedral | City | 1,800g | +40% castle garrisons |
+| The Royal Armory | City | 2,400g | +15% strength in every battle |
 
-A crown deep into the Renaissance while a neighbor is still Classical is the
-whole point: falling behind in the tech race is a real, visible risk.
-
-### Monuments
-
-Four wonders, one per era, each raised only once in the whole world. Starting
-one costs real gold and research up front and takes many turns of
-construction — far more than any ordinary building — and grants its builder a
-strong, permanent, kingdom-wide bonus (more gold, more research, stronger
-castle garrisons, or a stronger army in every battle) that lasts even if the
-county holding it is later lost. Racing for one and losing is a real risk, not
-a technicality: if another crown finishes the same wonder first, the gold and
-research already spent are simply gone. Construction shows as a progress badge
-on the map the same way a muster or a siege does; a finished wonder is named
-in the county's own panel, but currently has no permanent map marker of its
-own.
+The gold is spent up front. If another crown finishes the same wonder first,
+the work comes to nothing.
 
 ### Armies
 
-Men are called up in a county and **gather there before they are an army** —
-paid for and off the farms, but nothing stands in the field until the muster is
-done, and a great host gathers more slowly than a warband. A crown that waits
-until the enemy is at the border has waited too long.
+Men are called up in a settlement and **gather there before they are an
+army**; a great host gathers more slowly than a warband. Up to **three** of
+your hosts may stand together in a county before the smallest fold into the
+others. **Dividing** a host in its panel leaves a garrison behind.
 
-Up to **three** of your hosts may stand together in a county before the
-smallest fold into the others, so a campaign doesn't silt up into an unbounded
-stack of overlapping markers. One that is merely *passing through* on its way
-somewhere else does not merge — only an army that has arrived where you sent
-it joins the men already there. **Dividing** a host in the panel is the
-deliberate way back out: leave a garrison, press on with the rest.
+An army that marches into **unclaimed open land claims it** on arrival, at a
+small cost in men, so the map fills in behind your marches. A rival's land
+has to be occupied (see [War](#war)).
 
-Marching is a matter of adjacency at heart — an army walks from a county into
-one that touches it — but you give the order by pointing at wherever you want
-it. It finds the shortest road that avoids any land it may not enter, and
-walks it a county at a time, slower through Highland and never through
-Mountain at all. If that road closes behind a peace or a conquest while the
-army is on it, it halts where it stands rather than trespassing.
+### Supply
+
+Each county feeds only so many of your men: 1,000 anywhere, plus 600, 1,500
+or 3,000 where your own village, town or city stands. Highland feeds 30%
+fewer and foreign land 20% fewer. All your hosts in a county share the limit,
+and men over it are lost to hunger at 3% of the excess a month. One vast
+stack starves on campaign; several hosts on several roads do not. The county
+and army panels show the limit.
 
 ### Castles
 
-A castle costs 260g and stands a garrison, larger with Fortification researched
-or the Grand Cathedral raised. It pays nothing — it costs gold every turn to
-hold — but an enemy has to break it before the county falls, which takes
-roughly four turns and costs the attacker considerably more men than simply
-walking into open country. Walls are how you make a border expensive.
+A castle costs 260g and a Worker, and stands a garrison of 220 (more with the
+Grand Cathedral). It costs gold every month to hold, but an enemy has to
+break it before the county falls.
 
 ### War
 
-Three things can happen where armies meet, and only one at a time:
+- **A battle**, when crowns at war have men in the same county. Casualties
+  are what the *other* side can inflict — and only so many men can come to
+  grips at once (at most twice the enemy's strength), so a vast host grinds a
+  small one down rather than wiping it out in a morning. Marching away from a
+  fight costs men.
+- **On the road:** hostile armies marching toward each other meet on the
+  road and fight there; the winner carries on its march.
+- **A siege**, when a castle still stands: 3 months, less if the garrison is
+  worn down first. Catapults cut the clock by up to half — fully, with one
+  crew per defender.
+- **An occupation**, when nothing stands in the way: 1 month for open land,
+  2, 3 or 4 for a village, town or city.
 
-- **A battle**, when two crowns at war have men in the same county. Every host
-  a crown has there counts as one side, so reinforcements marching in raise its
-  number. Casualties are what the *other* side can inflict, not a share of your
-  own size: an even fight is attritional and costs the winner real men, while a
-  remnant of a few survivors is swept aside at once and costs the host next to
-  nothing.
-- **A siege**, when the attacker holds the field but a castle still stands. A
-  bigger besieging force starves the walls out faster.
-- **An occupation**, when there is nothing left to stop them — the county
-  changes hands after about two turns, so no conquest is instant.
+Taking a crown's last settlement hands you all the land it still holds.
 
-A battle is drawn where it is being fought: an animated clash over the county,
-a bar showing how the two sides stand, and the losses each blow costs floating
-up off it. A siege and an occupation get the same treatment with how far along
-they are, so a war can be followed on the map without opening a panel.
+### Holding what you take
 
-Taking a county always costs the victor men, and storming walls costs far more
-than occupying open ground.
+Past 20 counties a realm is spread thin. Its settlements answer a call-up
+with fewer men (half as many at 80 counties), and land taken from another
+crown stays **restless** for 3 years: unguarded, it may rise and go back to
+the crown it was taken from, more readily the bigger the holder. Ninety men
+standing in it, or a manned castle, keep it quiet.
 
 ### Peace
 
-Peace is **offered, never imposed**. A crown that sues for peace is asking; the
-other side accepts or fights on, and when that other side is you, you are asked
-rather than told. Neither crown may treat at all until a war has actually run
-for a real number of turns, so a war cannot be talked away the turn after it's
-declared. A rival that is winning will usually refuse your terms.
+Peace is **offered, never imposed**. Neither crown may treat until a war has
+run 12 months, and a crown that is refused must wait 6 months to ask again.
+A treaty holds for 50 months.
 
-A treaty lapses after some turns unanswered, so the first peace deal is never
-the last move of the game.
+### Winning
+
+- **Domination:** hold 30% of the map's open (non-mountain) counties.
+- **Last crown standing.**
+- **The end of the reign:** a reign lasts 150 months (about 37 minutes at
+  1×). When it runs out, the crown holding the most land wins. The months
+  left are shown under the date, and every crown is warned at two years,
+  one year and three months, with who leads.
+
+A third win, the **Coronation** (hold a City for 40 months while every other
+crown is told and turns on you; only one in the world at a time), is built
+but switched off: `CORONATION_ENABLED` in `src/sim/realm/Victory.ts`.
 
 ### Fog of war
 
-You can see your own territory, a couple of counties beyond its border, and a
-couple of counties around every army and settler you have in the field —
-everywhere else is dark. It's a purely visual restriction: the simulation
-itself always knows the whole map, and a county's own panel stays fully
-informative regardless of whether you can currently see it on the map. Debug
-mode (the backtick key, or the pause menu) turns fog off entirely for testing.
+You can see your own territory, a couple of counties beyond its border, and
+a couple around every army and settler in the field. Mountains can be seen
+but not seen past. It is purely visual: the simulation always knows the whole
+map.
 
 ### Rival crowns
 
-Every rival plays by exactly the same rules you do: they settle empty counties
-(walking a settler there first, same as you would), raise their settlements as
-they fill, train Workers to improve them, research their way through the eras,
-wall their frontiers, muster levies mixing in every unit type they've earned
-— Archers from the start, Cavalry and Siege Engines once researched and Iron
-allows — race for a wonder once their treasury can bear one, declare war, and
-campaign. There is no separate AI path, so anything they can do to you, you
-can do to them.
-
-Their doctrine runs in a fixed order, and the order is the design:
-
-1. **Answer an invasion.** Counties of theirs that an enemy has entered — or is
-   still marching on — come first. Enough hosts are sent to actually win, and a
-   host already standing in a threatened county is never ordered out of it.
-2. **Concentrate.** A host too small to take anything goes and joins a bigger
-   one instead of dying alone. It only ever rallies toward a strictly larger
-   host, so two bands can never set off to join each other.
-3. **Take what they can hold.** Free land first, then a county they can plainly
-   win, never one they would only feed men into.
-
-Wars are entered on purpose — they need a real host and an edge over the
-target — and left when they are lost. Castles are rationed against the
-settlements paying for them, because a castle earns nothing and costs gold
-every turn. A wonder is only started with a real surplus beyond all of that —
-never the thing that leaves a kingdom unable to answer a war the moment one
-starts.
+Every rival plays by exactly the same rules you do; there is no separate AI
+path. Each has its own temperament (how aggressive, how cautious, how fond of
+walls). They settle, push for a first Town and City because those open
+Cavalry and Catapults, raise buildings and wonders from a real surplus, size
+their hosts by what they can afford to keep, hold a fight they are in and
+fall back from one they are plainly losing, split a great host before a
+campaign so it stays within supply, declare war with an edge and sue for
+peace when beaten.
 
 ## Architecture
 
 ```
-src/sim/realm/   the medieval simulation -- counties, settlements, armies, war,
-                 technology, monuments
+src/sim/realm/   the simulation -- counties, settlements, armies, war, supply,
+                 unrest, victory, the rival AI
 src/sim/         shared primitives: seeded RNG, tile grid, diplomacy
 src/worker/      hosts the simulation in a Web Worker; Zod-validated messages
 src/render/      PixiJS map, county fills, fog of war, animated markers
-src/ui/          React HUD and the county panel
+src/ui/          React HUD, the county and army panels, the menus
+src/dev/         probes: AI-only games for balance, never shipped
 map-pipeline/    offline Natural Earth -> tiles -> counties (Node, not shipped)
 ```
 
 The simulation is deterministic (seeded RNG, no `Date.now()`/`Math.random()`)
 and runs off the main thread. `RealmState.setOwner` is the sole authority on
-who holds a county, so a crown's county count can never disagree with the map.
+who holds a county. Roads are found by Dijkstra over the county graph
+(`CountyPath.ts`), each leg costing its real time, and the renderer runs the
+same function to draw a pending order, so the preview cannot disagree with
+the simulation.
 
-Every marker on the map — village, town, city, castle, and armies in three
-sizes by strength — is animated pixel art generated procedurally at runtime, so
-there are no art assets to ship or keep in sync. A marker glides to its new
-position between reported updates rather than snapping, now that a turn can
-move it a long way in one batch of ticks.
+### Balance probe
 
-Pathfinding is a plain breadth-first search over the county adjacency graph
-(`CountyPath.ts`): every leg of a march costs the same base amount (before
-terrain and composition multipliers), so fewest counties crossed *is* the
-fastest road, and counties an army may not enter — oceans, other crowns'
-land, mountains — are simply absent from the graph. The renderer runs the
-same function to draw the road a pending order would take, so the preview can
-never disagree with what the simulation will actually do.
+`npm run balance-probe` plays whole AI-only games and prints the averages:
+match length and how each was won, wars, risings, settlement tiers, unit
+types raised, gold banked over time.
+
+```bash
+npm run balance-probe -- --seeds 99,7,1234,42,2026,555,11,23,314,808,1999,4242 --save before.json
+npm run balance-probe -- --seeds 99,7,1234,42,2026,555,11,23,314,808,1999,4242 --compare before.json
+```
 
 ## Maps
 
-All four compiled maps are kept, but **only Europe (Small) has been carved into
-counties and given full terrain features**, so it is the only one currently
-playable. The others still build as tile maps and are waiting on a
-`tilesPerCounty` in `map-pipeline/compile-map.ts`, and on the same mountain/
-resource treatment Europe (Small) has.
+Europe, the United States and Japan, each in three sizes (`europe-s/-m/-l`,
+`usa-s/-m/-l`, `japan-s/-m/-l`): 167, 276 and 460 counties on Europe, 162,
+266 and 445 on Japan, whose coast is traced from Natural Earth's finer
+1:10m outline. On Japan the counties carry Japanese place names and
+the rival crowns are clans. The `europe`, `world`
+and `australia` tile maps are left over from an earlier version of the game
+and are not playable.
 
 ## Not implemented
 
-Naval movement (armies march overland only), alliances and trade between
-crowns, and era-flavored art (every settlement and army uses the same sprites
-regardless of era).
+Sound, saving and loading, naval movement (armies cross water
+only at straits), and alliances or trade between crowns.
+
+## Credits
+
+- Counties are named after the real place nearest their seat — not a
+  plausible invention — using [GeoNames](https://www.geonames.org/)' place
+  data, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Coastlines and country borders are traced from
+  [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- UI polish guidance uses [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A copy lives in `.claude/skills/unslop`.

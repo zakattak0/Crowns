@@ -3,8 +3,18 @@ import { BuildingId } from './Buildings';
 import { CountyMap, CountyResource, type CountyInfo } from './CountyMap';
 import { RealmSimulation } from './RealmSimulation';
 import { musterTicks } from './Musters';
-import { collectIncome, productionRate } from './RealmEconomy';
-import { FARM_INCOME_BONUS, MINE_IRON_BONUS, UNCLAIMED, WORKER_GOLD_COST, WORKER_POPULATION_COST } from './Realm';
+import { collectIncome, lumberYardsBeside, productionRate } from './RealmEconomy';
+import {
+  SettlementTier,
+  FARM_INCOME_BONUS,
+  improvementKindFor,
+  LUMBER_PRODUCTION_BONUS,
+  MINE_IRON_BONUS,
+  TIERS,
+  UNCLAIMED,
+  WORKER_GOLD_COST,
+  WORKER_POPULATION_COST,
+} from './Realm';
 import { settlerTrainTicks, workerTrainTicks } from './Settlers';
 
 function chainMap(count = 3, resources: Partial<Record<number, CountyResource>> = {}): CountyMap {
@@ -36,6 +46,7 @@ describe('Production and training time', () => {
 
     const villageRate = productionRate(sim.state.county(0)!);
     sim.upgradeSettlement(1, 0);
+    run(sim, TIERS.town.upgradeTicks);
     const cityRate = productionRate(sim.state.county(0)!);
     expect(cityRate).toBeGreaterThan(villageRate);
 
@@ -93,7 +104,7 @@ describe('workers', () => {
     expect(sim.buildImprovement(1, worker.id, 0)).toContain('open land');
   });
 
-  it('raises a Farm on fertile ground, and a Mine on anything else — never spending the worker', () => {
+  it('raises a Farm on fertile ground, and a Lumber Yard on plain land — never spending the worker', () => {
     const sim = board();
     sim.state.setOwner(1, 1); // fertile, owned, unsettled
     sim.state.setOwner(2, 1); // plain, owned, unsettled
@@ -119,7 +130,30 @@ describe('workers', () => {
     run(sim, 40);
     expect(sim.buildImprovement(1, worker.id, 2)).toBeUndefined();
     run(sim, 400);
-    expect(sim.state.county(2)!.improvementKind).toBe('mine');
+    expect(sim.state.county(2)!.improvementKind).toBe('lumber');
+  });
+
+  it('picks the improvement from the ground itself: a Farm on wheat, a Mine in the highlands, a Lumber Yard elsewhere', () => {
+    expect(improvementKindFor('plains', 'wheat')).toBe('farm');
+    expect(improvementKindFor('highland', undefined)).toBe('mine');
+    expect(improvementKindFor('plains', undefined)).toBe('lumber');
+  });
+
+  it("speeds up a settlement's Production with each of its crown's Lumber Yards beside it", () => {
+    const sim = board();
+    const seat = sim.state.county(0)!;
+    const alone = productionRate(seat, lumberYardsBeside(sim.state, 0));
+
+    const land = sim.state.county(1)!;
+    sim.state.setOwner(1, 1);
+    land.improved = true;
+    land.improvementKind = 'lumber';
+    const beside = productionRate(seat, lumberYardsBeside(sim.state, 0));
+    expect(beside).toBeCloseTo(alone * (1 + LUMBER_PRODUCTION_BONUS), 5);
+
+    // Someone else's Lumber Yard next door does nothing for you.
+    sim.state.setOwner(1, 2);
+    expect(productionRate(seat, lumberYardsBeside(sim.state, 0))).toBeCloseTo(alone, 5);
   });
 
   it('refuses to improve a county twice, and refuses a worker that is not actually standing there', () => {
@@ -229,20 +263,21 @@ describe('a settlement raising its own buildings', () => {
 
   it('a Workshop is what raises Production, the way the old self-improvement used to', () => {
     const sim = board();
+    sim.state.county(0)!.settlement!.tier = SettlementTier.Town;
     const before = productionRate(sim.state.county(0)!);
-    sim.state.kingdoms.get(1)!.era = 'renaissance';
 
     expect(sim.buildBuilding(1, 0, BuildingId.Workshop)).toBeUndefined();
     run(sim, 400);
     expect(productionRate(sim.state.county(0)!)).toBeGreaterThan(before);
   });
 
-  it('refuses a county with no settlement, an era not yet reached, and doubling up on the same building', () => {
+  it('refuses a county with no settlement, a settlement too small, and doubling up on the same building', () => {
     const sim = board();
     sim.state.setOwner(1, 1); // owned, unsettled
     expect(sim.buildBuilding(1, 1, BuildingId.Granary)).toContain('settlement');
 
-    expect(sim.buildBuilding(1, 0, BuildingId.Workshop)).toContain('era');
+    expect(sim.buildBuilding(1, 0, BuildingId.Workshop)).toContain('Town');
+    expect(sim.buildBuilding(1, 0, BuildingId.Walls)).toContain('City');
 
     expect(sim.buildBuilding(1, 0, BuildingId.Granary)).toBeUndefined();
     expect(sim.buildBuilding(1, 0, BuildingId.Granary)).toContain('already being raised');
@@ -252,7 +287,7 @@ describe('a settlement raising its own buildings', () => {
     const sim = board();
     expect(sim.buildBuilding(1, 0, BuildingId.Granary)).toBeUndefined();
     run(sim, 400);
-    sim.state.kingdoms.get(1)!.era = 'classical';
+    sim.state.county(0)!.settlement!.tier = SettlementTier.Town;
     expect(sim.buildBuilding(1, 0, BuildingId.Marketplace)).toBeUndefined();
     run(sim, 400);
 

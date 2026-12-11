@@ -47,11 +47,38 @@ export const NationEliminatedSchema = z.object({
   byPlayerId: z.number().optional(),
 });
 
+/**
+ * A crown's coronation: begun, advanced or stopped — sent as it changes and
+ * once a month, for every crown, since every crown is told. A stopped one
+ * carries `barredUntil`, the tick before which that crown may not begin
+ * another.
+ */
+export const CoronationChangedSchema = z.object({
+  type: z.literal('coronation-changed'),
+  playerId: z.number(),
+  countyId: z.number(),
+  progress: z.number(),
+  totalTicks: z.number(),
+  active: z.boolean(),
+  barredUntil: z.number().optional(),
+});
+
 /** A county changing hands, which is the only way the map is redrawn. */
 export const CountyOwnerChangedSchema = z.object({
   type: z.literal('county-owner-changed'),
   countyId: z.number(),
   owner: z.number(),
+});
+
+/**
+ * Whether a county is restless — taken from `formerOwner`, and liable to rise
+ * back to it until tick `until` — or quiet again (both fields left out).
+ */
+export const CountyUnrestSchema = z.object({
+  type: z.literal('county-unrest'),
+  countyId: z.number(),
+  formerOwner: z.number().optional(),
+  until: z.number().optional(),
 });
 
 export const SettlementChangedSchema = z.object({
@@ -72,7 +99,7 @@ export const RuralChangedSchema = z.object({
   type: z.literal('rural-changed'),
   countyId: z.number(),
   improved: z.boolean().default(false),
-  kind: z.enum(['farm', 'mine']).optional(),
+  kind: z.enum(['farm', 'mine', 'lumber']).optional(),
 });
 
 export const CastleChangedSchema = z.object({
@@ -137,6 +164,12 @@ export const BattleFoughtSchema = z.object({
   /** Men each side had when the blow landed, so the map can show the balance. */
   attackerStrength: z.number().default(0),
   defenderStrength: z.number().default(0),
+  /**
+   * For a fight on a road between two marching hosts, the two hosts — the
+   * fight is drawn where they met, between them, not on `countyId`'s seat
+   * (which is only the county it is reported against).
+   */
+  armies: z.tuple([z.number(), z.number()]).optional(),
 });
 
 export const SiegeProgressSchema = z.object({
@@ -147,6 +180,8 @@ export const SiegeProgressSchema = z.object({
   /** Breaking walls, or simply holding open country down until it yields. */
   kind: z.enum(['siege', 'occupation']).default('occupation'),
   ticksRemaining: z.number().default(0),
+  /** The whole job's length in ticks, so the bar knows how far along it is. */
+  totalTicks: z.number().default(1),
 });
 
 export const RealmStatsSchema = z.object({
@@ -161,22 +196,10 @@ export const RealmStatsSchema = z.object({
   settlementCount: z.number().default(0),
   levyAvailable: z.number(),
   menInField: z.number(),
-  /** Current stockpiles besides gold — see `ResourceType` in Realm.ts. */
-  research: z.number().default(0),
+  /** Iron on hand — see `ResourceType` in Realm.ts. */
   iron: z.number().default(0),
-  /** Where this crown stands in the tech race — see `Technology.ts`. */
-  era: z.enum(['ancient', 'classical', 'medieval', 'renaissance']).default('ancient'),
-  currentResearch: z.string().optional(),
-  researchedTechs: z.array(z.string()).default([]),
   /** Wonders this crown has finished — see `Monuments.ts`. */
   builtMonuments: z.array(z.string()).default([]),
-});
-
-/** Reported the instant a crown picks its next tech — before any Research has actually gone toward it. */
-export const ResearchChangedSchema = z.object({
-  type: z.literal('research-changed'),
-  playerId: z.number(),
-  currentResearch: z.string(),
 });
 
 /**
@@ -189,20 +212,7 @@ export const TreasuryChangedSchema = z.object({
   type: z.literal('treasury-changed'),
   playerId: z.number(),
   gold: z.number(),
-  research: z.number(),
   iron: z.number(),
-});
-
-export const TechResearchedSchema = z.object({
-  type: z.literal('tech-researched'),
-  playerId: z.number(),
-  techId: z.string(),
-});
-
-export const EraChangedSchema = z.object({
-  type: z.literal('era-changed'),
-  playerId: z.number(),
-  era: z.enum(['ancient', 'classical', 'medieval', 'renaissance']),
 });
 
 /** A settler or a worker, marching or standing. */
@@ -244,7 +254,7 @@ export const ImprovementChangedSchema = z.object({
   type: z.literal('improvement-changed'),
   countyId: z.number(),
   ownerId: z.number(),
-  kind: z.enum(['farm', 'mine']),
+  kind: z.enum(['farm', 'mine', 'lumber']),
   ticksRemaining: z.number(),
   totalTicks: z.number(),
 });
@@ -262,6 +272,22 @@ export const BuildingChangedSchema = z.object({
   buildingId: z.string(),
   ticksRemaining: z.number(),
   totalTicks: z.number(),
+});
+
+/** A settlement being raised to its next tier, and how long is left. */
+export const UpgradeChangedSchema = z.object({
+  type: z.literal('upgrade-changed'),
+  countyId: z.number(),
+  ownerId: z.number(),
+  target: z.enum(['village', 'town', 'city']),
+  ticksRemaining: z.number(),
+  totalTicks: z.number(),
+});
+
+/** An upgrade stopped — finished (the settlement's own update shows its new tier) or abandoned with the county. */
+export const UpgradeEndedSchema = z.object({
+  type: z.literal('upgrade-ended'),
+  countyId: z.number(),
 });
 
 /** Construction stopped — lost the county, or finished (see `building-finished` for which). */
@@ -305,7 +331,7 @@ export const MonumentFinishedSchema = z.object({
 /**
  * Every wonder claimed so far, world-wide. Sent whenever the roster changes,
  * so a crown weighing whether to start a wonder can see it's already gone
- * rather than finding out only after sinking gold and research into it.
+ * rather than finding out only after sinking gold into it.
  */
 export const WorldMonumentsSchema = z.object({
   type: z.literal('world-monuments'),
@@ -318,10 +344,41 @@ export const RealmNoticeSchema = z.object({
   type: z.literal('notice'),
   playerId: z.number(),
   message: z.string(),
+  /** News that changes how the game may end — kept in the notification feed, not just flashed. */
+  important: z.boolean().optional(),
+});
+
+/** How one crown stood when the reign ended — a row of the end screen's table. */
+export type Standing = z.infer<typeof StandingSchema>;
+
+export const StandingSchema = z.object({
+  playerId: z.number(),
+  counties: z.number(),
+  /** The most counties it ever held at once. */
+  peakCounties: z.number(),
+  villages: z.number(),
+  towns: z.number(),
+  cities: z.number(),
+  population: z.number(),
+  menInField: z.number(),
+  gold: z.number(),
+  wonders: z.number(),
+  /** Counties it took from other crowns, and counties other crowns took from it. */
+  conquered: z.number(),
+  lost: z.number(),
+  /** Men it lost in battle, and men of other crowns it killed. */
+  menLost: z.number(),
+  menKilled: z.number(),
+  /** The tick it fell, if it did. */
+  fellAt: z.number().optional(),
 });
 
 export const RealmGameOverSchema = z.object({
   type: z.literal('game-over'),
   winnerId: z.number(),
-  reason: z.enum(['domination', 'elimination']),
+  reason: z.enum(['domination', 'elimination', 'coronation', 'reign']),
+  /** Every crown's final standing, the fallen included. */
+  standings: z.array(StandingSchema).default([]),
+  /** The tick the reign ended on. */
+  tick: z.number().default(0),
 });

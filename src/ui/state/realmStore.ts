@@ -1,15 +1,21 @@
 import { create } from 'zustand';
+import type { VictoryReason } from '../../sim/realm/Victory';
+import type { Standing } from '../../sim/realm/RealmEvents';
 import type { Relation } from '../../sim/diplomacy/Diplomacy';
 import type { CountyInfo } from '../../sim/realm/CountyMap';
 import { UNCLAIMED, type SettlementTier } from '../../sim/realm/Realm';
-import type { Era } from '../../sim/realm/Technology';
-import { TICKS_PER_TURN } from '../../sim/realm/Turns';
+import type { ImprovementKind } from '../../sim/realm/Realm';
+import type { GameSpeed } from '../gameTime';
 import type { RealmOrder } from '../../worker/RealmProtocol';
 
 export interface RealmSetup {
   mapId: string;
   kingdomName: string;
+  /** The banner colour the player chose — rivals are dealt the others. */
+  color: number;
   rivalCount: number;
+  /** A guided first reign — see `Tutorial.tsx`. */
+  tutorial?: boolean;
 }
 
 export interface RealmStats {
@@ -22,11 +28,7 @@ export interface RealmStats {
   settlementCount: number;
   levyAvailable: number;
   menInField: number;
-  research: number;
   iron: number;
-  era: Era;
-  currentResearch?: string;
-  researchedTechs: string[];
   builtMonuments: string[];
 }
 
@@ -40,10 +42,7 @@ const EMPTY_STATS: RealmStats = {
   settlementCount: 0,
   levyAvailable: 0,
   menInField: 0,
-  research: 0,
   iron: 0,
-  era: 'ancient',
-  researchedTechs: [],
   builtMonuments: [],
 };
 
@@ -56,14 +55,32 @@ export interface CountyView {
   /** Whether a Worker has raised this tract's own rural output — only ever set on land with no settlement. */
   improved?: boolean;
   /** Which kind of improvement a Worker raised here — set together with `improved`. */
-  improvementKind?: 'farm' | 'mine';
+  improvementKind?: ImprovementKind;
   /** Buildings this settlement has finished raising for itself — see `Buildings.ts`. */
   buildings?: string[];
   /** The wonder finished here, if any — see `Monuments.ts`. */
   monumentBuilt?: string;
   garrison?: number;
-  siege?: { progress: number; besieger: number; kind: 'siege' | 'occupation' };
+  siege?: { progress: number; besieger: number; kind: 'siege' | 'occupation'; ticksRemaining: number; totalTicks: number };
   battle?: { attacker: number; defender: number; attackerStrength: number; defenderStrength: number };
+  /** Taken from `formerOwner` by force, and liable to rise back to it until tick `until`. */
+  restless?: { formerOwner: number; until: number };
+}
+
+/** How the reign ended, and how every crown stood — see `StandingSchema`. */
+export interface GameOverView {
+  winnerId: number;
+  reason: VictoryReason;
+  standings: Standing[];
+  /** The tick it ended on. */
+  tick: number;
+}
+
+export interface CoronationView {
+  /** The City it is being prepared in. */
+  countyId: number;
+  progress: number;
+  totalTicks: number;
 }
 
 export interface CompositionView {
@@ -118,7 +135,7 @@ export interface SettlerTrainingView {
 export interface ImprovementView {
   countyId: number;
   ownerId: number;
-  kind: 'farm' | 'mine';
+  kind: ImprovementKind;
   ticksRemaining: number;
   totalTicks: number;
 }
@@ -128,6 +145,15 @@ export interface MonumentView {
   countyId: number;
   ownerId: number;
   monumentId: string;
+  ticksRemaining: number;
+  totalTicks: number;
+}
+
+/** A settlement being raised to its next tier. */
+export interface UpgradeView {
+  countyId: number;
+  ownerId: number;
+  target: SettlementTier;
   ticksRemaining: number;
   totalTicks: number;
 }
@@ -151,7 +177,10 @@ export interface KingdomView {
 export interface FeedEntry {
   id: number;
   text: string;
-  tone: 'war' | 'peace' | 'loss' | 'neutral';
+  /** The tick it happened on, for its date in the notification center. */
+  tick: number;
+  /** `alert` is something the player has to answer — what the clock stopped for. */
+  tone: 'war' | 'peace' | 'loss' | 'neutral' | 'alert';
 }
 
 export type RealmPhase = 'menu' | 'choosing-seat' | 'reigning';
@@ -160,6 +189,9 @@ export interface RealmStore {
   phase: RealmPhase;
   setup: RealmSetup;
   startSetup: (setup: RealmSetup) => void;
+  /** The tutorial step showing, or null when there is no tutorial (or it's done). */
+  tutorialStep: number | null;
+  setTutorialStep: (step: number | null) => void;
   returnToMenu: () => void;
   restartCount: number;
   restart: () => void;
@@ -176,8 +208,9 @@ export interface RealmStore {
     name?: string,
     monumentBuilt?: string,
   ) => void;
-  setRural: (countyId: number, improved: boolean, kind?: 'farm' | 'mine') => void;
+  setRural: (countyId: number, improved: boolean, kind?: ImprovementKind) => void;
   setCastle: (countyId: number, garrison: number | undefined) => void;
+  setRestless: (countyId: number, restless: CountyView['restless']) => void;
   setSiege: (countyId: number, siege: CountyView['siege']) => void;
   setBattle: (countyId: number, battle: CountyView['battle']) => void;
 
@@ -197,18 +230,6 @@ export interface RealmStore {
   selectedSettler: number | null;
   selectSettler: (settlerId: number | null) => void;
 
-  /**
-   * Units the player has explicitly decided to leave standing this turn —
-   * the thing that lets "every idle unit needs an order" not re-nag about
-   * one already dealt with a moment ago. Cleared the instant a new turn
-   * actually starts, so a garrison left standing still has to be waited
-   * again next turn, the same as a fresh one would.
-   */
-  waitingArmies: Set<number>;
-  waitingSettlers: Set<number>;
-  markArmyWaiting: (armyId: number) => void;
-  markSettlerWaiting: (settlerId: number) => void;
-
   settlerTraining: Record<number, SettlerTrainingView>;
   setSettlerTraining: (training: SettlerTrainingView) => void;
   removeSettlerTraining: (trainingId: number) => void;
@@ -227,6 +248,9 @@ export interface RealmStore {
   buildings: Record<number, BuildingWorkView>;
   setBuilding: (building: BuildingWorkView) => void;
   removeBuilding: (countyId: number) => void;
+  upgrades: Record<number, UpgradeView>;
+  setUpgrade: (upgrade: UpgradeView) => void;
+  removeUpgrade: (countyId: number) => void;
 
   kingdoms: Record<number, KingdomView>;
   kingdomName: (id: number) => string;
@@ -241,13 +265,18 @@ export interface RealmStore {
 
   stats: RealmStats;
   setStats: (playerId: number, stats: RealmStats) => void;
-  /** For the one field an order changes immediately, without waiting for the next tick's full stats report. */
-  setCurrentResearch: (playerId: number, techId: string) => void;
-  /** Likewise, but for whatever an order just spent — see `treasury-changed`. */
-  setTreasury: (gold: number, research: number, iron: number) => void;
+  /** For whatever an order just spent, without waiting for the next tick's full stats report — see `treasury-changed`. */
+  setTreasury: (gold: number, iron: number) => void;
 
   /** Every wonder claimed so far, world-wide — monumentId -> whoever finished it. */
   worldMonuments: Record<string, number>;
+  /** Every crown's coronation under way, by crown — see `Victory.ts`. */
+  coronations: Record<number, CoronationView>;
+  setCoronation: (playerId: number, coronation: CoronationView) => void;
+  /** A coronation stopped: gone from the race, and — if it was ours — the tick before which we may not try again. */
+  endCoronation: (playerId: number, barredUntil?: number) => void;
+  /** The tick before which the player may not begin another coronation. */
+  coronationBarredUntil: number;
   setWorldMonuments: (claimed: Array<{ monumentId: string; ownerId: number }>) => void;
 
   selectedCounty: number | null;
@@ -261,11 +290,17 @@ export interface RealmStore {
 
   tick: number;
   setTick: (tick: number) => void;
-  /** Whole turns elapsed, derived from `tick` — what the player actually sees. */
-  turn: number;
-  /** True while a turn the player ended is being resolved by the worker. */
-  resolving: boolean;
-  setResolving: (resolving: boolean) => void;
+  /**
+   * The game runs in real time; this stops the clock. A reign starts paused
+   * so the player can take in the map, and the session pauses it on its own
+   * when something needs the player's attention.
+   */
+  paused: boolean;
+  setPaused: (paused: boolean) => void;
+  togglePause: () => void;
+  /** Index into `GAME_SPEEDS` — kept across reigns, like a setting. */
+  speed: GameSpeed;
+  setSpeed: (speed: GameSpeed) => void;
   menuOpen: boolean;
   setMenuOpen: (open: boolean) => void;
   /** Lifts the fog of war and is meant for testing — not reset by starting a new reign. */
@@ -274,19 +309,22 @@ export interface RealmStore {
 
   feed: FeedEntry[];
   pushFeed: (text: string, tone: FeedEntry['tone']) => void;
+  clearFeed: () => void;
+  /** Takes one entry back out of the feed — one that has stopped being true. */
+  dropFeed: (id: number) => void;
   notice: string | null;
   showNotice: (message: string) => void;
   clearNotice: () => void;
 
-  gameOver: { winnerId: number; reason: 'domination' | 'elimination' } | null;
-  setGameOver: (outcome: { winnerId: number; reason: 'domination' | 'elimination' }) => void;
+  gameOver: GameOverView | null;
+  setGameOver: (outcome: GameOverView) => void;
+  /** Whether the results are tucked away so the finished map can be looked over. */
+  resultsHidden: boolean;
+  setResultsHidden: (hidden: boolean) => void;
 
   /** Set by the session so panels can issue orders without holding the worker. */
   order: (order: RealmOrder) => void;
   bindOrders: (send: (order: RealmOrder) => void) => void;
-  /** Set by the session — advances the simulation by one turn's worth of ticks. */
-  endTurn: () => void;
-  bindEndTurn: (fn: () => void) => void;
   /** Set by the session — glides the camera to a county's seat, for the unit tray to jump to a pick. */
   panToCounty: (countyId: number) => void;
   bindPanToCounty: (fn: (countyId: number) => void) => void;
@@ -303,7 +341,7 @@ function patch(
   return { ...state.countyState, [countyId]: { ...existing, ...change } };
 }
 
-const DEFAULT_SETUP: RealmSetup = { mapId: 'europe-small', kingdomName: 'Your Realm', rivalCount: 6 };
+const DEFAULT_SETUP: RealmSetup = { mapId: 'europe-m', kingdomName: 'Your Realm', color: 0xf2c14e, rivalCount: 5 };
 const FEED_LIMIT = 40;
 
 const freshReign = {
@@ -315,9 +353,10 @@ const freshReign = {
   improvements: {} as Record<number, ImprovementView>,
   monuments: {} as Record<number, MonumentView>,
   buildings: {} as Record<number, BuildingWorkView>,
-  waitingArmies: new Set<number>(),
-  waitingSettlers: new Set<number>(),
+  upgrades: {} as Record<number, UpgradeView>,
   worldMonuments: {} as Record<string, number>,
+  coronations: {} as Record<number, CoronationView>,
+  coronationBarredUntil: 0,
   kingdoms: {} as Record<number, KingdomView>,
   relations: {} as Record<number, Relation>,
   relationSince: {} as Record<number, number>,
@@ -329,19 +368,27 @@ const freshReign = {
   feed: [] as FeedEntry[],
   notice: null,
   gameOver: null,
-  resolving: false,
+  resultsHidden: false,
+  paused: true,
   menuOpen: false,
   tick: 0,
-  turn: 0,
 };
 
 export const useRealmStore = create<RealmStore>((set, get) => ({
   phase: 'menu',
   setup: DEFAULT_SETUP,
-  startSetup: (setup) => set({ setup, phase: 'choosing-seat', ...freshReign }),
-  returnToMenu: () => set({ phase: 'menu', ...freshReign }),
+  startSetup: (setup) => set({ setup, phase: 'choosing-seat', tutorialStep: setup.tutorial ? 0 : null, ...freshReign }),
+  returnToMenu: () => set({ phase: 'menu', tutorialStep: null, ...freshReign }),
   restartCount: 0,
-  restart: () => set((state) => ({ restartCount: state.restartCount + 1, phase: 'choosing-seat', ...freshReign })),
+  restart: () =>
+    set((state) => ({
+      restartCount: state.restartCount + 1,
+      phase: 'choosing-seat',
+      tutorialStep: state.setup.tutorial ? 0 : null,
+      ...freshReign,
+    })),
+  tutorialStep: null,
+  setTutorialStep: (step) => set({ tutorialStep: step }),
 
   counties: {},
   setCounties: (counties) => set({ counties: Object.fromEntries(counties.map((c) => [c.id, c])) }),
@@ -354,6 +401,7 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
   setRural: (countyId, improved, kind) =>
     set((state) => ({ countyState: patch(state, countyId, { improved, improvementKind: kind }) })),
   setCastle: (countyId, garrison) => set((state) => ({ countyState: patch(state, countyId, { garrison }) })),
+  setRestless: (countyId, restless) => set((state) => ({ countyState: patch(state, countyId, { restless }) })),
   setSiege: (countyId, siege) => set((state) => ({ countyState: patch(state, countyId, { siege }) })),
   setBattle: (countyId, battle) => set((state) => ({ countyState: patch(state, countyId, { battle }) })),
 
@@ -390,10 +438,6 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
   selectedSettler: null,
   selectSettler: (settlerId) => set({ selectedSettler: settlerId, selectedArmy: settlerId === null ? get().selectedArmy : null }),
 
-  waitingArmies: new Set<number>(),
-  waitingSettlers: new Set<number>(),
-  markArmyWaiting: (armyId) => set((state) => ({ waitingArmies: new Set(state.waitingArmies).add(armyId) })),
-  markSettlerWaiting: (settlerId) => set((state) => ({ waitingSettlers: new Set(state.waitingSettlers).add(settlerId) })),
 
   settlerTraining: {},
   setSettlerTraining: (training) =>
@@ -425,6 +469,14 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
       return { monuments };
     }),
 
+  upgrades: {},
+  setUpgrade: (upgrade) => set((state) => ({ upgrades: { ...state.upgrades, [upgrade.countyId]: upgrade } })),
+  removeUpgrade: (countyId) =>
+    set((state) => {
+      const next = { ...state.upgrades };
+      delete next[countyId];
+      return { upgrades: next };
+    }),
   buildings: {},
   setBuilding: (building) =>
     set((state) => ({ buildings: { ...state.buildings, [building.countyId]: building } })),
@@ -451,11 +503,19 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
 
   stats: EMPTY_STATS,
   setStats: (playerId, stats) => set((state) => (playerId === 1 ? { stats } : state)),
-  setCurrentResearch: (playerId, techId) =>
-    set((state) => (playerId === 1 ? { stats: { ...state.stats, currentResearch: techId } } : state)),
-  setTreasury: (gold, research, iron) => set((state) => ({ stats: { ...state.stats, gold, research, iron } })),
+  setTreasury: (gold, iron) => set((state) => ({ stats: { ...state.stats, gold, iron } })),
 
   worldMonuments: {},
+  coronations: {},
+  setCoronation: (playerId, coronation) =>
+    set((state) => ({ coronations: { ...state.coronations, [playerId]: coronation } })),
+  coronationBarredUntil: 0,
+  endCoronation: (playerId, barredUntil) =>
+    set((state) => {
+      const coronations = { ...state.coronations };
+      delete coronations[playerId];
+      return playerId === 1 && barredUntil !== undefined ? { coronations, coronationBarredUntil: barredUntil } : { coronations };
+    }),
   setWorldMonuments: (claimed) =>
     set(() => ({ worldMonuments: Object.fromEntries(claimed.map((c) => [c.monumentId, c.ownerId])) })),
 
@@ -468,17 +528,13 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
   setHoverScreenPos: (x, y) => set({ hoverScreenX: x, hoverScreenY: y }),
 
   tick: 0,
-  turn: 0,
-  setTick: (tick) =>
-    set((state) => {
-      const turn = Math.floor(tick / TICKS_PER_TURN);
-      // A fresh turn means every unit that's still standing idle needs
-      // deciding again — see `waitingArmies`/`waitingSettlers`.
-      if (turn === state.turn) return { tick };
-      return { tick, turn, waitingArmies: new Set<number>(), waitingSettlers: new Set<number>() };
-    }),
-  resolving: false,
-  setResolving: (resolving) => set({ resolving }),
+  setTick: (tick) => set({ tick }),
+  paused: true,
+  setPaused: (paused) => set({ paused }),
+  togglePause: () => set((state) => ({ paused: !state.paused })),
+  speed: 0,
+  // Picking a speed is also how you get going again: it un-pauses.
+  setSpeed: (speed) => set({ speed, paused: false }),
   menuOpen: false,
   setMenuOpen: (open) => set({ menuOpen: open }),
   debugMode: false,
@@ -486,18 +542,22 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
 
   feed: [],
   pushFeed: (text, tone) =>
-    set((state) => ({ feed: [{ id: state.feed.length + Date.now(), text, tone }, ...state.feed].slice(0, FEED_LIMIT) })),
+    set((state) => ({
+      feed: [{ id: state.feed.length + Date.now(), text, tone, tick: state.tick }, ...state.feed].slice(0, FEED_LIMIT),
+    })),
+  clearFeed: () => set({ feed: [] }),
+  dropFeed: (id) => set((state) => ({ feed: state.feed.filter((entry) => entry.id !== id) })),
   notice: null,
   showNotice: (message) => set({ notice: message }),
   clearNotice: () => set({ notice: null }),
 
   gameOver: null,
-  setGameOver: (outcome) => set({ gameOver: outcome }),
+  setGameOver: (outcome) => set({ gameOver: outcome, resultsHidden: false }),
+  resultsHidden: false,
+  setResultsHidden: (hidden) => set({ resultsHidden: hidden }),
 
   order: () => {},
   bindOrders: (send) => set({ order: send }),
-  endTurn: () => {},
-  bindEndTurn: (fn) => set({ endTurn: fn }),
   panToCounty: () => {},
   bindPanToCounty: (fn) => set({ panToCounty: fn }),
   beginReign: (kingdoms, homeCounty) =>
@@ -507,3 +567,12 @@ export const useRealmStore = create<RealmStore>((set, get) => ({
       selectedCounty: homeCounty,
     }),
 }));
+
+// The running game session holds onto this exact store. A hot update that
+// re-ran this module would hand the panels (and the keyboard) a fresh,
+// empty store while the session kept driving the old one — the HUD would
+// stop answering and the hotkeys would go dead. So an edit here during
+// development reloads the page outright instead.
+if (import.meta.hot) {
+  import.meta.hot.accept(() => window.location.reload());
+}

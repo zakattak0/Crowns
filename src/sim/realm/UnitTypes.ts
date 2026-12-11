@@ -1,4 +1,5 @@
-import type { ResourceType } from './Realm';
+import { BuildingId } from './Buildings';
+import { SettlementTier, tierAtLeast, type ResourceType } from './Realm';
 
 /**
  * What an army is made of. Infantry is the baseline every existing test and
@@ -7,13 +8,14 @@ import type { ResourceType } from './Realm';
  * somewhere else rather than simply "better":
  *
  *  - Cavalry marches fast and hits hard in the open field, but is nearly
- *    useless breaking a siege, and needs Iron to arm.
+ *    useless breaking a siege, costs dear in gold and Iron, and can only be
+ *    mustered in a Town or bigger.
  *  - Archers hold their own in a fight better than plain foot and are decent
- *    at forcing a wall — the one type that costs nothing beyond gold, as
- *    ready a choice as Infantry itself.
- *  - Siege Engines are the only real answer to a castle's walls, but are
- *    fragile in the open field, slow the whole host down to their pace, and
- *    are the most Iron-hungry type of all to build.
+ *    at forcing a wall — as cheap and as ready a choice as Infantry itself.
+ *  - Catapults are the real answer to a castle's walls — enough of them cut
+ *    a siege's clock by half — but are fragile in the open field, slow the
+ *    whole host down to their pace, cost the most gold and Iron of all, and
+ *    need a City (or a Town with a Workshop) to build.
  */
 export const UnitType = {
   Infantry: 'infantry',
@@ -40,18 +42,28 @@ export interface UnitStats {
   siegeBonus: number;
   /** How long a leg takes for a host made ENTIRELY of this type, relative to the standard march. Below 1 is faster. */
   pureMarchMultiplier: number;
-  /** Resources, beyond the standard gold-and-population levy cost, to raise one of this type. */
+  /** Gold to raise one of this type. */
+  goldPerMan: number;
+  /** Resources besides gold (and the man himself) to raise one of this type. */
   costPerMan: Partial<Record<ResourceType, number>>;
 }
 
+/** Gold per man for the plain types, Infantry and Archers. */
+export const LEVY_GOLD_PER_MAN = 0.16;
+
 /**
- * Iron per man for a type that needs it, chosen so raising a proper warband
- * of that type (a few dozen men) costs a small, deliberate handful of Iron —
- * "spend 1 Iron to put a legion of Knights in the field" — rather than a
- * per-capita drain that scales however large the levy gets.
+ * Gold and Iron per man for the strong types. A crown has a few hundred
+ * Iron by month 50 and a thousand or so by month 100 (more with Mines), so
+ * five hundred horse is most of an early stockpile and a real decision —
+ * Iron is what keeps the strong types rare, and Mines worth digging.
+ * Catapults are dearer still: halving a 220-man castle's siege takes a crew
+ * per defender (see `DEFENDERS_PER_CATAPULT`), 550 gold and 330 Iron — a
+ * couple of months of a mid-game realm's income and a third of its Iron.
  */
-const IRON_PER_MAN_CAVALRY = 0.02;
-const IRON_PER_MAN_SIEGE = 0.05;
+const GOLD_PER_MAN_CAVALRY = 0.6;
+const IRON_PER_MAN_CAVALRY = 0.3;
+const GOLD_PER_MAN_CATAPULTS = 2.5;
+const IRON_PER_MAN_CATAPULTS = 1.5;
 
 export const UNIT_STATS: Record<UnitType, UnitStats> = {
   infantry: {
@@ -59,6 +71,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     strength: 1,
     siegeBonus: 1,
     pureMarchMultiplier: 1,
+    goldPerMan: LEVY_GOLD_PER_MAN,
     costPerMan: {},
   },
   cavalry: {
@@ -66,6 +79,7 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     strength: 1.3,
     siegeBonus: 0.3,
     pureMarchMultiplier: 0.5,
+    goldPerMan: GOLD_PER_MAN_CAVALRY,
     costPerMan: { iron: IRON_PER_MAN_CAVALRY },
   },
   archers: {
@@ -73,14 +87,16 @@ export const UNIT_STATS: Record<UnitType, UnitStats> = {
     strength: 1.15,
     siegeBonus: 0.7,
     pureMarchMultiplier: 1,
+    goldPerMan: LEVY_GOLD_PER_MAN,
     costPerMan: {},
   },
   siege: {
-    displayName: 'Siege Engines',
+    displayName: 'Catapults',
     strength: 0.4,
     siegeBonus: 3.5,
     pureMarchMultiplier: 2,
-    costPerMan: { iron: IRON_PER_MAN_SIEGE },
+    goldPerMan: GOLD_PER_MAN_CATAPULTS,
+    costPerMan: { iron: IRON_PER_MAN_CATAPULTS },
   },
 };
 
@@ -100,7 +116,7 @@ export function siegeStrength(composition: Composition): number {
 
 /**
  * The pace the whole host moves at. A type present at all sets a floor on the
- * march time at its own pace, so mixing in one slow siege engine is enough to
+ * march time at its own pace, so mixing in one slow catapult is enough to
  * slow an entire army down to it — and only a host with nothing BUT a fast
  * type in it (cavalry alone) actually marches faster than normal.
  */
@@ -108,6 +124,32 @@ export function marchMultiplier(composition: Composition): number {
   const present = UNIT_TYPES.filter((type) => composition[type] > 0);
   if (present.length === 0) return 1;
   return Math.max(...present.map((type) => UNIT_STATS[type].pureMarchMultiplier));
+}
+
+/** Gold a composition costs to raise. */
+export function levyGoldCost(composition: Composition): number {
+  return UNIT_TYPES.reduce((sum, type) => sum + composition[type] * UNIT_STATS[type].goldPerMan, 0);
+}
+
+/**
+ * Whether a settlement may muster a unit type: Infantry and Archers anywhere,
+ * Cavalry in a Town or bigger, Catapults in a City — or a Town with a
+ * Workshop. It is the settlement doing the mustering that counts, so where a
+ * crown calls its men up is part of the choice.
+ */
+export function unitAvailableAt(type: UnitType, tier: SettlementTier | undefined, buildings?: ReadonlySet<string>): boolean {
+  if (type === UnitType.Cavalry) return tierAtLeast(tier, SettlementTier.Town);
+  if (type === UnitType.Siege) {
+    return tierAtLeast(tier, SettlementTier.City) || (tierAtLeast(tier, SettlementTier.Town) && (buildings?.has(BuildingId.Workshop) ?? false));
+  }
+  return tier !== undefined;
+}
+
+/** What a settlement still needs before it may muster a type, in words — for a clear refusal. */
+export function unitRequirement(type: UnitType): string {
+  if (type === UnitType.Cavalry) return 'a Town or bigger';
+  if (type === UnitType.Siege) return 'a City, or a Town with a Workshop';
+  return 'a settlement';
 }
 
 /** Extra resources (beyond gold and the population itself) a composition costs to raise. */

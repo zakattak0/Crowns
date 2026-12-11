@@ -43,3 +43,31 @@ export function countyName(index: number): string {
 }
 
 
+
+/**
+ * The same scheme for a map of Japan: romanized stems and endings that
+ * combine into plausible place names — Takayama, Nagasawa, Kitahara — rather
+ * than English villages on the wrong side of the world.
+ */
+const JAPANESE_STEMS = [
+  'Taka', 'Naga', 'Kita', 'Minami', 'Nishi', 'Higashi', 'Hiro', 'Fuji', 'Ishi', 'Kura',
+  'Mori', 'Ota', 'Toyo', 'Yoshi', 'Aki', 'Asa', 'Hana', 'Kami', 'Kuro', 'Shira',
+  'Tsuru', 'Uchi', 'Wada', 'Hoso', 'Ichi', 'Mizu', 'Matsu', 'Sugi', 'Kaga', 'Ama',
+  'Oka', 'Saku', 'Tachi', 'Tama', 'Hino', 'Kiri', 'Kawa', 'Nara', 'Yasu', 'Miya',
+  'Haya', 'Sako', 'Tomi', 'Kumo', 'Tsuchi', 'Hira', 'Inu', 'Kane', 'Nobe', 'Ume',
+];
+
+const JAPANESE_ENDINGS = [
+  'yama', 'kawa', 'hara', 'shima', 'zaki', 'oka', 'mura', 'saka', 'sawa', 'ura',
+  'tani', 'mori', 'hashi', 'ta', 'no', 'ishi', 'mine', 'buchi', 'kubo', 'se',
+];
+
+/** Distinct Japanese names before any repeat. */
+export const JAPANESE_NAME_CAPACITY = JAPANESE_STEMS.length * JAPANESE_ENDINGS.length;
+
+export function japaneseCountyName(index: number): string {
+  const scattered = (index * SCATTER_STRIDE) % JAPANESE_NAME_CAPACITY;
+  const stem = JAPANESE_STEMS[scattered % JAPANESE_STEMS.length];
+  const ending = JAPANESE_ENDINGS[Math.floor(scattered / JAPANESE_STEMS.length) % JAPANESE_ENDINGS.length];
+  return stem + ending;
+}
