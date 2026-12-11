@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "generate2dmap": {
+      "source": "0x0funky/agent-sprite-forge",
+      "sourceType": "github",
+      "skillPath": "skills/generate2dmap/SKILL.md",
+      "computedHash": "879250889ec1248041cf8dcd427a358351ec66ecf97c997618037f75fd8e15ef"
+    }
+  }
+}
